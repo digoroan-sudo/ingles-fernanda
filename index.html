@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff5d8f">
+<title>Inglês da Fernanda</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦜</text></svg>">
+<style>
+:root{
+  --pink:#ff5d8f; --pink-d:#e0416f;
+  --orange:#ff9a3c; --purple:#8b5cf6; --purple-d:#6d3fe0;
+  --teal:#14b8a6; --teal-d:#0e9384; --yellow:#ffc93c; --blue:#3b82f6;
+  --ink:#2b2140; --muted:#7a6f8f; --line:#efe6f5;
+  --card:#ffffff; --bg:#fff6fa;
+  --ok:#1fb75a; --ok-d:#15924a; --okbg:#dcfce7;
+  --bad:#ef4444; --bad-d:#c92f2f; --badbg:#fee2e2;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  font-family:ui-rounded,"Nunito","Varela Round","Segoe UI",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 0%,#ffe1ee 0,transparent 40%),
+    radial-gradient(circle at 100% 20%,#e9e1ff 0,transparent 40%),
+    radial-gradient(circle at 0% 100%,#d9fbf3 0,transparent 40%),
+    var(--bg);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- topo ---------- */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top h1{font-size:1.25rem;margin:0;line-height:1.1}
+.top h1 small{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.icon-btn{width:44px;height:44px;border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--line);font-size:1.2rem;display:grid;place-items:center;flex:none}
+.icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,var(--pink),var(--orange));box-shadow:0 4px 0 var(--pink-d);flex:none}
+
+/* ---------- mascote ---------- */
+.mascot{display:flex;gap:10px;align-items:flex-end;margin:4px 0 14px}
+.mascot .bird{font-size:2.4rem;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
+.bubble{background:#fff;border-radius:18px 18px 18px 4px;padding:10px 13px;font-size:.92rem;box-shadow:0 3px 0 var(--line);line-height:1.35}
+.bubble b{color:var(--pink-d)}
+
+/* ---------- estatísticas ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#fff;border-radius:16px;padding:9px 4px;text-align:center;box-shadow:0 3px 0 var(--line)}
+.stat b{display:block;font-size:1.15rem}
+.stat span{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+
+/* ---------- cards de nível ---------- */
+.levels{display:flex;flex-direction:column;gap:12px}
+.level-card{width:100%;text-align:left;color:#fff;border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 5px 0 var(--cd);transition:transform .08s}
+.level-card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--cd)}
+.level-card::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14)}
+.level-card .lv-emoji{font-size:2.3rem;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
+.level-card .lv-info{flex:1;min-width:0}
+.level-card h2{margin:0;font-size:1.3rem}
+.level-card p{margin:2px 0 8px;font-size:.85rem;opacity:.95}
+.level-card.soon{filter:saturate(.75)}
+.pbar{height:12px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.pbar>div{height:100%;background:#fff;border-radius:99px;transition:width .6s ease}
+.lv-meta{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;margin-top:5px}
+.tag{display:inline-block;background:rgba(255,255,255,.95);color:var(--ink);font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.03em}
+
+/* ---------- botões ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 16px;border-radius:16px;font-weight:800;font-size:1.05rem;
+  background:#fff;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.primary{background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-d)}
+.btn.primary:active:not(:disabled){box-shadow:0 1px 0 var(--pink-d)}
+.btn.purple{background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--purple-d)}
+.btn.ok{background:var(--ok);color:#fff;box-shadow:0 4px 0 var(--ok-d)}
+.btn.bad{background:var(--bad);color:#fff;box-shadow:0 4px 0 var(--bad-d)}
+.btn:disabled{background:#e9e3ef;color:#a79cb8;box-shadow:0 4px 0 #ddd3e6;cursor:not-allowed}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--muted);min-height:44px;font-size:.95rem}
+.row-btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.link-btn{margin-top:14px}
+
+/* ---------- página do nível ---------- */
+.level-head{border-radius:22px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 5px 0 var(--cd);margin-bottom:16px}
+.level-head h2{margin:0 0 2px;font-size:1.35rem}
+.level-head p{margin:0 0 10px;font-size:.88rem;opacity:.95}
+.module{margin-bottom:18px}
+.module h3{margin:0;font-size:1rem}
+.module .mdesc{color:var(--muted);font-size:.84rem;margin:2px 0 8px}
+.lesson-item{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:11px 12px;margin-bottom:9px;box-shadow:0 4px 0 var(--line);text-align:left;transition:transform .08s}
+.lesson-item:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.lesson-item .le{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.6rem;background:var(--soft);flex:none}
+.lesson-item .lt{flex:1;min-width:0}
+.lesson-item .lt b{display:block;font-size:1rem}
+.lesson-item .lt span{font-size:.8rem;color:var(--muted)}
+.lesson-item .ls{font-size:1rem;letter-spacing:1px;color:#e4dcee;white-space:nowrap}
+.lesson-item .ls .on{color:var(--yellow);text-shadow:0 1px 0 #e0a800}
+.lesson-item.next{outline:3px solid var(--c1);outline-offset:-3px}
+.lesson-item.next .lt span{color:var(--c1);font-weight:800}
+.lesson-item:disabled{opacity:.6;cursor:default}
+.lesson-item .lock{font-size:.68rem;font-weight:800;background:#f1ebf7;color:var(--muted);padding:4px 8px;border-radius:99px;text-transform:uppercase}
+
+/* ---------- lição: explicação ---------- */
+.card{background:#fff;border-radius:var(--r);padding:15px;box-shadow:0 4px 0 var(--line);margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:1rem}
+.card p{margin:0 0 8px;line-height:1.45}
+.card p:last-child{margin-bottom:0}
+.hero{text-align:center;margin:2px 0 12px}
+.hero .he{font-size:3rem;line-height:1}
+.hero h2{margin:6px 0 0;font-size:1.45rem}
+.hero small{color:var(--muted);font-weight:700}
+.tips{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.tips li{background:#fff8e1;border-radius:12px;padding:8px 10px;font-size:.9rem;line-height:1.35}
+.en{color:var(--purple-d);font-weight:800}
+.vocab{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.voc{display:flex;align-items:center;gap:6px;background:#fbf7ff;border:2px solid #efe6fb;border-radius:14px;padding:8px 6px 8px 10px;text-align:left;min-height:58px}
+.voc:active{background:#f1e8ff}
+.voc .vt{flex:1;min-width:0}
+.voc b{display:block;color:var(--purple-d);font-size:.95rem;line-height:1.2;word-wrap:break-word}
+.voc span{font-size:.78rem;color:var(--muted);line-height:1.2;display:block}
+.voc .spk{font-size:1.1rem;flex:none}
+.voc.playing{border-color:var(--purple);background:#f1e8ff}
+
+/* ---------- exercícios ---------- */
+.ex-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ex-bar{flex:1;height:16px;background:#ece4f3;border-radius:99px;overflow:hidden}
+.ex-bar>div{height:100%;background:linear-gradient(90deg,var(--pink),var(--orange));border-radius:99px;transition:width .4s ease;min-width:16px}
+.streak{font-weight:900;font-size:.95rem;color:#c9bdd6;min-width:44px;text-align:right}
+.streak.on{color:var(--orange);animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.35)}}
+.ex-body{flex:1}
+.q-type{font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--pink-d);margin-bottom:6px}
+.q{font-size:1.25rem;font-weight:800;line-height:1.35;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 15px;font-weight:700;font-size:1.05rem;box-shadow:0 4px 0 var(--line);transition:transform .08s;min-height:56px}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.sel{border-color:var(--blue);background:#eaf2ff;box-shadow:0 4px 0 #bcd4fb}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 #a6e9bf}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 #f6b9b9;animation:shake .35s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.listen-big{display:flex;gap:10px;justify-content:center;margin:4px 0 18px}
+.listen-big button{width:84px;height:84px;border-radius:24px;background:var(--purple);color:#fff;font-size:2.2rem;box-shadow:0 5px 0 var(--purple-d)}
+.listen-big button.slow{width:62px;height:62px;font-size:1.6rem;align-self:flex-end;background:#a78bfa}
+.listen-big button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--purple-d)}
+.fill{font-size:1.3rem;font-weight:800;line-height:2.1;background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 4px 0 var(--line)}
+.blank{font:inherit;font-weight:800;color:var(--purple-d);border:0;border-bottom:3px dashed var(--purple);background:#f6f0ff;border-radius:8px 8px 0 0;padding:0 6px;text-align:center;outline:none;max-width:100%}
+.blank:focus{background:#ece2ff;border-bottom-style:solid}
+.blank.right{color:var(--ok-d);border-color:var(--ok);background:var(--okbg)}
+.blank.wrong{color:var(--bad-d);border-color:var(--bad);background:var(--badbg);animation:shake .35s}
+.hint{margin-top:12px;font-size:.92rem;color:var(--muted);background:#fff8e1;padding:9px 12px;border-radius:12px}
+.pt-sentence{background:#fff;border-radius:16px;padding:12px 14px;font-weight:800;font-size:1.1rem;box-shadow:0 4px 0 var(--line);margin-bottom:14px}
+.pt-sentence small{display:block;font-size:.75rem;color:var(--muted);font-weight:700}
+.answer-zone{min-height:118px;border-radius:16px;border:3px dashed #d9cce6;padding:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;margin-bottom:16px;transition:background .15s,border-color .15s;background:rgba(255,255,255,.55)}
+.answer-zone.over{border-color:var(--purple);background:#f3ecff}
+.answer-zone.right{border-color:var(--ok);border-style:solid;background:var(--okbg)}
+.answer-zone.wrong{border-color:var(--bad);border-style:solid;background:var(--badbg);animation:shake .35s}
+.az-hint{color:#b1a5c0;font-weight:700;font-size:.92rem;margin:auto}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;border:2px solid var(--line);border-radius:13px;padding:10px 14px;font-weight:800;font-size:1.05rem;box-shadow:0 4px 0 var(--line);min-height:48px}
+.tile.ghost{background:#ece4f3;color:transparent;box-shadow:none;border-color:#ece4f3}
+.tile.lifted{opacity:.3}
+.tile.dragging{position:fixed;z-index:100;pointer-events:none;transform:rotate(-3deg) scale(1.08);box-shadow:0 10px 20px rgba(60,20,90,.25);border-color:var(--purple);margin:0}
+
+/* ---------- feedback (barra inferior) ---------- */
+.ex-foot{position:sticky;bottom:0;margin:16px -16px calc(-16px - env(safe-area-inset-bottom));padding:14px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(255,246,250,.92);backdrop-filter:blur(6px);border-top:2px solid var(--line)}
+.ex-foot.ok{background:var(--okbg);border-color:#a6e9bf;animation:slideup .25s ease}
+.ex-foot.bad{background:var(--badbg);border-color:#f6b9b9;animation:slideup .25s ease}
+@keyframes slideup{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+.fb{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.fb-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;color:#fff;flex:none;font-weight:900}
+.ok .fb-ico{background:var(--ok)} .bad .fb-ico{background:var(--bad)}
+.fb-txt{flex:1;min-width:0}
+.fb-txt b{font-size:1.15rem;display:block}
+.ok .fb-txt b{color:var(--ok-d)} .bad .fb-txt b{color:var(--bad-d)}
+.fb-txt div{font-size:.93rem;margin-top:3px;line-height:1.35}
+.fb-txt .ans{font-weight:800}
+.fb .icon-btn{width:42px;height:42px}
+
+/* ---------- resultado ---------- */
+.result{text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center}
+.result h2{font-size:1.6rem;margin:4px 0 2px}
+.result .sub{color:var(--muted);margin:0 0 10px;font-weight:700}
+.big-stars{font-size:3.2rem;letter-spacing:6px;margin:6px 0 10px}
+.big-stars span{display:inline-block;color:#e4dcee;animation:starIn .5s both}
+.big-stars span.on{color:var(--yellow);text-shadow:0 3px 0 #e0a800}
+@keyframes starIn{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3)}100%{transform:none}}
+.medal-card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 5px 0 var(--line);margin-bottom:12px;display:flex;align-items:center;gap:14px;text-align:left}
+.medal-card .md{font-size:3rem;animation:swing 1.6s ease-in-out infinite;transform-origin:top center}
+@keyframes swing{50%{transform:rotate(8deg)}}
+.medal-card b{display:block;font-size:1.1rem}
+.medal-card span{color:var(--muted);font-size:.88rem}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.new-ach{background:linear-gradient(135deg,#fff3c4,#ffe0ef);border-radius:18px;padding:12px;margin-bottom:10px;text-align:left}
+.new-ach h4{margin:0 0 6px;font-size:.9rem}
+.new-ach div{font-weight:700;font-size:.95rem;padding:3px 0}
+
+/* ---------- medalhas ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.badge{background:#fff;border-radius:18px;padding:12px 6px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.badge .bi{font-size:2rem;line-height:1.1}
+.badge b{display:block;font-size:.8rem;margin-top:4px;line-height:1.2}
+.badge span{display:block;font-size:.7rem;color:var(--muted);line-height:1.2;margin-top:2px}
+.badge.off .bi{filter:grayscale(1);opacity:.35}
+.badge.off b{color:var(--muted)}
+.section-title{font-size:1.05rem;margin:18px 0 10px}
+
+/* ---------- toast e confete ---------- */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;font-size:.9rem;z-index:200;max-width:90vw;animation:fade .25s}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:150;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.foot-note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:auto;padding-top:18px}
+@media (min-width:600px){#app{padding-top:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   CONTEÚDO DO CURSO
+   ========================================================= */
+const LESSONS = {
+  greetings: {
+    title: 'Cumprimentos', en: 'Greetings', emoji: '👋',
+    intro: [
+      'Em inglês, o jeito de cumprimentar muda conforme a hora do dia e com quem você fala. Com as amigas do vôlei, um <span class="en">Hi!</span> ou <span class="en">Hey!</span> já resolve. Com a professora, <span class="en">Good morning!</span> fica super educado. 😉'
+    ],
+    tips: [
+      '<span class="en">Hi</span> e <span class="en">Hello</span> = Oi / Olá.',
+      '<span class="en">How are you?</span> → <span class="en">I\'m fine, thanks!</span>',
+      'Pegadinha: <span class="en">Good night</span> é pra se despedir ou ir dormir. Chegando à noite, diga <span class="en">Good evening</span>!'
+    ],
+    vocab: [
+      ['Hello', 'Olá'], ['Hi', 'Oi'], ['Good morning', 'Bom dia'], ['Good afternoon', 'Boa tarde'],
+      ['Good evening', 'Boa noite (chegando)'], ['Good night', 'Boa noite (indo dormir)'],
+      ['How are you?', 'Como você está?'], ["I'm fine, thanks!", 'Estou bem, obrigada!'],
+      ['Nice to meet you!', 'Prazer em te conhecer!'], ['See you later!', 'Até mais!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Você chega na escola às 7h e encontra a professora. O que você diz? 🏫', options: ['Good morning!', 'Good night!', 'Bye!', 'See you later!'], answer: 'Good morning!' },
+      { type: 'mc', q: 'Sua amiga pergunta: "How are you?" Qual a melhor resposta?', options: ["I'm fine, thanks!", "I'm twelve.", 'Good night!', 'Nice to meet you!'], answer: "I'm fine, thanks!" },
+      { type: 'fill', before: 'Nice to', after: 'you!', answers: ['meet'], hint: 'Prazer em te conhecer!' },
+      { type: 'mc', audio: 'Good afternoon!', q: 'Ouça e escolha o que significa:', options: ['Boa tarde!', 'Bom dia!', 'Boa noite!', 'Até mais!'], answer: 'Boa tarde!' },
+      { type: 'build', pt: 'Oi, como você está?', answer: 'Hi, how are you?', extra: ['is', 'she'] },
+      { type: 'fill', before: 'Good', after: '! Sleep well! 😴', answers: ['night'], hint: 'Boa noite! Durma bem!' },
+      { type: 'build', pt: 'Prazer em te conhecer!', answer: 'Nice to meet you!', extra: ['see', 'good'] }
+    ]
+  },
+
+  tobe: {
+    title: 'Verbo to be', en: 'Verb to be', emoji: '🌟',
+    intro: [
+      'O verbo <span class="en">to be</span> é dois em um: significa <b>ser</b> E <b>estar</b>! Ele muda de acordo com a pessoa:',
+      '<span class="en">I am</span> · <span class="en">You are</span> · <span class="en">He / She / It is</span> · <span class="en">We are</span> · <span class="en">They are</span>'
+    ],
+    tips: [
+      'Versão curtinha (a mais usada!): <span class="en">I\'m, you\'re, she\'s, we\'re, they\'re</span>.',
+      'Pra negar, é só colocar <span class="en">not</span>: <span class="en">I\'m not tired</span> = Não estou cansada.',
+      '<span class="en">It</span> é pra coisas e animais: <span class="en">It is a cat</span> 🐱',
+      'Idade em inglês usa to be: <span class="en">I am 12</span> (eu "sou" 12 anos!).'
+    ],
+    vocab: [
+      ['I am', 'Eu sou / estou'], ['You are', 'Você é / está'], ['He is', 'Ele é / está'], ['She is', 'Ela é / está'],
+      ['It is', 'É / está (coisa, animal)'], ['We are', 'Nós somos / estamos'], ['They are', 'Eles(as) são / estão'],
+      ['happy', 'feliz'], ['tired', 'cansada'], ['best friend', 'melhor amiga']
+    ],
+    exercises: [
+      { type: 'mc', q: 'She ___ my best friend. 👯‍♀️', options: ['am', 'is', 'are'], answer: 'is' },
+      { type: 'mc', q: 'We ___ on the volleyball team. 🏐', options: ['am', 'is', 'are'], answer: 'are' },
+      { type: 'fill', before: 'I', after: 'twelve years old.', answers: ['am', "'m"], hint: 'Eu tenho 12 anos.' },
+      { type: 'mc', q: 'Qual é a forma curta de "I am"?', options: ["I'm", "Im'", "I'am", 'Am'], answer: "I'm" },
+      { type: 'fill', before: 'My cat', after: 'very lazy. 🐈', answers: ['is'], hint: 'Meu gato é muito preguiçoso.' },
+      { type: 'build', pt: 'Elas são minhas amigas.', answer: 'They are my friends.', extra: ['is', 'am'] },
+      { type: 'build', pt: 'Eu não estou cansada.', answer: 'I am not tired.', extra: ['is', 'happy'] }
+    ]
+  },
+
+  numbers: {
+    title: 'Números', en: 'Numbers', emoji: '🔢',
+    intro: [
+      'Números aparecem em tudo: sua idade, o placar do vôlei, o andar do prédio, a bateria do celular (🔋 <span class="en">twenty percent</span>... socorro!).',
+      'De 1 a 12 cada número tem um nome próprio. Depois disso, aparecem padrões que facilitam muito!'
+    ],
+    tips: [
+      'De 13 a 19 terminam em <span class="en">-teen</span>: <span class="en">thirteen, fourteen, fifteen</span>... Por isso adolescente é <span class="en">teenager</span>! 🤩',
+      'As dezenas terminam em <span class="en">-ty</span>: <span class="en">twenty, thirty, forty</span>...',
+      'Números compostos levam hífen: <span class="en">twenty-five</span> = 25.'
+    ],
+    vocab: [
+      ['one', '1'], ['two', '2'], ['three', '3'], ['four', '4'], ['five', '5'], ['six', '6'], ['seven', '7'],
+      ['eight', '8'], ['nine', '9'], ['ten', '10'], ['eleven', '11'], ['twelve', '12'], ['fifteen', '15'],
+      ['twenty', '20'], ['thirty', '30'], ['one hundred', '100']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Como se diz 12 em inglês?', options: ['twelve', 'twenty', 'two', 'eleven'], answer: 'twelve' },
+      { type: 'mc', audio: 'seventeen', q: 'Ouça e escolha o número:', options: ['7', '17', '70', '71'], answer: '17' },
+      { type: 'fill', before: 'Five + five =', after: '', answers: ['ten'], hint: 'Escreva o número por extenso, em inglês.' },
+      { type: 'mc', q: 'A palavra "teenager" (adolescente) vem dos números que terminam em...', options: ['-teen', '-ty', '-one', '-ger'], answer: '-teen' },
+      { type: 'mc', q: 'No vôlei, um set vai até 25 pontos. Como se diz 25? 🏐', options: ['twenty-five', 'twelve-five', 'fifty-two', 'two-five'], answer: 'twenty-five' },
+      { type: 'fill', before: 'I am', after: 'years old. (12)', answers: ['twelve', '12'], hint: 'Eu tenho 12 anos.' },
+      { type: 'build', pt: 'Eu tenho dois cachorros.', answer: 'I have two dogs.', extra: ['three', 'has'] }
+    ]
+  },
+
+  colors: {
+    title: 'Cores', en: 'Colors', emoji: '🎨',
+    intro: [
+      'Hora de colorir! Uma regra importante: em inglês a cor vem <b>antes</b> da coisa. É o contrário do português!',
+      '<span class="en">a red ball</span> = uma bola vermelha 🔴 · <span class="en">a pink phone</span> = um celular rosa 📱'
+    ],
+    tips: [
+      'Cor não tem plural nem feminino: <span class="en">blue shoes</span>, <span class="en">blue shirt</span>. Fácil!',
+      'Pra perguntar a cor: <span class="en">What color is it?</span>',
+      '<span class="en">light blue</span> = azul-claro · <span class="en">dark blue</span> = azul-escuro.'
+    ],
+    vocab: [
+      ['red', 'vermelho'], ['blue', 'azul'], ['yellow', 'amarelo'], ['green', 'verde'], ['pink', 'rosa'],
+      ['purple', 'roxo'], ['orange', 'laranja'], ['black', 'preto'], ['white', 'branco'], ['gray', 'cinza'], ['brown', 'marrom']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Qual a cor do céu num dia bonito? ☀️', options: ['blue', 'red', 'brown', 'black'], answer: 'blue' },
+      { type: 'mc', q: 'Como se diz "uma bola amarela"?', options: ['a yellow ball', 'a ball yellow', 'yellow a ball', 'a balls yellow'], answer: 'a yellow ball' },
+      { type: 'fill', before: 'Bananas are', after: '. 🍌', answers: ['yellow'], hint: 'Bananas são amarelas.' },
+      { type: 'mc', audio: 'purple', q: 'Ouça e escolha a cor:', options: ['roxo', 'rosa', 'laranja', 'cinza'], answer: 'roxo' },
+      { type: 'build', pt: 'Meu celular é rosa.', answer: 'My phone is pink.', extra: ['purple', 'are'] },
+      { type: 'fill', before: 'Black + white =', after: '', answers: ['gray', 'grey'], hint: 'Preto + branco = cinza' },
+      { type: 'build', pt: 'Eu tenho uma mochila roxa.', answer: 'I have a purple backpack.', extra: ['red', 'is'] }
+    ]
+  },
+
+  family: {
+    title: 'Família', en: 'Family', emoji: '👨‍👩‍👧',
+    intro: [
+      'Vamos falar da sua galera de casa! Pra dizer de quem é alguma coisa, o inglês usa <span class="en">\'s</span>:',
+      '<span class="en">my mom\'s phone</span> = o celular da minha mãe · <span class="en">my brother\'s dog</span> = o cachorro do meu irmão 🐶'
+    ],
+    tips: [
+      'Pegadinha! <span class="en">parents</span> = pai e mãe. Parentes em geral são <span class="en">relatives</span>. 😜',
+      '<span class="en">cousin</span> serve pra primo E prima.',
+      'Pra apresentar alguém: <span class="en">This is my sister</span> = Essa é minha irmã.'
+    ],
+    vocab: [
+      ['mom', 'mãe'], ['dad', 'pai'], ['parents', 'pais (pai e mãe)'], ['sister', 'irmã'], ['brother', 'irmão'],
+      ['grandma', 'avó'], ['grandpa', 'avô'], ['aunt', 'tia'], ['uncle', 'tio'], ['cousin', 'primo / prima'], ['family', 'família']
+    ],
+    exercises: [
+      { type: 'mc', q: 'O que significa "parents"?', options: ['pais (pai e mãe)', 'parentes', 'primos', 'avós'], answer: 'pais (pai e mãe)' },
+      { type: 'mc', q: 'A mãe da sua mãe é sua...', options: ['grandma', 'aunt', 'sister', 'cousin'], answer: 'grandma' },
+      { type: 'fill', before: 'My', after: "is my dad's brother.", answers: ['uncle'], hint: 'Meu tio é o irmão do meu pai.' },
+      { type: 'mc', q: 'Como se diz "o cachorro do meu irmão"?', options: ["my brother's dog", "my dog's brother", 'the dog of brother my', "brother's my dog"], answer: "my brother's dog" },
+      { type: 'build', pt: 'Minha irmã gosta de música.', answer: 'My sister likes music.', extra: ['like', 'brother'] },
+      { type: 'fill', before: 'I have one', after: 'and one sister.', answers: ['brother'], hint: 'Eu tenho um irmão e uma irmã.' },
+      { type: 'build', pt: 'Esta é minha família.', answer: 'This is my family.', extra: ['are', 'mom'] }
+    ]
+  },
+
+  routine: {
+    title: 'Rotina', en: 'Daily routine', emoji: '⏰',
+    intro: [
+      'Pra contar o que você faz todo dia, usamos o <b>presente simples</b>: <span class="en">I wake up, I go to school, I play volleyball</span>...',
+      'O segredo: com <span class="en">he / she / it</span> o verbo ganha um <b>-s</b>: <span class="en">She plays volleyball</span>. <span class="en">He goes to school</span>.'
+    ],
+    tips: [
+      '<span class="en">every day</span> = todo dia.',
+      '<span class="en">in the morning</span> (de manhã) · <span class="en">in the afternoon</span> (à tarde) · <span class="en">at night</span> (à noite).',
+      'Alguns verbos ganham <b>-es</b>: <span class="en">go → goes</span>, <span class="en">watch → watches</span>.'
+    ],
+    vocab: [
+      ['wake up', 'acordar'], ['brush my teeth', 'escovar os dentes'], ['have breakfast', 'tomar café da manhã'],
+      ['go to school', 'ir pra escola'], ['have lunch', 'almoçar'], ['do homework', 'fazer a lição de casa'],
+      ['play volleyball', 'jogar vôlei'], ['listen to music', 'ouvir música'], ['take a shower', 'tomar banho'], ['go to bed', 'ir dormir']
+    ],
+    exercises: [
+      { type: 'mc', q: 'I ___ up at 6:30 every day. ⏰', options: ['wake', 'wakes', 'waking'], answer: 'wake' },
+      { type: 'mc', q: 'She ___ volleyball on Tuesdays. 🏐', options: ['play', 'plays', 'playing'], answer: 'plays' },
+      { type: 'fill', before: 'I brush my', after: 'after lunch. 🪥', answers: ['teeth'], hint: 'Eu escovo os dentes depois do almoço.' },
+      { type: 'mc', q: 'O que significa "do homework"?', options: ['fazer a lição de casa', 'arrumar a casa', 'ir pra casa', 'trabalhar em casa'], answer: 'fazer a lição de casa' },
+      { type: 'build', pt: 'Eu ouço música à noite.', answer: 'I listen to music at night.', extra: ['listens', 'in'] },
+      { type: 'fill', before: 'My brother', after: 'to bed at 10.', answers: ['goes'], hint: 'Meu irmão vai dormir às 10. (Lembra do -es com "he"!)' },
+      { type: 'build', pt: 'Eu vou pra escola de manhã.', answer: 'I go to school in the morning.', extra: ['at', 'goes'] }
+    ]
+  },
+
+  food: {
+    title: 'Comida', en: 'Food', emoji: '🍕',
+    intro: [
+      'Bateu a fome? 😋 Pra dizer do que você gosta, use <span class="en">I like</span>. Do que não gosta: <span class="en">I don\'t like</span>.',
+      '<span class="en">I like pizza!</span> 🍕 · <span class="en">I don\'t like broccoli.</span> 🥦'
+    ],
+    tips: [
+      '<span class="en">I\'m hungry</span> = estou com fome · <span class="en">I\'m thirsty</span> = estou com sede.',
+      'Pra pedir com educação: <span class="en">Can I have some water, please?</span>',
+      'Pão de queijo em inglês? <span class="en">cheese bread</span>! 🧀🍞'
+    ],
+    vocab: [
+      ['pizza', 'pizza'], ['ice cream', 'sorvete'], ['rice and beans', 'arroz e feijão'], ['chicken', 'frango'],
+      ['bread', 'pão'], ['cheese', 'queijo'], ['apple', 'maçã'], ['juice', 'suco'], ['water', 'água'],
+      ["I'm hungry", 'Estou com fome'], ["I'm thirsty", 'Estou com sede']
+    ],
+    exercises: [
+      { type: 'mc', q: 'O clássico prato brasileiro, arroz e feijão, em inglês é...', options: ['rice and beans', 'rice and beings', 'race and beans', 'beans and rices'], answer: 'rice and beans' },
+      { type: 'mc', audio: 'ice cream', q: 'Ouça e escolha a comida:', options: ['sorvete', 'queijo', 'suco', 'frango'], answer: 'sorvete' },
+      { type: 'fill', before: "I'm", after: "! Let's eat pizza. 🍕", answers: ['hungry'], hint: 'Estou com fome! Vamos comer pizza.' },
+      { type: 'mc', q: 'Depois do treino de vôlei você está morrendo de sede. Você diz:', options: ["I'm thirsty!", "I'm hungry!", "I'm cheese!", "I'm tired!"], answer: "I'm thirsty!" },
+      { type: 'build', pt: 'Eu não gosto de brócolis.', answer: "I don't like broccoli.", extra: ['likes', 'do'] },
+      { type: 'fill', before: 'Can I have some orange', after: ', please? 🍊', answers: ['juice'], hint: 'Posso tomar um suco de laranja, por favor?' },
+      { type: 'build', pt: 'Eu amo pão de queijo!', answer: 'I love cheese bread!', extra: ['likes', 'milk'] }
+    ]
+  },
+
+  questions: {
+    title: 'Perguntas simples', en: 'Simple questions', emoji: '❓',
+    intro: [
+      'Agora você vai puxar papo! As palavras de pergunta (as <b>WH-questions</b>) vêm no começo da frase:',
+      '<span class="en">What</span> (o quê / qual) · <span class="en">Where</span> (onde) · <span class="en">Who</span> (quem) · <span class="en">When</span> (quando) · <span class="en">Why</span> (por quê) · <span class="en">How</span> (como)'
+    ],
+    tips: [
+      'Com o verbo to be, ele pula pra frente: <span class="en">You are happy</span> → <span class="en">Are you happy?</span>',
+      'Respostas curtas: <span class="en">Yes, I am.</span> / <span class="en">No, I\'m not.</span>',
+      '<span class="en">How old are you?</span> é a pergunta da idade.'
+    ],
+    vocab: [
+      ['What?', 'O quê? / Qual?'], ['Where?', 'Onde?'], ['Who?', 'Quem?'], ['When?', 'Quando?'], ['Why?', 'Por quê?'], ['How?', 'Como?'],
+      ["What's your name?", 'Qual é o seu nome?'], ['How old are you?', 'Quantos anos você tem?'],
+      ['Where are you from?', 'De onde você é?'], ["What's your favorite song?", 'Qual sua música favorita?']
+    ],
+    exercises: [
+      { type: 'mc', q: '___ is your name?', options: ['What', 'Where', 'Who', 'When'], answer: 'What' },
+      { type: 'mc', q: '___ are you from? — I\'m from Brazil! 🇧🇷', options: ['Where', 'When', 'Who', 'Why'], answer: 'Where' },
+      { type: 'fill', before: 'How', after: "are you? — I'm twelve.", answers: ['old'], hint: 'Quantos anos você tem? — Tenho doze.' },
+      { type: 'mc', q: 'Are you tired? — Yes, I ___.', options: ['am', 'is', 'are', 'do'], answer: 'am' },
+      { type: 'mc', audio: 'Who is your best friend?', q: 'Ouça e escolha a tradução:', options: ['Quem é sua melhor amiga?', 'Onde está sua melhor amiga?', 'Quando você vê sua melhor amiga?', 'Por que ela é sua melhor amiga?'], answer: 'Quem é sua melhor amiga?' },
+      { type: 'build', pt: 'Você é do Brasil?', answer: 'Are you from Brazil?', extra: ['is', 'Where'] },
+      { type: 'build', pt: 'Qual é a sua música favorita?', answer: 'What is your favorite song?', extra: ['Where', 'are'] }
+    ]
+  }
+};
+
+const soon = (id, title, emoji, sub) => ({ id, title, emoji, sub, soon: true });
+
+const LEVELS = [
+  {
+    id: 'iniciante', name: 'Iniciante', emoji: '🌱', sub: 'Primeiros passos no inglês',
+    c1: '#ff5d8f', c2: '#ff9a3c', cd: '#e0416f', soft: '#ffe6ef',
+    modules: [
+      { title: 'Módulo 1 · Primeiros passos', desc: 'Dizer oi, falar de você e contar até 100', lessons: ['greetings', 'tobe', 'numbers'] },
+      { title: 'Módulo 2 · Meu mundo', desc: 'Cores, família e as comidas que você ama', lessons: ['colors', 'family', 'food'] },
+      { title: 'Módulo 3 · Meu dia a dia', desc: 'Contar sua rotina e fazer perguntas', lessons: ['routine', 'questions'] }
+    ]
+  },
+  {
+    id: 'intermediario', name: 'Intermediário', emoji: '🚀', sub: 'Contar histórias e comparar coisas', soon: true,
+    c1: '#8b5cf6', c2: '#3b82f6', cd: '#6d3fe0', soft: '#efe8ff',
+    modules: [
+      { title: 'Módulo 1 · Agora mesmo', desc: 'O que está acontecendo neste momento', lessons: [
+        soon('i-cont', 'Presente contínuo', '🎬', 'I am playing...'), soon('i-there', 'There is / There are', '🏫', 'O que tem na escola'), soon('i-places', 'Lugares da cidade', '🗺️', 'Onde fica?') ] },
+      { title: 'Módulo 2 · Contando histórias', desc: 'Falar do que aconteceu', lessons: [
+        soon('i-was', 'Was / Were', '📸', 'Passado do to be'), soon('i-past', 'Passado regular', '📝', 'played, watched...'), soon('i-irreg', 'Passado irregular', '🌀', 'went, had, saw...') ] },
+      { title: 'Módulo 3 · Comparando e planejando', desc: 'Quem é mais alto? O que vai rolar?', lessons: [
+        soon('i-comp', 'Comparativos', '⚖️', 'taller, better...'), soon('i-super', 'Superlativos', '🏆', 'the best!'), soon('i-going', 'Going to', '📅', 'Planos pro fim de semana') ] }
+    ]
+  },
+  {
+    id: 'avancado', name: 'Avançado', emoji: '🏆', sub: 'Conversar como gente grande', soon: true,
+    c1: '#14b8a6', c2: '#22c55e', cd: '#0e9384', soft: '#dbf8f2',
+    modules: [
+      { title: 'Módulo 1 · Experiências', desc: 'O que você já fez na vida', lessons: [
+        soon('a-perfect', 'Present perfect', '✈️', 'Have you ever...?'), soon('a-since', 'For / Since', '⏳', 'Há quanto tempo?') ] },
+      { title: 'Módulo 2 · E se...?', desc: 'Imaginar, aconselhar e dar opinião', lessons: [
+        soon('a-cond', 'Condicionais', '🔮', 'If I were...'), soon('a-modals', 'Should / Must / Might', '💡', 'Conselhos e regras'), soon('a-opinion', 'Dando opinião', '🗣️', 'I think that...') ] },
+      { title: 'Módulo 3 · Inglês da vida real', desc: 'Músicas, séries e internet', lessons: [
+        soon('a-phrasal', 'Phrasal verbs', '🧩', 'give up, find out...'), soon('a-slang', 'Gírias e expressões', '😎', 'No way! / Same!'), soon('a-songs', 'Inglês nas músicas', '🎧', 'Entendendo letras') ] }
+    ]
+  }
+];
+
+const ACHIEVEMENTS = [
+  { id: 'first', icon: '🚀', name: 'Primeiro passo', desc: 'Concluir a 1ª lição', test: s => doneCount(s) >= 1 },
+  { id: 'perfect', icon: '💎', name: 'Perfeitinha', desc: '3 estrelas numa lição', test: s => Object.values(s.lessons).some(l => l.stars === 3) },
+  { id: 'streak10', icon: '⚡', name: 'Imparável', desc: '10 acertos seguidos', test: s => s.bestStreak >= 10 },
+  { id: 'listener', icon: '🎧', name: 'Ouvido de ouro', desc: 'Ouvir 30 pronúncias', test: s => s.listens >= 30 },
+  { id: 'five', icon: '🔥', name: 'Pegando fogo', desc: 'Concluir 5 lições', test: s => doneCount(s) >= 5 },
+  { id: 'fifty', icon: '🎯', name: 'Mira certeira', desc: '50 respostas certas', test: s => s.correct >= 50 },
+  { id: 'beginner', icon: '🏆', name: 'Iniciante completa', desc: 'Todas as lições do Iniciante', test: s => levelDone(s, LEVELS[0]) === levelTotal(LEVELS[0]) },
+  { id: 'allgold', icon: '👑', name: 'Chuva de ouro', desc: '3 estrelas em todo o Iniciante', test: s => levelLessons(LEVELS[0]).every(id => (s.lessons[id] || {}).stars === 3) },
+  { id: 'comeback', icon: '💪', name: 'Não desisto!', desc: 'Refazer uma lição', test: s => Object.values(s.lessons).some(l => l.attempts >= 2) }
+];
+
+const PRAISE = ['Arrasou! 🎉', 'Mandou bem, Fer! ✨', 'Isso aí! 💥', 'Ponto pra você! 🏐', 'Perfeito! 🌟', 'Que orgulho! 💖', 'Você é fera! 🐯', 'Sensacional! 🚀'];
+const ENCOURAGE = ['Quase! Bora pra próxima 💪', 'Errar faz parte do treino! 🏐', 'Tranquilo, agora você já sabe! 😉', 'Foi por pouco! 🤏', 'Respira e vai! Você consegue 💜'];
+const TIPS = [
+  '<b>Good evening</b> é "boa noite" quando você chega. <b>Good night</b> é quando vai dormir! 😴',
+  'Ouvir suas músicas favoritas em inglês treina muito o ouvido! 🎧',
+  'Toque no 🔊 e repita em voz alta. Ninguém tá olhando! 😄',
+  '<b>Parents</b> = pai e mãe. Parentes = <b>relatives</b>. Pegadinha! 😜',
+  'Errar faz parte. Cada erro é um treino a mais! 💪',
+  'Muda o idioma do celular pra inglês por um dia. Desafio aceito? 📱',
+  'Em inglês a cor vem antes: <b>a pink phone</b>, não "a phone pink"! 🎨'
+];
+
+/* =========================================================
+   ESTADO E ARMAZENAMENTO
+   ========================================================= */
+const KEY = 'inglesFernanda.v1';
+const freshState = () => ({ lessons: {}, correct: 0, answered: 0, streak: 0, bestStreak: 0, listens: 0, achievements: {} });
+let S = load();
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && typeof d === 'object' && d.lessons) return Object.assign(freshState(), d);
+  } catch (e) {}
+  return freshState();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const levelLessons = lv => lv.modules.flatMap(m => m.lessons).filter(l => typeof l === 'string');
+const levelTotal = lv => lv.modules.reduce((n, m) => n + m.lessons.length, 0);
+const levelDone = (s, lv) => levelLessons(lv).filter(id => s.lessons[id] && s.lessons[id].done).length;
+const doneCount = s => Object.values(s.lessons).filter(l => l.done).length;
+const totalStars = s => Object.values(s.lessons).reduce((n, l) => n + (l.stars || 0), 0);
+const MEDAL = { 1: ['🥉', 'Medalha de bronze'], 2: ['🥈', 'Medalha de prata'], 3: ['🥇', 'Medalha de ouro'] };
+
+function checkAchievements() {
+  const fresh = [];
+  ACHIEVEMENTS.forEach(a => {
+    if (!S.achievements[a.id] && a.test(S)) { S.achievements[a.id] = Date.now(); fresh.push(a); }
+  });
+  if (fresh.length) save();
+  return fresh;
+}
+
+/* =========================================================
+   UTILITÁRIOS
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:"¿¡]/g, ' ').replace(/\s+/g, ' ').trim();
+const starsHTML = (n, max = 3) => Array.from({ length: max }, (_, i) => `<span class="${i < n ? 'on' : ''}">★</span>`).join('');
+
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2600);
+}
+
+function confetti(n = 60) {
+  const colors = ['#ff5d8f', '#ffc93c', '#8b5cf6', '#14b8a6', '#ff9a3c', '#3b82f6'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = pick(colors);
+    c.style.animationDuration = (1.8 + Math.random() * 1.8) + 's';
+    c.style.animationDelay = Math.random() * .5 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+}
+
+/* Sons curtinhos de acerto/erro (Web Audio, sem arquivos) */
+let actx = null;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [660, 880] : [300, 220];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = ok ? 'sine' : 'triangle'; o.frequency.value = f;
+      const t = actx.currentTime + i * 0.11;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.2);
+    });
+  } catch (e) {}
+}
+
+/* Pronúncia (speechSynthesis, voz en-US) */
+let enVoice = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  const us = vs.filter(v => /en[-_]US/i.test(v.lang));
+  const pref = ['Samantha', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Allison', 'Ava'];
+  enVoice = pref.map(p => us.find(v => v.name.includes(p))).find(Boolean) || us[0] || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, slow) {
+  if (!('speechSynthesis' in window)) { toast('Seu navegador não tem voz 😕 Tente no Chrome ou Safari.'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/___/g, 'blank'));
+  u.lang = 'en-US';
+  if (enVoice) u.voice = enVoice;
+  u.rate = slow ? 0.6 : 0.9;
+  speechSynthesis.speak(u);
+  S.listens++; save();
+}
+
+/* =========================================================
+   ROTAS
+   ========================================================= */
+let L = null; // sessão da lição atual
+function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+window.addEventListener('hashchange', render);
+function render() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  window.scrollTo(0, 0);
+  if (h[0] === 'level' && LEVELS.find(l => l.id === h[1])) return renderLevel(LEVELS.find(l => l.id === h[1]));
+  if (h[0] === 'lesson' && LESSONS[h[1]]) return startLesson(h[1]);
+  if (h[0] === 'medals') return renderMedals();
+  renderHome();
+}
+const levelOf = id => LEVELS.find(lv => levelLessons(lv).includes(id));
+const styleVars = lv => `--c1:${lv.c1};--c2:${lv.c2};--cd:${lv.cd};--soft:${lv.soft}`;
+
+/* =========================================================
+   TELA INICIAL
+   ========================================================= */
+function renderHome() {
+  L = null;
+  const hr = new Date().getHours();
+  const hello = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  const acc = S.answered ? Math.round(S.correct / S.answered * 100) : 0;
+  const medals = doneCount(S) + Object.keys(S.achievements).length;
+  app.innerHTML = `<div class="fade">
+    <div class="top">
+      <div class="logo">🦜</div>
+      <h1>Inglês da Fernanda<small>${hello}, Fer! 👋</small></h1>
+    </div>
+    <div class="mascot"><div class="bird">🦜</div><div class="bubble"><b>Lola diz:</b> ${pick(TIPS)}</div></div>
+    <div class="stats">
+      <div class="stat"><b>⭐ ${totalStars(S)}</b><span>estrelas</span></div>
+      <div class="stat"><b>🏅 ${medals}</b><span>medalhas</span></div>
+      <div class="stat"><b>✅ ${doneCount(S)}</b><span>lições</span></div>
+      <div class="stat"><b>🎯 ${acc}%</b><span>acertos</span></div>
+    </div>
+    <div class="levels">${LEVELS.map(lv => {
+      const tot = levelTotal(lv), done = levelDone(S, lv);
+      const st = levelLessons(lv).reduce((n, id) => n + ((S.lessons[id] || {}).stars || 0), 0);
+      return `<button class="level-card ${lv.soon ? 'soon' : ''}" style="${styleVars(lv)}" data-lv="${lv.id}">
+        <div class="lv-emoji">${lv.emoji}</div>
+        <div class="lv-info">
+          <h2>${lv.name} ${lv.soon ? '<span class="tag">em breve</span>' : ''}</h2>
+          <p>${lv.sub}</p>
+          <div class="pbar"><div style="width:${tot ? done / tot * 100 : 0}%"></div></div>
+          <div class="lv-meta"><span>${lv.soon ? `${tot} lições chegando 🔒` : `${done}/${tot} lições`}</span><span>${lv.soon ? '' : `⭐ ${st}/${levelLessons(lv).length * 3}`}</span></div>
+        </div>
+      </button>`;
+    }).join('')}</div>
+    <button class="btn link-btn" id="toMedals">🏅 Minhas medalhas</button>
+    <div class="foot-note">Feito com 💖 pra Fernanda · seu progresso fica salvo neste aparelho</div>
+  </div>`;
+  app.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => go('#/level/' + b.dataset.lv));
+  $('#toMedals').onclick = () => go('#/medals');
+}
+
+/* =========================================================
+   PÁGINA DO NÍVEL
+   ========================================================= */
+function renderLevel(lv) {
+  L = null;
+  const ids = levelLessons(lv);
+  const nextId = ids.find(id => !(S.lessons[id] && S.lessons[id].done));
+  const tot = levelTotal(lv), done = levelDone(S, lv);
+  app.innerHTML = `<div class="fade" style="${styleVars(lv)}">
+    <div class="top"><button class="icon-btn" id="back" aria-label="Voltar">←</button><h1>${lv.emoji} ${lv.name}</h1></div>
+    <div class="level-head">
+      <h2>${lv.soon ? 'Em breve! 🔒' : done === tot ? 'Nível completo! 🏆' : 'Bora aprender! 💪'}</h2>
+      <p>${lv.soon ? 'A estrutura já está pronta. As lições vão chegar em breve — termine o Iniciante enquanto isso!' : `${done} de ${tot} lições concluídas`}</p>
+      <div class="pbar"><div style="width:${tot ? done / tot * 100 : 0}%"></div></div>
+    </div>
+    ${lv.modules.map(m => `<div class="module">
+      <h3>${m.title}</h3><div class="mdesc">${m.desc}</div>
+      ${m.lessons.map(l => {
+        if (typeof l !== 'string') return `<button class="lesson-item" disabled>
+          <div class="le">${l.emoji}</div><div class="lt"><b>${l.title}</b><span>${l.sub}</span></div><span class="lock">em breve</span></button>`;
+        const ls = LESSONS[l], rec = S.lessons[l] || {};
+        return `<button class="lesson-item ${l === nextId ? 'next' : ''}" data-lesson="${l}">
+          <div class="le">${ls.emoji}</div>
+          <div class="lt"><b>${ls.title}</b><span>${l === nextId ? 'Próxima lição ▶' : ls.en}</span></div>
+          <div class="ls">${starsHTML(rec.stars || 0)}</div></button>`;
+      }).join('')}
+    </div>`).join('')}
+  </div>`;
+  $('#back').onclick = () => go('#/');
+  app.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => go('#/lesson/' + b.dataset.lesson));
+}
+
+/* =========================================================
+   LIÇÃO: EXPLICAÇÃO + VOCABULÁRIO
+   ========================================================= */
+function startLesson(id) {
+  const lesson = LESSONS[id];
+  L = { id, lesson, level: levelOf(id), i: 0, correct: 0, checked: false };
+  L.items = lesson.exercises.map(ex => Object.assign({}, ex, ex.options ? { options: shuffle(ex.options) } : {}));
+  renderLearn();
+}
+
+function renderLearn() {
+  const { lesson, level } = L;
+  app.innerHTML = `<div class="fade" style="${styleVars(level)}">
+    <div class="top"><button class="icon-btn" id="back" aria-label="Voltar">←</button><h1>${level.emoji} ${level.name}</h1></div>
+    <div class="hero"><div class="he">${lesson.emoji}</div><h2>${lesson.title}</h2><small>${lesson.en}</small></div>
+    <div class="card"><h3>📖 Entendendo</h3>${lesson.intro.map(p => `<p>${p}</p>`).join('')}</div>
+    <div class="card"><h3>💡 Dicas rápidas</h3><ul class="tips">${lesson.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>
+    <div class="card"><h3>🗂️ Vocabulário <small style="color:var(--muted);font-weight:600">· toque pra ouvir</small></h3>
+      <div class="vocab">${lesson.vocab.map(([en, pt], i) => `<button class="voc" data-i="${i}"><div class="vt"><b>${esc(en)}</b><span>${esc(pt)}</span></div><span class="spk">🔊</span></button>`).join('')}</div>
+    </div>
+    <div class="row-btns"><button class="btn primary" id="practice">Bora praticar! 🚀</button></div>
+  </div>`;
+  $('#back').onclick = () => go('#/level/' + level.id);
+  app.querySelectorAll('.voc').forEach(b => b.onclick = () => {
+    app.querySelectorAll('.voc.playing').forEach(x => x.classList.remove('playing'));
+    b.classList.add('playing'); setTimeout(() => b.classList.remove('playing'), 900);
+    speak(lesson.vocab[+b.dataset.i][0]);
+  });
+  $('#practice').onclick = () => { window.scrollTo(0, 0); renderExercise(); };
+}
+
+/* =========================================================
+   EXERCÍCIOS
+   ========================================================= */
+function renderExercise() {
+  const ex = L.items[L.i];
+  L.checked = false; L.sel = null;
+  let body = '';
+  if (ex.type === 'mc') {
+    body = `<div class="q-type">${ex.audio ? '🎧 Ouça com atenção' : 'Escolha a resposta certa'}</div>
+      ${ex.audio ? `<div class="listen-big"><button id="play" aria-label="Ouvir">🔊</button><button class="slow" id="playSlow" aria-label="Ouvir devagar">🐢</button></div>` : ''}
+      <div class="q">${esc(ex.q)}</div>
+      <div class="opts">${ex.options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  } else if (ex.type === 'fill') {
+    const w = Math.max(...ex.answers.map(a => a.length), 4) + 2;
+    body = `<div class="q-type">Complete a frase</div>
+      <div class="fill">${esc(ex.before)} <input class="blank" id="blank" style="width:${w}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Resposta">${/^[!?.,]/.test(ex.after) ? '' : ' '}${esc(ex.after)}</div>
+      <div class="hint">💡 ${esc(ex.hint)}</div>`;
+  } else {
+    body = `<div class="q-type">Monte a frase em inglês</div>
+      <div class="pt-sentence"><small>Traduza:</small>"${esc(ex.pt)}"</div>
+      <div class="answer-zone" id="az"></div>
+      <div class="bank" id="bank"></div>`;
+  }
+  app.innerHTML = `<div class="ex-top">
+      <button class="icon-btn" id="quit" aria-label="Sair da lição">✕</button>
+      <div class="ex-bar"><div style="width:${L.i / L.items.length * 100}%"></div></div>
+      <span class="streak ${S.streak >= 2 ? 'on' : ''}">🔥 ${S.streak}</span>
+    </div>
+    <div class="ex-body fade" id="exBody">${body}</div>
+    <div class="ex-foot" id="foot"><button class="btn primary" id="check" disabled>Verificar</button></div>`;
+
+  $('#quit').onclick = () => go('#/level/' + L.level.id);
+  $('#check').onclick = check;
+
+  if (ex.type === 'mc') {
+    if (ex.audio) {
+      $('#play').onclick = () => speak(ex.audio);
+      $('#playSlow').onclick = () => speak(ex.audio, true);
+      setTimeout(() => speak(ex.audio), 350);
+    }
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (L.checked) return;
+      app.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel'); L.sel = ex.options[+b.dataset.i];
+      $('#check').disabled = false;
+    });
+  } else if (ex.type === 'fill') {
+    const inp = $('#blank');
+    inp.oninput = () => { $('#check').disabled = !inp.value.trim(); };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (!L.checked && inp.value.trim()) check(); else if (L.checked) next(); } };
+    setTimeout(() => inp.focus({ preventScroll: true }), 50);
+  } else {
+    setupBuild(ex);
+  }
+}
+
+/* ---- montar frase: tocar ou arrastar ---- */
+function setupBuild(ex) {
+  const words = ex.answer.split(' ').concat(ex.extra || []);
+  L.tiles = shuffle(words.map((t, id) => ({ id, t })));
+  L.order = [];
+  drawBuild();
+  $('#exBody').addEventListener('pointerdown', onTileDown);
+}
+const tileText = id => L.tiles.find(t => t.id === id).t;
+function drawBuild() {
+  const az = $('#az'), bank = $('#bank');
+  az.innerHTML = L.order.length ? L.order.map(id => `<button class="tile" data-id="${id}">${esc(tileText(id))}</button>`).join('')
+    : '<span class="az-hint">Arraste ou toque nas palavras 👇</span>';
+  bank.innerHTML = L.tiles.map(t => L.order.includes(t.id)
+    ? `<span class="tile ghost">${esc(t.t)}</span>`
+    : `<button class="tile" data-id="${t.id}">${esc(t.t)}</button>`).join('');
+  $('#check').disabled = L.order.length === 0;
+}
+let drag = null;
+const inside = (el, e, pad = 14) => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad; };
+function onTileDown(e) {
+  const el = e.target.closest('.tile[data-id]');
+  if (!el || L.checked || drag) return;
+  e.preventDefault();
+  drag = { id: +el.dataset.id, el, x0: e.clientX, y0: e.clientY, from: el.closest('#az') ? 'az' : 'bank', moving: false };
+  window.addEventListener('pointermove', onTileMove);
+  window.addEventListener('pointerup', onTileUp);
+  window.addEventListener('pointercancel', onTileUp);
+}
+function onTileMove(e) {
+  if (!drag) return;
+  if (!drag.moving) {
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8) return;
+    drag.moving = true;
+    const r = drag.el.getBoundingClientRect();
+    drag.offX = drag.x0 - r.left; drag.offY = drag.y0 - r.top;
+    drag.clone = drag.el.cloneNode(true);
+    drag.clone.classList.add('dragging');
+    document.body.appendChild(drag.clone);
+    drag.el.classList.add('lifted');
+  }
+  drag.clone.style.left = (e.clientX - drag.offX) + 'px';
+  drag.clone.style.top = (e.clientY - drag.offY) + 'px';
+  $('#az').classList.toggle('over', inside($('#az'), e));
+}
+function onTileUp(e) {
+  window.removeEventListener('pointermove', onTileMove);
+  window.removeEventListener('pointerup', onTileUp);
+  window.removeEventListener('pointercancel', onTileUp);
+  const d = drag; drag = null;
+  if (!d) return;
+  if (d.clone) d.clone.remove();
+  const az = $('#az');
+  if (!az) return;
+  az.classList.remove('over');
+  if (!d.moving) {
+    if (e.type !== 'pointercancel') {
+      if (d.from === 'bank') L.order.push(d.id); else L.order = L.order.filter(x => x !== d.id);
+    }
+  } else if (inside(az, e)) {
+    const others = [...az.querySelectorAll('.tile[data-id]')].filter(t => +t.dataset.id !== d.id);
+    let idx = others.length;
+    for (let k = 0; k < others.length; k++) {
+      const r = others[k].getBoundingClientRect();
+      if (e.clientY < r.top || (e.clientY <= r.bottom && e.clientX < r.left + r.width / 2)) { idx = k; break; }
+    }
+    L.order = L.order.filter(x => x !== d.id);
+    L.order.splice(idx, 0, d.id);
+  } else if (d.from === 'az') {
+    L.order = L.order.filter(x => x !== d.id);
+  }
+  drawBuild();
+}
+
+/* ---- correção ---- */
+function check() {
+  if (L.checked) return;
+  const ex = L.items[L.i];
+  let ok = false, correctText = '', sayText = '';
+  if (ex.type === 'mc') {
+    ok = L.sel === ex.answer;
+    correctText = ex.answer;
+    sayText = ex.audio || (/[a-z]/i.test(ex.answer) && !/[ãçéêíóú]/i.test(ex.answer) ? ex.q.includes('___') ? ex.q.replace('___', ex.answer).replace(/[^\x00-\x7F]+/g, '').trim() : ex.answer : '');
+    app.querySelectorAll('.opt').forEach(b => {
+      const v = ex.options[+b.dataset.i];
+      b.disabled = true;
+      if (v === ex.answer) b.classList.add('right');
+      else if (v === L.sel) b.classList.add('wrong');
+    });
+  } else if (ex.type === 'fill') {
+    const inp = $('#blank');
+    ok = ex.answers.some(a => norm(a) === norm(inp.value));
+    inp.readOnly = true;
+    inp.classList.add(ok ? 'right' : 'wrong');
+    correctText = `${ex.before} ${ex.answers[0]} ${ex.after}`.replace(/\s+([!?.,])/g, '$1').trim();
+    sayText = correctText.replace(/\(.*?\)/g, '').replace(/[^\x00-\x7F]+/g, '').trim();
+  } else {
+    const built = L.order.map(tileText).join(' ');
+    ok = norm(built) === norm(ex.answer);
+    $('#az').classList.add(ok ? 'right' : 'wrong');
+    correctText = sayText = ex.answer;
+  }
+  L.checked = true;
+  S.answered++;
+  if (ok) { S.correct++; L.correct++; S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak); }
+  else S.streak = 0;
+  save();
+  beep(ok);
+
+  const st = app.querySelector('.streak');
+  st.textContent = '🔥 ' + S.streak; st.classList.toggle('on', S.streak >= 2);
+  if (ok && S.streak >= 2) { st.classList.remove('on'); void st.offsetWidth; st.classList.add('on'); }
+
+  const msg = ok ? pick(PRAISE) : pick(ENCOURAGE);
+  const extra = ok
+    ? (S.streak >= 3 ? `<div>🔥 ${S.streak} acertos seguidos!</div>` : (sayText ? `<div class="ans">${esc(correctText)}</div>` : ''))
+    : `<div>Resposta certa: <span class="ans">${esc(correctText)}</span></div>`;
+  const foot = $('#foot');
+  foot.className = 'ex-foot ' + (ok ? 'ok' : 'bad');
+  foot.innerHTML = `<div class="fb"><div class="fb-ico">${ok ? '✓' : '✕'}</div>
+      <div class="fb-txt"><b>${msg}</b>${extra}</div>
+      ${sayText ? '<button class="icon-btn" id="say" aria-label="Ouvir">🔊</button>' : ''}</div>
+    <button class="btn ${ok ? 'ok' : 'bad'}" id="next">Continuar</button>`;
+  if (sayText) $('#say').onclick = () => speak(sayText);
+  $('#next').onclick = next;
+  $('#next').focus({ preventScroll: true });
+}
+
+function next() {
+  L.i++;
+  window.scrollTo(0, 0);
+  if (L.i < L.items.length) renderExercise(); else finishLesson();
+}
+
+/* =========================================================
+   RESULTADO
+   ========================================================= */
+function finishLesson() {
+  const total = L.items.length, pct = L.correct / total;
+  const stars = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : 1;
+  const rec = S.lessons[L.id] || { stars: 0, attempts: 0, best: 0 };
+  const prevStars = rec.stars;
+  rec.attempts++; rec.done = true;
+  rec.stars = Math.max(rec.stars, stars);
+  rec.best = Math.max(rec.best, Math.round(pct * 100));
+  rec.last = Math.round(pct * 100);
+  S.lessons[L.id] = rec;
+  save();
+  const newAch = checkAchievements();
+
+  const ids = levelLessons(L.level);
+  const nextId = ids[ids.indexOf(L.id) + 1];
+  const [mIcon, mName] = MEDAL[stars];
+  const title = stars === 3 ? 'Perfeito, Fer! 🎉' : stars === 2 ? 'Mandou muito bem! ✨' : 'Lição concluída! 💪';
+  const sub = stars === 3 ? 'Você é uma estrela do inglês!' : stars === 2 ? 'Mais um pouquinho e é ouro!' : 'Refaça quando quiser pra ganhar mais estrelas.';
+  app.innerHTML = `<div class="result fade" style="${styleVars(L.level)}">
+    <div style="font-size:3rem">${L.lesson.emoji}</div>
+    <h2>${title}</h2>
+    <p class="sub">${sub}</p>
+    <div class="big-stars">${[0, 1, 2].map(i => `<span class="${i < stars ? 'on' : ''}" style="animation-delay:${.2 + i * .25}s">★</span>`).join('')}</div>
+    <div class="medal-card"><div class="md">${mIcon}</div><div><b>${mName}!</b><span>${L.lesson.title}${stars > prevStars && prevStars ? ' · nova melhor marca! 📈' : ''}</span></div></div>
+    <div class="res-stats">
+      <div class="stat"><b>${L.correct}/${total}</b><span>acertos</span></div>
+      <div class="stat"><b>${Math.round(pct * 100)}%</b><span>precisão</span></div>
+      <div class="stat"><b>⭐ ${totalStars(S)}</b><span>no total</span></div>
+    </div>
+    ${newAch.length ? `<div class="new-ach"><h4>🎊 Nova conquista desbloqueada!</h4>${newAch.map(a => `<div>${a.icon} ${a.name} <small style="color:var(--muted);font-weight:600">· ${a.desc}</small></div>`).join('')}</div>` : ''}
+    <div class="row-btns">
+      ${nextId ? `<button class="btn primary" id="nextLesson">Próxima lição: ${LESSONS[nextId].emoji} ${LESSONS[nextId].title}</button>` : ''}
+      <button class="btn ${nextId ? '' : 'primary'}" id="redo">🔁 Refazer lição</button>
+      <button class="btn ghost" id="toLevel">Voltar ao nível ${L.level.name}</button>
+    </div>
+  </div>`;
+  if (stars >= 2 || newAch.length) confetti(stars === 3 ? 90 : 50);
+  if (nextId) $('#nextLesson').onclick = () => go('#/lesson/' + nextId);
+  const lid = L.id, lvid = L.level.id;
+  $('#redo').onclick = () => { startLesson(lid); renderExercise(); };
+  $('#toLevel').onclick = () => go('#/level/' + lvid);
+}
+
+/* =========================================================
+   MEDALHAS
+   ========================================================= */
+function renderMedals() {
+  L = null;
+  const ids = levelLessons(LEVELS[0]);
+  app.innerHTML = `<div class="fade">
+    <div class="top"><button class="icon-btn" id="back" aria-label="Voltar">←</button><h1>🏅 Minhas medalhas<small>${doneCount(S)} lições · ${Object.keys(S.achievements).length} conquistas · ⭐ ${totalStars(S)}</small></h1></div>
+    <h3 class="section-title">Medalhas das lições</h3>
+    <div class="grid3">${ids.map(id => {
+      const r = S.lessons[id], ls = LESSONS[id];
+      return r && r.done
+        ? `<div class="badge"><div class="bi">${MEDAL[r.stars][0]}</div><b>${ls.title}</b><span>${starsHTML(r.stars).replace(/class="on"/g, 'style="color:#ffc93c"').replace(/class=""/g, 'style="color:#e4dcee"')}</span></div>`
+        : `<div class="badge off"><div class="bi">${ls.emoji}</div><b>${ls.title}</b><span>a conquistar</span></div>`;
+    }).join('')}</div>
+    <h3 class="section-title">Conquistas especiais</h3>
+    <div class="grid3">${ACHIEVEMENTS.map(a => `<div class="badge ${S.achievements[a.id] ? '' : 'off'}"><div class="bi">${a.icon}</div><b>${a.name}</b><span>${a.desc}</span></div>`).join('')}</div>
+    <div class="card" style="margin-top:18px">
+      <h3>📊 Seus números</h3>
+      <p>Respostas certas: <b>${S.correct}</b> de <b>${S.answered}</b><br>Maior sequência de acertos: <b>🔥 ${S.bestStreak}</b><br>Pronúncias ouvidas: <b>🎧 ${S.listens}</b></p>
+    </div>
+    <button class="btn ghost" id="reset">🗑️ Apagar meu progresso</button>
+  </div>`;
+  $('#back').onclick = () => go('#/');
+  const rb = $('#reset');
+  let armed = false, timer;
+  rb.onclick = () => {
+    if (!armed) {
+      armed = true; rb.textContent = '⚠️ Tem certeza? Toque de novo pra apagar tudo'; rb.style.color = 'var(--bad)';
+      timer = setTimeout(() => { armed = false; rb.textContent = '🗑️ Apagar meu progresso'; rb.style.color = ''; }, 3500);
+    } else {
+      clearTimeout(timer); S = freshState(); save(); toast('Progresso apagado. Bora recomeçar! 🌱'); renderMedals();
+    }
+  };
+}
+
+render();
+</script>
+</body>
+</html>
