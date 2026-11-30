@@ -218,6 +218,61 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .foot-note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:auto;padding-top:18px}
 @media (min-width:600px){#app{padding-top:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- v3: objetivo, diálogo, fala, módulos, provas ---------- */
+.hero .crumb{display:inline-block;margin-top:8px;font-size:.75rem;font-weight:800;color:var(--c1,var(--pink));background:var(--soft,#ffe6ef);padding:4px 11px;border-radius:99px}
+.goal{background:linear-gradient(135deg,#fff,#fff4f8)}
+.goal ul{margin:0;padding-left:20px;line-height:1.5}
+.goal li{margin-bottom:3px}
+.card.note{background:#fff8e1;font-weight:700;font-size:.92rem}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.dlg-head h3{margin:0}
+.chips{display:flex;gap:6px}
+.chip{background:#f3ecff;color:var(--purple-d);font-weight:800;font-size:.82rem;padding:8px 12px;border-radius:99px;min-height:38px}
+.chip.on{background:var(--purple);color:#fff}
+.dialog{display:flex;flex-direction:column;gap:9px}
+.dl{display:flex;align-items:flex-end;gap:7px}
+.dl.me{flex-direction:row-reverse}
+.dl .av{font-size:1.6rem;flex:none;width:34px;text-align:center;line-height:1}
+.dl .bub{background:#f6f1fb;border-radius:16px 16px 16px 4px;padding:8px 11px;max-width:74%;transition:box-shadow .2s}
+.dl.me .bub{background:#ffe6ef;border-radius:16px 16px 4px 16px}
+.dl .bub small{display:block;font-size:.7rem;font-weight:800;color:var(--muted)}
+.den{font-weight:700;line-height:1.35}
+.dpt{display:none;font-size:.85rem;color:var(--muted);margin-top:3px;line-height:1.3;font-style:italic}
+.dialog.show-pt .dpt{display:block}
+.dl.speaking .bub{box-shadow:0 0 0 3px var(--purple)}
+.spk-mini{font-size:.95rem;width:34px;height:34px;border-radius:10px;background:#fff;box-shadow:0 2px 0 var(--line);flex:none;border:1px solid var(--line)}
+.speak-card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 4px 0 var(--line);display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.speak-card .st{flex:1;min-width:0}
+.speak-en{font-size:1.35rem;font-weight:900;color:var(--purple-d);line-height:1.25}
+.speak-pt{color:var(--muted);font-size:.9rem;margin-top:4px}
+.mic-wrap{text-align:center}
+.mic{width:108px;height:108px;border-radius:50%;background:var(--pink);color:#fff;font-size:2.9rem;box-shadow:0 6px 0 var(--pink-d)}
+.mic:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 var(--pink-d)}
+.mic.on{background:var(--bad);animation:pulse 1s infinite}
+.mic:disabled{background:#e9e3ef;box-shadow:0 6px 0 #ddd3e6;cursor:not-allowed}
+@keyframes pulse{0%{box-shadow:0 6px 0 var(--bad-d),0 0 0 0 rgba(239,68,68,.5)}100%{box-shadow:0 6px 0 var(--bad-d),0 0 0 24px rgba(239,68,68,0)}}
+.mic-msg{margin-top:16px;font-weight:700;color:var(--muted);min-height:2.8em;line-height:1.4}
+.sess-tag{align-self:flex-start;font-size:.75rem;font-weight:900;background:#fff;border-radius:99px;padding:5px 11px;margin:-6px 0 12px;box-shadow:0 2px 0 var(--line)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mcount{font-size:.75rem;font-weight:900;color:var(--c1);background:var(--soft);padding:3px 9px;border-radius:99px;flex:none}
+.module.locked h3,.module.locked .mdesc{opacity:.6}
+.lock-note{font-size:.82rem;font-weight:700;background:#f1ebf7;color:var(--muted);border-radius:12px;padding:8px 10px;margin-bottom:9px}
+.lesson-item.special{background:linear-gradient(135deg,#fff 40%,var(--soft))}
+.lesson-item .trophy{font-size:1.5rem}
+.home-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.home-btns .btn{font-size:.98rem;padding:12px 8px}
+.count{display:inline-block;background:var(--bad);color:#fff;border-radius:99px;font-size:.75rem;font-weight:900;padding:2px 8px;line-height:1.3}
+.mini-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:.93rem}
+.mini-row:last-child{border-bottom:0}
+.mini-row .ls{color:#e4dcee;letter-spacing:1px}
+.mini-row .ls .on{color:var(--yellow)}
+.score-ring{width:150px;height:150px;border-radius:50%;margin:8px auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;box-shadow:0 5px 0 var(--line)}
+.score-ring.pass{border:8px solid var(--ok)}
+.score-ring.fail{border:8px solid var(--orange)}
+.score-ring b{font-size:2.2rem;line-height:1}
+.score-ring span{color:var(--muted);font-weight:700;font-size:.85rem;margin-top:4px}
+.sub.small{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -225,24 +280,35 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 <script>
 /* =========================================================
-   CONTEÚDO DO CURSO
+   CONTEÚDO — NÍVEL INICIANTE (A1 do Quadro Europeu)
+   Atalho de texto: <en>...</en> vira destaque roxo em inglês.
+   Tipos de exercício: mc, fill, build, listen, speak
    ========================================================= */
 const LESSONS = {
+
+  /* ---------------- MÓDULO 1 · Apresentações e cumprimentos ---------------- */
   greetings: {
     title: 'Cumprimentos', en: 'Greetings', emoji: '👋',
+    goal: ['cumprimentar pessoas em qualquer hora do dia', 'perguntar e responder "como você está?"', 'se despedir do jeito certo'],
     intro: [
-      'Em inglês, o jeito de cumprimentar muda conforme a hora do dia e com quem você fala. Com as amigas do vôlei, um <span class="en">Hi!</span> ou <span class="en">Hey!</span> já resolve. Com a professora, <span class="en">Good morning!</span> fica super educado. 😉'
+      `Em inglês, o jeito de cumprimentar muda conforme a hora do dia e com quem você fala. Com as amigas do vôlei, um <en>Hi!</en> ou <en>Hey!</en> já resolve. Com a professora, <en>Good morning!</en> fica super educado. 😉`
     ],
     tips: [
-      '<span class="en">Hi</span> e <span class="en">Hello</span> = Oi / Olá.',
-      '<span class="en">How are you?</span> → <span class="en">I\'m fine, thanks!</span>',
-      'Pegadinha: <span class="en">Good night</span> é pra se despedir ou ir dormir. Chegando à noite, diga <span class="en">Good evening</span>!'
+      `<en>Hi</en> e <en>Hello</en> = Oi / Olá.`,
+      `<en>How are you?</en> → <en>I'm fine, thanks!</en>`,
+      `Pegadinha: <en>Good night</en> é pra se despedir ou ir dormir. Chegando à noite, diga <en>Good evening</en>!`
     ],
     vocab: [
       ['Hello', 'Olá'], ['Hi', 'Oi'], ['Good morning', 'Bom dia'], ['Good afternoon', 'Boa tarde'],
       ['Good evening', 'Boa noite (chegando)'], ['Good night', 'Boa noite (indo dormir)'],
       ['How are you?', 'Como você está?'], ["I'm fine, thanks!", 'Estou bem, obrigada!'],
       ['Nice to meet you!', 'Prazer em te conhecer!'], ['See you later!', 'Até mais!']
+    ],
+    dialog: [
+      ['Bia', 'Hi, Fer! How are you?', 'Oi, Fer! Como você está?'],
+      ['Fer', "Hi, Bia! I'm fine, thanks. And you?", 'Oi, Bia! Estou bem, obrigada. E você?'],
+      ['Bia', "I'm great! See you at volleyball practice?", 'Estou ótima! Te vejo no treino de vôlei?'],
+      ['Fer', 'Yes! See you later!', 'Sim! Até mais!']
     ],
     exercises: [
       { type: 'mc', q: 'Você chega na escola às 7h e encontra a professora. O que você diz? 🏫', options: ['Good morning!', 'Good night!', 'Bye!', 'See you later!'], answer: 'Good morning!' },
@@ -251,26 +317,185 @@ const LESSONS = {
       { type: 'mc', audio: 'Good afternoon!', q: 'Ouça e escolha o que significa:', options: ['Boa tarde!', 'Bom dia!', 'Boa noite!', 'Até mais!'], answer: 'Boa tarde!' },
       { type: 'build', pt: 'Oi, como você está?', answer: 'Hi, how are you?', extra: ['is', 'she'] },
       { type: 'fill', before: 'Good', after: '! Sleep well! 😴', answers: ['night'], hint: 'Boa noite! Durma bem!' },
-      { type: 'build', pt: 'Prazer em te conhecer!', answer: 'Nice to meet you!', extra: ['see', 'good'] }
+      { type: 'build', pt: 'Prazer em te conhecer!', answer: 'Nice to meet you!', extra: ['see', 'good'] },
+      { type: 'listen', say: 'See you later!', options: ['See you later!', 'See you tomorrow!', 'See you soon!', 'Thank you!'] },
+      { type: 'speak', text: 'Nice to meet you!', pt: 'Prazer em te conhecer!' }
+    ]
+  },
+
+  intro: {
+    title: 'Se apresentando', en: 'Introducing yourself', emoji: '🙋‍♀️',
+    goal: ['dizer seu nome, sua idade e de onde você é', 'perguntar o nome e a origem das pessoas', 'apresentar uma amiga'],
+    intro: [
+      `Pra se apresentar, três frases resolvem quase tudo: <en>My name is Fernanda.</en> · <en>I'm twelve years old.</en> · <en>I'm from Brazil.</en> 🇧🇷`,
+      `Pra perguntar: <en>What's your name?</en> · <en>How old are you?</en> · <en>Where are you from?</en> E pra apresentar alguém: <en>This is my friend Bia.</en>`
+    ],
+    tips: [
+      `<en>What's</en> = What is.`,
+      `Apelido em inglês é <en>nickname</en>: <en>My nickname is Fer.</en>`,
+      `Nacionalidade: <en>I'm Brazilian</en> = Sou brasileira. Países e nacionalidades sempre com letra maiúscula!`
+    ],
+    vocab: [
+      ['My name is...', 'Meu nome é...'], ["What's your name?", 'Qual é o seu nome?'], ["I'm twelve years old", 'Tenho doze anos'],
+      ["I'm from Brazil", 'Sou do Brasil'], ['Brazilian', 'brasileiro(a)'], ['Where are you from?', 'De onde você é?'],
+      ['This is my friend', 'Esta é minha amiga'], ['nickname', 'apelido'], ['I live in...', 'Eu moro em...'], ['Me too!', 'Eu também!']
+    ],
+    dialog: [
+      ['Tom', "Hi! I'm Tom. What's your name?", 'Oi! Eu sou o Tom. Qual é o seu nome?'],
+      ['Fer', 'Hi, Tom! My name is Fernanda, but my nickname is Fer.', 'Oi, Tom! Meu nome é Fernanda, mas meu apelido é Fer.'],
+      ['Tom', 'Nice to meet you, Fer! Where are you from?', 'Prazer, Fer! De onde você é?'],
+      ['Fer', "I'm from Brazil. And you?", 'Sou do Brasil. E você?'],
+      ['Tom', "I'm from the United States. I'm twelve.", 'Sou dos Estados Unidos. Tenho doze anos.'],
+      ['Fer', 'Me too! This is my friend Bia.', 'Eu também! Esta é minha amiga Bia.']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Alguém pergunta "What\'s your name?". Você responde:', options: ['My name is Fernanda.', "I'm twelve.", "I'm from Brazil.", "I'm fine, thanks."], answer: 'My name is Fernanda.' },
+      { type: 'mc', q: 'Como se diz "Sou brasileira"?', options: ["I'm Brazilian.", "I'm Brazil.", "I'm a Brazil.", 'My Brazilian.'], answer: "I'm Brazilian." },
+      { type: 'listen', say: "I'm from Brazil.", options: ["I'm from Brazil.", "I'm in Brazil.", "I'm Brazilian.", 'I live in Brazil.'] },
+      { type: 'fill', before: 'My', after: 'is Fer.', answers: ['nickname'], hint: 'Meu apelido é Fer.' },
+      { type: 'fill', before: 'Where are you', after: "? — I'm from Brazil.", answers: ['from'], hint: 'De onde você é? — Sou do Brasil.' },
+      { type: 'build', pt: 'Esta é minha amiga Bia.', answer: 'This is my friend Bia.', extra: ['are', 'her'] },
+      { type: 'build', pt: 'Qual é o seu nome?', answer: "What's your name?", extra: ['Where', 'my'] },
+      { type: 'speak', text: 'My name is Fernanda.', pt: 'Meu nome é Fernanda.' }
+    ]
+  },
+
+  alphabet: {
+    title: 'O alfabeto', en: 'The alphabet', emoji: '🔤',
+    goal: ['falar as letras do alfabeto em inglês', 'soletrar seu nome', 'perguntar como se escreve uma palavra'],
+    intro: [
+      `As letras em inglês têm outros nomes! As mais traiçoeiras pra quem fala português: <en>A</en> ("ei"), <en>E</en> ("í"), <en>I</en> ("ai"), <en>G</en> ("dji"), <en>J</en> ("djei"), <en>H</en> ("eitch"), <en>R</en> ("ar"), <en>W</en> ("dâbliu") e <en>Y</en> ("uai").`,
+      `Pra soletrar: <en>How do you spell your name?</en> → <en>F-E-R-N-A-N-D-A</en>.`
+    ],
+    tips: [
+      `A troca clássica: em inglês, <b>E</b> soa como nosso "i" e <b>I</b> soa como "ai"! 🤯`,
+      `Letra repetida: <en>double</en>. Ex.: <en>Anna</en> = A, double N, A.`,
+      `No e-mail: <en>@</en> = "at" e <en>.</en> = "dot".`
+    ],
+    vocab: [
+      ['A', 'soa "ei"', 'the letter A'], ['E', 'soa "í"', 'the letter E'], ['I', 'soa "ai"', 'the letter I'],
+      ['G', 'soa "dji"', 'the letter G'], ['J', 'soa "djei"', 'the letter J'], ['H', 'soa "eitch"', 'the letter H'],
+      ['R', 'soa "ar"', 'the letter R'], ['W', 'soa "dâbliu"', 'the letter W'], ['Y', 'soa "uai"', 'the letter Y'],
+      ['How do you spell it?', 'Como se escreve?'], ['double', 'dobrado / duas vezes'], ['letter', 'letra']
+    ],
+    dialog: [
+      ['Teacher', "What's your name?", 'Qual é o seu nome?'],
+      ['Fer', 'Fernanda.', 'Fernanda.'],
+      ['Teacher', 'How do you spell it?', 'Como se escreve?'],
+      ['Fer', 'F, E, R, N, A, N, D, A.', 'F, E, R, N, A, N, D, A.'],
+      ['Teacher', 'Thank you, Fernanda!', 'Obrigada, Fernanda!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Qual letra, em inglês, tem o som de "ai"?', options: ['I', 'E', 'A', 'Y'], answer: 'I' },
+      { type: 'mc', q: 'E qual letra soa como "í"?', options: ['E', 'I', 'Y', 'A'], answer: 'E' },
+      { type: 'mc', q: 'Como se soletra "Anna"?', options: ['A, double N, A', 'A, N, A', 'double A, N', 'A, N, double A'], answer: 'A, double N, A' },
+      { type: 'listen', say: 'How do you spell it?', options: ['How do you spell it?', 'How do you say it?', 'How do you sell it?', 'How are you?'] },
+      { type: 'fill', before: 'How do you', after: 'your name?', answers: ['spell'], hint: 'Como se escreve o seu nome?' },
+      { type: 'fill', before: 'fer@mail.com = "fer', after: 'mail dot com"', answers: ['at'], hint: 'Como se fala o @ em inglês?' },
+      { type: 'build', pt: 'Como se escreve isso?', answer: 'How do you spell that?', extra: ['is', 'say'] },
+      { type: 'speak', text: 'How do you spell it?', pt: 'Como se escreve?' }
+    ]
+  },
+
+  classroom: {
+    title: 'Palavras mágicas e sala de aula', en: 'Classroom English', emoji: '🏫',
+    goal: ['usar please, thank you, sorry e excuse me', 'pedir ajuda à professora em inglês', 'entender os comandos da aula'],
+    intro: [
+      `Algumas frases salvam qualquer aula! Quando não entender: <en>Sorry, I don't understand.</en> Pra pedir pra repetir: <en>Can you repeat, please?</en>`,
+      `E as palavras mágicas: <en>please</en> (por favor), <en>thank you</en> (obrigada), <en>sorry</en> (desculpa) e <en>excuse me</en> (com licença). ✨`
+    ],
+    tips: [
+      `<en>How do you say "borracha" in English?</en> = Como se diz "borracha" em inglês? (É <en>eraser</en>!)`,
+      `Comandos da professora: <en>Open your books</en>, <en>Listen</en>, <en>Sit down</en>, <en>Be quiet</en>. 🤫`,
+      `Resposta pra <en>thank you</en>: <en>You're welcome!</en> = De nada!`
+    ],
+    vocab: [
+      ['please', 'por favor'], ['thank you', 'obrigada'], ["You're welcome!", 'De nada!'], ['sorry', 'desculpa'],
+      ['excuse me', 'com licença'], ["I don't understand", 'Eu não entendo'], ['Can you repeat, please?', 'Pode repetir, por favor?'],
+      ['How do you say...?', 'Como se diz...?'], ['Open your books', 'Abram os livros'], ['Sit down', 'Sentem-se'], ['eraser', 'borracha']
+    ],
+    dialog: [
+      ['Teacher', 'Open your books on page ten, please.', 'Abram os livros na página dez, por favor.'],
+      ['Fer', 'Sorry, can you repeat, please?', 'Desculpa, pode repetir, por favor?'],
+      ['Teacher', 'Page ten.', 'Página dez.'],
+      ['Fer', 'Thank you! And how do you say "borracha" in English?', 'Obrigada! E como se diz "borracha" em inglês?'],
+      ['Teacher', 'Eraser!', 'Eraser!'],
+      ['Fer', 'Thanks!', 'Valeu!'],
+      ['Teacher', "You're welcome!", 'De nada!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Você não entendeu o que a professora disse. Você fala:', options: ["Sorry, I don't understand.", "You're welcome!", 'Sit down, please.', 'Good night!'], answer: "Sorry, I don't understand." },
+      { type: 'mc', q: 'Alguém te diz "Thank you!". Você responde:', options: ["You're welcome!", 'Sorry!', 'Excuse me!', 'Please!'], answer: "You're welcome!" },
+      { type: 'listen', say: 'Can you repeat, please?', options: ['Can you repeat, please?', 'Can you help me, please?', 'Can you sit down, please?', 'Can I go, please?'] },
+      { type: 'mc', audio: 'Open your books.', q: 'Ouça e escolha a tradução:', options: ['Abram os livros.', 'Fechem os livros.', 'Leiam os livros.', 'Peguem os livros.'], answer: 'Abram os livros.' },
+      { type: 'fill', before: 'How do you', after: '"lápis" in English?', answers: ['say'], hint: 'Como se diz "lápis" em inglês?' },
+      { type: 'fill', before: 'Excuse', after: ', can I go to the bathroom?', answers: ['me'], hint: 'Com licença, posso ir ao banheiro?' },
+      { type: 'build', pt: 'Desculpa, eu não entendo.', answer: "Sorry, I don't understand.", extra: ["doesn't", 'please'] },
+      { type: 'speak', text: 'Can you repeat, please?', pt: 'Pode repetir, por favor?' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 2 · Verbo to be e pronomes ---------------- */
+  pronouns: {
+    title: 'Pronomes pessoais', en: 'Personal pronouns', emoji: '👥',
+    goal: ['usar I, you, he, she, it, we e they', 'saber quando usar it', 'trocar nomes por pronomes'],
+    intro: [
+      `Pronomes substituem os nomes pra frase não ficar repetitiva: <en>Bia is my friend. She is funny.</en>`,
+      `<en>I</en> (eu) · <en>you</en> (você/vocês) · <en>he</en> (ele) · <en>she</en> (ela) · <en>it</en> (coisa ou animal) · <en>we</en> (nós) · <en>they</en> (eles/elas)`
+    ],
+    tips: [
+      `<en>I</en> é SEMPRE maiúsculo, até no meio da frase!`,
+      `<en>you</en> serve pra "você" e pra "vocês".`,
+      `<en>they</en> serve pra pessoas, animais e coisas no plural: <en>my shoes → they</en>.`
+    ],
+    vocab: [
+      ['I', 'eu'], ['you', 'você / vocês'], ['he', 'ele'], ['she', 'ela'], ['it', 'ele / ela (coisa, animal)'], ['we', 'nós'],
+      ['they', 'eles / elas'], ['friend', 'amigo(a)'], ['teacher', 'professor(a)'], ['coach', 'treinador(a)'], ['teammate', 'colega de time']
+    ],
+    dialog: [
+      ['Tom', 'Who is she?', 'Quem é ela?'],
+      ['Fer', 'She is Carla. She is my coach.', 'Ela é a Carla. Ela é minha treinadora.'],
+      ['Tom', 'And who are they?', 'E quem são elas?'],
+      ['Fer', 'They are my teammates. We are a team!', 'Elas são minhas colegas de time. Nós somos um time!'],
+      ['Tom', 'Cool! And the dog?', 'Legal! E o cachorro?'],
+      ['Fer', 'It is Thor, the team dog!', 'É o Thor, o cachorro do time!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Bia and I = ___', options: ['we', 'they', 'she', 'you'], answer: 'we' },
+      { type: 'mc', q: 'Troque "my cat" por um pronome: 🐱', options: ['it', 'we', 'they', 'I'], answer: 'it' },
+      { type: 'mc', q: '"Tom" → ___', options: ['he', 'she', 'it', 'they'], answer: 'he' },
+      { type: 'listen', say: 'They are my friends.', options: ['They are my friends.', 'These are my friends.', 'We are my friends.', 'They are your friends.'] },
+      { type: 'fill', before: 'Bia and Tom? —', after: 'are my friends.', answers: ['they'], hint: 'Bia e Tom? — Eles são meus amigos.' },
+      { type: 'fill', before: 'My mom is a teacher.', after: 'is very nice.', answers: ['she'], hint: 'Minha mãe é professora. Ela é muito legal.' },
+      { type: 'build', pt: 'Nós somos um time!', answer: 'We are a team!', extra: ['They', 'is'] },
+      { type: 'speak', text: 'She is my best friend.', pt: 'Ela é minha melhor amiga.' }
     ]
   },
 
   tobe: {
     title: 'Verbo to be', en: 'Verb to be', emoji: '🌟',
+    goal: ['usar am, is e are', 'usar as formas curtas (I\'m, she\'s, we\'re...)', 'dizer sua idade e como você está'],
     intro: [
-      'O verbo <span class="en">to be</span> é dois em um: significa <b>ser</b> E <b>estar</b>! Ele muda de acordo com a pessoa:',
-      '<span class="en">I am</span> · <span class="en">You are</span> · <span class="en">He / She / It is</span> · <span class="en">We are</span> · <span class="en">They are</span>'
+      `O verbo <en>to be</en> é dois em um: significa <b>ser</b> E <b>estar</b>! Ele muda de acordo com a pessoa:`,
+      `<en>I am</en> · <en>You are</en> · <en>He / She / It is</en> · <en>We are</en> · <en>They are</en>`
     ],
     tips: [
-      'Versão curtinha (a mais usada!): <span class="en">I\'m, you\'re, she\'s, we\'re, they\'re</span>.',
-      'Pra negar, é só colocar <span class="en">not</span>: <span class="en">I\'m not tired</span> = Não estou cansada.',
-      '<span class="en">It</span> é pra coisas e animais: <span class="en">It is a cat</span> 🐱',
-      'Idade em inglês usa to be: <span class="en">I am 12</span> (eu "sou" 12 anos!).'
+      `Versão curtinha (a mais usada!): <en>I'm, you're, she's, we're, they're</en>.`,
+      `Pra negar, é só colocar <en>not</en>: <en>I'm not tired</en> = Não estou cansada.`,
+      `<en>It</en> é pra coisas e animais: <en>It is a cat</en> 🐱`,
+      `Idade em inglês usa to be: <en>I am 12</en> (eu "sou" 12 anos!).`
     ],
     vocab: [
       ['I am', 'Eu sou / estou'], ['You are', 'Você é / está'], ['He is', 'Ele é / está'], ['She is', 'Ela é / está'],
       ['It is', 'É / está (coisa, animal)'], ['We are', 'Nós somos / estamos'], ['They are', 'Eles(as) são / estão'],
       ['happy', 'feliz'], ['tired', 'cansada'], ['best friend', 'melhor amiga']
+    ],
+    dialog: [
+      ['Fer', 'Mom, this is Bia. She is my best friend.', 'Mãe, essa é a Bia. Ela é minha melhor amiga.'],
+      ['Mom', 'Hi, Bia! Nice to meet you.', 'Oi, Bia! Prazer em te conhecer.'],
+      ['Bia', "Nice to meet you too! I'm in Fer's class.", 'Prazer também! Eu sou da turma da Fer.'],
+      ['Fer', 'We are on the volleyball team too!', 'Nós estamos no time de vôlei também!'],
+      ['Mom', 'Great! The pizza is ready!', 'Ótimo! A pizza está pronta!']
     ],
     exercises: [
       { type: 'mc', q: 'She ___ my best friend. 👯‍♀️', options: ['am', 'is', 'are'], answer: 'is' },
@@ -279,25 +504,110 @@ const LESSONS = {
       { type: 'mc', q: 'Qual é a forma curta de "I am"?', options: ["I'm", "Im'", "I'am", 'Am'], answer: "I'm" },
       { type: 'fill', before: 'My cat', after: 'very lazy. 🐈', answers: ['is'], hint: 'Meu gato é muito preguiçoso.' },
       { type: 'build', pt: 'Elas são minhas amigas.', answer: 'They are my friends.', extra: ['is', 'am'] },
-      { type: 'build', pt: 'Eu não estou cansada.', answer: 'I am not tired.', extra: ['is', 'happy'] }
+      { type: 'build', pt: 'Eu não estou cansada.', answer: 'I am not tired.', extra: ['is', 'happy'] },
+      { type: 'listen', say: "She's happy.", options: ["She's happy.", "He's happy.", "She's hungry.", "We're happy."] },
+      { type: 'speak', text: 'I am twelve years old.', pt: 'Eu tenho doze anos.' }
     ]
   },
 
-  numbers: {
-    title: 'Números', en: 'Numbers', emoji: '🔢',
+  tobeneg: {
+    title: 'To be: negativo e perguntas', en: 'To be: negatives & questions', emoji: '🤔',
+    goal: ['negar com not (isn\'t, aren\'t)', 'fazer perguntas com am, is e are', 'dar respostas curtas: Yes, I am / No, I\'m not'],
     intro: [
-      'Números aparecem em tudo: sua idade, o placar do vôlei, o andar do prédio, a bateria do celular (🔋 <span class="en">twenty percent</span>... socorro!).',
-      'De 1 a 12 cada número tem um nome próprio. Depois disso, aparecem padrões que facilitam muito!'
+      `Pra negar, é só colocar <en>not</en> depois do to be: <en>I'm not tired.</en> · <en>She isn't at home.</en> · <en>They aren't here.</en>`,
+      `Pra perguntar, o to be pula pra frente: <en>You are ready.</en> → <en>Are you ready?</en> · <en>Is she your sister?</en>`
     ],
     tips: [
-      'De 13 a 19 terminam em <span class="en">-teen</span>: <span class="en">thirteen, fourteen, fifteen</span>... Por isso adolescente é <span class="en">teenager</span>! 🤩',
-      'As dezenas terminam em <span class="en">-ty</span>: <span class="en">twenty, thirty, forty</span>...',
-      'Números compostos levam hífen: <span class="en">twenty-five</span> = 25.'
+      `<en>is not = isn't</en> · <en>are not = aren't</en> · mas <en>I am not = I'm not</en> (nunca "I amn't"!).`,
+      `Respostas curtas: <en>Yes, I am. / No, I'm not.</en> · <en>Yes, she is. / No, she isn't.</en>`,
+      `Na resposta curta positiva não se usa forma curta: <en>Yes, I am</en> ✅ <en>Yes, I'm</en> ❌`
+    ],
+    vocab: [
+      ["isn't", 'não é / não está'], ["aren't", 'não são / não estão'], ["I'm not", 'eu não sou / estou'], ['Are you...?', 'Você é / está...?'],
+      ['Is he...?', 'Ele é / está...?'], ['Yes, I am.', 'Sim (sou / estou).'], ["No, I'm not.", 'Não (sou / estou).'],
+      ['ready', 'pronta'], ['at home', 'em casa'], ['late', 'atrasada']
+    ],
+    dialog: [
+      ['Mom', "Fer, are you ready? You're late!", 'Fer, você está pronta? Você está atrasada!'],
+      ['Fer', 'Yes, I am! Is my backpack in the car?', 'Sim! Minha mochila está no carro?'],
+      ['Mom', "No, it isn't. It's on your bed.", 'Não. Está na sua cama.'],
+      ['Fer', 'Oops! Is Dad in the car?', 'Ops! O papai está no carro?'],
+      ['Mom', 'Yes, he is. Hurry up!', 'Sim, está. Anda logo!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Is she your sister? — No, she ___.', options: ["isn't", "aren't", 'not', 'is'], answer: "isn't" },
+      { type: 'mc', q: 'Qual frase está certa?', options: ['Are you ready?', 'You are ready are?', 'Is you ready?', 'Ready you are?'], answer: 'Are you ready?' },
+      { type: 'mc', q: 'Are you hungry? — Yes, ___', options: ['I am.', "I'm.", 'I is.', 'am I.'], answer: 'I am.' },
+      { type: 'listen', say: 'Are you tired?', options: ['Are you tired?', 'Are you hungry?', 'You are tired.', 'Is he tired?'] },
+      { type: 'fill', before: 'They', after: 'here. They are at school.', answers: ["aren't", 'are not'], hint: 'Eles não estão aqui. Eles estão na escola.' },
+      { type: 'fill', before: '', after: 'he your brother? — Yes, he is.', answers: ['Is'], hint: 'Ele é seu irmão? — Sim, é.' },
+      { type: 'build', pt: 'Você está pronta?', answer: 'Are you ready?', extra: ['Is', 'am'] },
+      { type: 'build', pt: 'Minha mãe não está em casa.', answer: "My mom isn't at home.", extra: ["aren't", 'in'] },
+      { type: 'speak', text: "No, I'm not.", pt: 'Não, não estou.' }
+    ]
+  },
+
+  possessives: {
+    title: 'Possessivos e descrições', en: 'Possessives & describing people', emoji: '💁‍♀️',
+    goal: ['usar my, your, his, her, our e their', 'descrever pessoas (alta, engraçada, gentil...)', 'falar de cabelo e olhos'],
+    intro: [
+      `Pra dizer de quem é: <en>my</en> (meu/minha) · <en>your</en> (seu/sua) · <en>his</en> (dele) · <en>her</en> (dela) · <en>its</en> (de coisa/animal) · <en>our</en> (nosso) · <en>their</en> (deles).`,
+      `E pra descrever: <en>She is tall and funny.</en> · <en>He has brown eyes.</en> · <en>My hair is long.</en> O adjetivo vem antes do nome: <en>long hair</en>!`
+    ],
+    tips: [
+      `<en>his</en> é dele, <en>her</en> é dela. Depende de quem é o dono, não da coisa: <en>Tom and his sister</en>.`,
+      `Adjetivo não tem plural: <en>blue eyes</en>, nunca "blues eyes".`,
+      `Pra cabelo e olhos usamos <en>have/has</en>: <en>I have long hair.</en> · <en>She has green eyes.</en>`
+    ],
+    vocab: [
+      ['my', 'meu / minha'], ['your', 'seu / sua'], ['his', 'dele'], ['her', 'dela'], ['our', 'nosso(a)'], ['their', 'deles / delas'],
+      ['tall', 'alto(a)'], ['short', 'baixo(a) / curto'], ['funny', 'engraçado(a)'], ['kind', 'gentil'], ['long hair', 'cabelo comprido'], ['brown eyes', 'olhos castanhos']
+    ],
+    dialog: [
+      ['Tom', 'Who is that girl?', 'Quem é aquela menina?'],
+      ['Fer', "That's Bia. Her hair is long and curly.", 'É a Bia. O cabelo dela é comprido e cacheado.'],
+      ['Tom', 'Is she tall?', 'Ela é alta?'],
+      ['Fer', "Yes, she is! She's very funny and kind too.", 'Sim! Ela também é muito engraçada e gentil.'],
+      ['Tom', 'And her brother?', 'E o irmão dela?'],
+      ['Fer', "His name is Leo. He's short and he has blue eyes.", 'O nome dele é Leo. Ele é baixo e tem olhos azuis.']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Tom loves ___ dog. 🐶 (o cachorro dele)', options: ['his', 'her', 'their', 'our'], answer: 'his' },
+      { type: 'mc', q: 'Bia and ___ mom are here. (a mãe dela)', options: ['her', 'his', 'she', 'our'], answer: 'her' },
+      { type: 'mc', q: 'Como se diz "cabelo comprido"?', options: ['long hair', 'hair long', 'longs hair', 'hair longs'], answer: 'long hair' },
+      { type: 'listen', say: 'She has green eyes.', options: ['She has green eyes.', 'She has blue eyes.', 'He has green eyes.', 'She is green.'] },
+      { type: 'fill', before: 'We love', after: 'volleyball team! 🏐', answers: ['our'], hint: 'Nós amamos o nosso time de vôlei!' },
+      { type: 'fill', before: 'My dad is very', after: '. He is 1.90 m! 📏', answers: ['tall'], hint: 'Meu pai é muito alto.' },
+      { type: 'build', pt: 'O nome dela é Bia.', answer: 'Her name is Bia.', extra: ['His', 'She'] },
+      { type: 'build', pt: 'Eles têm olhos castanhos.', answer: 'They have brown eyes.', extra: ['has', 'browns'] },
+      { type: 'speak', text: 'My best friend is very funny.', pt: 'Minha melhor amiga é muito engraçada.' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 3 · Números, horas e datas ---------------- */
+  numbers: {
+    title: 'Números', en: 'Numbers', emoji: '🔢',
+    goal: ['contar de 1 a 100', 'dizer sua idade', 'entender placares e números do dia a dia'],
+    intro: [
+      `Números aparecem em tudo: sua idade, o placar do vôlei, o andar do prédio, a bateria do celular (🔋 <en>twenty percent</en>... socorro!).`,
+      `De 1 a 12 cada número tem um nome próprio. Depois disso, aparecem padrões que facilitam muito!`
+    ],
+    tips: [
+      `De 13 a 19 terminam em <en>-teen</en>: <en>thirteen, fourteen, fifteen</en>... Por isso adolescente é <en>teenager</en>! 🤩`,
+      `As dezenas terminam em <en>-ty</en>: <en>twenty, thirty, forty</en>...`,
+      `Números compostos levam hífen: <en>twenty-five</en> = 25.`
     ],
     vocab: [
       ['one', '1'], ['two', '2'], ['three', '3'], ['four', '4'], ['five', '5'], ['six', '6'], ['seven', '7'],
       ['eight', '8'], ['nine', '9'], ['ten', '10'], ['eleven', '11'], ['twelve', '12'], ['fifteen', '15'],
       ['twenty', '20'], ['thirty', '30'], ['one hundred', '100']
+    ],
+    dialog: [
+      ['Coach', "What's the score?", 'Quanto está o placar?'],
+      ['Fer', 'Twenty-three to twenty!', 'Vinte e três a vinte!'],
+      ['Coach', 'Great! Two more points!', 'Ótimo! Mais dois pontos!'],
+      ['Bia', "Fer, what's your shirt number?", 'Fer, qual é o número da sua camisa?'],
+      ['Fer', 'Number seven! My lucky number.', 'Número sete! Meu número da sorte.']
     ],
     exercises: [
       { type: 'mc', q: 'Como se diz 12 em inglês?', options: ['twelve', 'twenty', 'two', 'eleven'], answer: 'twelve' },
@@ -306,50 +616,145 @@ const LESSONS = {
       { type: 'mc', q: 'A palavra "teenager" (adolescente) vem dos números que terminam em...', options: ['-teen', '-ty', '-one', '-ger'], answer: '-teen' },
       { type: 'mc', q: 'No vôlei, um set vai até 25 pontos. Como se diz 25? 🏐', options: ['twenty-five', 'twelve-five', 'fifty-two', 'two-five'], answer: 'twenty-five' },
       { type: 'fill', before: 'I am', after: 'years old. (12)', answers: ['twelve', '12'], hint: 'Eu tenho 12 anos.' },
-      { type: 'build', pt: 'Eu tenho dois cachorros.', answer: 'I have two dogs.', extra: ['three', 'has'] }
+      { type: 'build', pt: 'Eu tenho dois cachorros.', answer: 'I have two dogs.', extra: ['three', 'has'] },
+      { type: 'listen', say: 'fifty', options: ['fifty', 'fifteen', 'five', 'fifty-five'] },
+      { type: 'speak', text: 'My lucky number is seven.', pt: 'Meu número da sorte é sete.' }
     ]
   },
 
-  colors: {
-    title: 'Cores', en: 'Colors', emoji: '🎨',
+  time: {
+    title: 'Que horas são?', en: 'Telling the time', emoji: '🕒',
+    goal: ['perguntar e dizer as horas', 'usar o\'clock, half past e quarter', 'dizer a que horas as coisas acontecem (at)'],
     intro: [
-      'Hora de colorir! Uma regra importante: em inglês a cor vem <b>antes</b> da coisa. É o contrário do português!',
-      '<span class="en">a red ball</span> = uma bola vermelha 🔴 · <span class="en">a pink phone</span> = um celular rosa 📱'
+      `Pra perguntar: <en>What time is it?</en> Pra responder a hora cheia: <en>It's seven o'clock.</en> (7:00) 🕖`,
+      `O jeito mais fácil pro resto: hora + minutos. <en>It's seven thirty</en> (7:30) · <en>It's two fifteen</en> (2:15). Pra dizer quando algo acontece, use <en>at</en>: <en>Practice is at four.</en>`
     ],
     tips: [
-      'Cor não tem plural nem feminino: <span class="en">blue shoes</span>, <span class="en">blue shirt</span>. Fácil!',
-      'Pra perguntar a cor: <span class="en">What color is it?</span>',
-      '<span class="en">light blue</span> = azul-claro · <span class="en">dark blue</span> = azul-escuro.'
+      `<en>half past seven</en> = 7:30 · <en>quarter past two</en> = 2:15 · <en>quarter to three</en> = 2:45.`,
+      `<en>a.m.</en> = da manhã (antes do meio-dia) · <en>p.m.</en> = da tarde/noite.`,
+      `<en>noon</en> = meio-dia · <en>midnight</en> = meia-noite.`
     ],
     vocab: [
-      ['red', 'vermelho'], ['blue', 'azul'], ['yellow', 'amarelo'], ['green', 'verde'], ['pink', 'rosa'],
-      ['purple', 'roxo'], ['orange', 'laranja'], ['black', 'preto'], ['white', 'branco'], ['gray', 'cinza'], ['brown', 'marrom']
+      ['What time is it?', 'Que horas são?'], ["It's six o'clock", 'São seis em ponto'], ['half past', 'e meia'], ['quarter past', 'e quinze'],
+      ['quarter to', 'quinze pra'], ['at seven', 'às sete'], ['a.m.', 'da manhã'], ['p.m.', 'da tarde / noite'],
+      ['noon', 'meio-dia'], ['midnight', 'meia-noite'], ['early', 'cedo'], ['late', 'tarde / atrasada']
+    ],
+    dialog: [
+      ['Fer', 'Mom, what time is it?', 'Mãe, que horas são?'],
+      ['Mom', "It's three thirty.", 'São três e meia.'],
+      ['Fer', 'Oh no! Volleyball practice is at four!', 'Ah não! O treino de vôlei é às quatro!'],
+      ['Mom', "Don't worry. It's only ten minutes by car.", 'Não se preocupe. São só dez minutos de carro.'],
+      ['Fer', "OK! I'll be ready at quarter to four!", 'Tá! Fico pronta às quinze pras quatro!']
     ],
     exercises: [
-      { type: 'mc', q: 'Qual a cor do céu num dia bonito? ☀️', options: ['blue', 'red', 'brown', 'black'], answer: 'blue' },
-      { type: 'mc', q: 'Como se diz "uma bola amarela"?', options: ['a yellow ball', 'a ball yellow', 'yellow a ball', 'a balls yellow'], answer: 'a yellow ball' },
-      { type: 'fill', before: 'Bananas are', after: '. 🍌', answers: ['yellow'], hint: 'Bananas são amarelas.' },
-      { type: 'mc', audio: 'purple', q: 'Ouça e escolha a cor:', options: ['roxo', 'rosa', 'laranja', 'cinza'], answer: 'roxo' },
-      { type: 'build', pt: 'Meu celular é rosa.', answer: 'My phone is pink.', extra: ['purple', 'are'] },
-      { type: 'fill', before: 'Black + white =', after: '', answers: ['gray', 'grey'], hint: 'Preto + branco = cinza' },
-      { type: 'build', pt: 'Eu tenho uma mochila roxa.', answer: 'I have a purple backpack.', extra: ['red', 'is'] }
+      { type: 'mc', q: 'Como se diz 7:00?', options: ["It's seven o'clock.", "It's seven clock.", "It's o'clock seven.", "It's seven hours."], answer: "It's seven o'clock." },
+      { type: 'mc', q: '"half past nine" é...', options: ['9:30', '9:15', '8:30', '9:45'], answer: '9:30' },
+      { type: 'mc', q: 'Qual destas é outra forma de dizer 2:45?', options: ['quarter to three', 'quarter past three', 'half past two', 'quarter past two'], answer: 'quarter to three' },
+      { type: 'listen', say: "It's two fifteen.", options: ["It's two fifteen.", "It's two fifty.", "It's ten fifteen.", "It's two o'clock."] },
+      { type: 'fill', before: 'What', after: "is it? — It's six o'clock.", answers: ['time'], hint: 'Que horas são? — São seis horas.' },
+      { type: 'fill', before: 'School starts', after: "seven o'clock. 🏫", answers: ['at'], hint: 'A escola começa às sete horas.' },
+      { type: 'build', pt: 'O treino é às quatro.', answer: 'Practice is at four.', extra: ['in', 'on'] },
+      { type: 'speak', text: 'What time is it?', pt: 'Que horas são?' }
     ]
   },
 
-  family: {
-    title: 'Família', en: 'Family', emoji: '👨‍👩‍👧',
+  days: {
+    title: 'Dias da semana', en: 'Days of the week', emoji: '📅',
+    goal: ['dizer os dias da semana', 'usar today, tomorrow, yesterday e weekend', 'dizer em que dia algo acontece (on Monday)'],
     intro: [
-      'Vamos falar da sua galera de casa! Pra dizer de quem é alguma coisa, o inglês usa <span class="en">\'s</span>:',
-      '<span class="en">my mom\'s phone</span> = o celular da minha mãe · <span class="en">my brother\'s dog</span> = o cachorro do meu irmão 🐶'
+      `Os dias da semana em inglês sempre começam com letra <b>maiúscula</b>: <en>Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday</en>.`,
+      `Pra dizer o dia de algo, use <en>on</en>: <en>I have volleyball on Tuesday and Thursday.</en> 🏐`
     ],
     tips: [
-      'Pegadinha! <span class="en">parents</span> = pai e mãe. Parentes em geral são <span class="en">relatives</span>. 😜',
-      '<span class="en">cousin</span> serve pra primo E prima.',
-      'Pra apresentar alguém: <span class="en">This is my sister</span> = Essa é minha irmã.'
+      `<en>Wednesday</en> se fala "uénsdei": o primeiro "d" é mudo! 🤫`,
+      `<en>weekend</en> = fim de semana (sábado + domingo). <en>weekday</en> = dia de semana.`,
+      `<en>today</en> = hoje · <en>tomorrow</en> = amanhã · <en>yesterday</en> = ontem.`
+    ],
+    vocab: [
+      ['Monday', 'segunda-feira'], ['Tuesday', 'terça-feira'], ['Wednesday', 'quarta-feira'], ['Thursday', 'quinta-feira'],
+      ['Friday', 'sexta-feira'], ['Saturday', 'sábado'], ['Sunday', 'domingo'], ['weekend', 'fim de semana'],
+      ['today', 'hoje'], ['tomorrow', 'amanhã'], ['yesterday', 'ontem']
+    ],
+    dialog: [
+      ['Bia', 'What day is it today?', 'Que dia é hoje?'],
+      ['Fer', "It's Friday! Finally!", 'É sexta! Finalmente!'],
+      ['Bia', "Let's go to the mall tomorrow!", 'Vamos ao shopping amanhã!'],
+      ['Fer', 'Tomorrow is Saturday... I have a volleyball game!', 'Amanhã é sábado... Eu tenho jogo de vôlei!'],
+      ['Bia', 'OK. What about Sunday?', 'Tá. E no domingo?'],
+      ['Fer', 'Sunday is perfect!', 'Domingo é perfeito!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Qual dia vem depois de Monday?', options: ['Tuesday', 'Thursday', 'Sunday', 'Wednesday'], answer: 'Tuesday' },
+      { type: 'mc', q: 'Como se diz "fim de semana"?', options: ['weekend', 'weekday', 'week', 'Sunday'], answer: 'weekend' },
+      { type: 'listen', say: 'Thursday', options: ['Thursday', 'Tuesday', 'Thirsty', 'Saturday'] },
+      { type: 'mc', audio: 'See you on Wednesday!', q: 'Ouça e escolha a tradução:', options: ['Te vejo na quarta!', 'Te vejo na quinta!', 'Te vejo no domingo!', 'Te vejo na terça!'], answer: 'Te vejo na quarta!' },
+      { type: 'fill', before: 'I have volleyball', after: 'Tuesday. 🏐', answers: ['on'], hint: 'Eu tenho vôlei na terça.' },
+      { type: 'fill', before: 'Today is Friday, so', after: 'is Saturday!', answers: ['tomorrow'], hint: 'Hoje é sexta, então amanhã é sábado!' },
+      { type: 'build', pt: 'Hoje é segunda-feira.', answer: 'Today is Monday.', extra: ['Sunday', 'on'] },
+      { type: 'speak', text: 'Today is Friday!', pt: 'Hoje é sexta-feira!' }
+    ]
+  },
+
+  dates: {
+    title: 'Meses e datas', en: 'Months and dates', emoji: '🎂',
+    goal: ['dizer os meses do ano', 'usar números ordinais (first, second, third...)', 'perguntar e dizer a data do aniversário'],
+    intro: [
+      `Meses também começam com maiúscula: <en>January, February, March, April, May, June, July, August, September, October, November, December</en>.`,
+      `Datas usam números <b>ordinais</b>: <en>first</en> (1º), <en>second</en> (2º), <en>third</en> (3º) e depois quase todos ganham <b>-th</b>: <en>fourth, fifth, tenth</en>... <en>My birthday is on May third.</en> 🎉`
+    ],
+    tips: [
+      `Mês sozinho usa <en>in</en>: <en>in May</en>. Data completa usa <en>on</en>: <en>on May 3rd</en>.`,
+      `Escrita curta: <en>1st, 2nd, 3rd, 4th</en>... e também <en>21st, 22nd, 23rd</en>.`,
+      `Nos EUA a data vem com o mês primeiro: 05/03 = <en>May 3rd</en>! 🇺🇸`
+    ],
+    vocab: [
+      ['January', 'janeiro'], ['February', 'fevereiro'], ['March', 'março'], ['April', 'abril'], ['May', 'maio'], ['June', 'junho'],
+      ['July', 'julho'], ['August', 'agosto'], ['September', 'setembro'], ['October', 'outubro'], ['November', 'novembro'], ['December', 'dezembro'],
+      ['first', 'primeiro (1º)'], ['second', 'segundo (2º)'], ['third', 'terceiro (3º)'], ['birthday', 'aniversário']
+    ],
+    dialog: [
+      ['Tom', 'When is your birthday, Fer?', 'Quando é o seu aniversário, Fer?'],
+      ['Fer', "It's on May third. And yours?", 'É no dia três de maio. E o seu?'],
+      ['Tom', "It's in December. December twenty-first.", 'É em dezembro. Vinte e um de dezembro.'],
+      ['Fer', 'Cool! Your birthday is in the summer here in Brazil!', 'Legal! Seu aniversário é no verão aqui no Brasil!'],
+      ['Tom', 'Wow, a summer birthday!', 'Uau, um aniversário no verão!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Qual é o primeiro mês do ano?', options: ['January', 'June', 'July', 'February'], answer: 'January' },
+      { type: 'mc', q: 'Como se diz "3º" (terceiro)?', options: ['third', 'three', 'thirty', 'threeth'], answer: 'third' },
+      { type: 'mc', q: 'Como se lê "June 1st"?', options: ['June first', 'June one', 'June oneth', 'June firsts'], answer: 'June first' },
+      { type: 'listen', say: 'My birthday is in August.', options: ['My birthday is in August.', 'My birthday is in April.', 'My birthday is on Sunday.', 'My birthday is in October.'] },
+      { type: 'fill', before: 'When is your', after: "? — It's on May 3rd. 🎂", answers: ['birthday'], hint: 'Quando é o seu aniversário? — É no dia 3 de maio.' },
+      { type: 'fill', before: 'Christmas is', after: 'December. 🎄', answers: ['in'], hint: 'O Natal é em dezembro. (mês sozinho → ?)' },
+      { type: 'build', pt: 'Meu aniversário é em maio.', answer: 'My birthday is in May.', extra: ['on', 'March'] },
+      { type: 'speak', text: 'When is your birthday?', pt: 'Quando é o seu aniversário?' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 4 · Família, casa e objetos ---------------- */
+  family: {
+    title: 'Família', en: 'Family', emoji: '👨‍👩‍👧',
+    goal: ['falar dos membros da família', 'usar \'s pra dizer de quem é', 'apresentar sua família'],
+    intro: [
+      `Vamos falar da sua galera de casa! Pra dizer de quem é alguma coisa, o inglês usa <en>'s</en>:`,
+      `<en>my mom's phone</en> = o celular da minha mãe · <en>my brother's dog</en> = o cachorro do meu irmão 🐶`
+    ],
+    tips: [
+      `Pegadinha! <en>parents</en> = pai e mãe. Parentes em geral são <en>relatives</en>. 😜`,
+      `<en>cousin</en> serve pra primo E prima.`,
+      `Pra apresentar alguém: <en>This is my sister</en> = Essa é minha irmã.`
     ],
     vocab: [
       ['mom', 'mãe'], ['dad', 'pai'], ['parents', 'pais (pai e mãe)'], ['sister', 'irmã'], ['brother', 'irmão'],
       ['grandma', 'avó'], ['grandpa', 'avô'], ['aunt', 'tia'], ['uncle', 'tio'], ['cousin', 'primo / prima'], ['family', 'família']
+    ],
+    dialog: [
+      ['Tom', 'Is that your family in the photo?', 'Essa é a sua família na foto?'],
+      ['Fer', 'Yes! This is my mom, and this is my dad.', 'Sim! Essa é minha mãe, e esse é meu pai.'],
+      ['Tom', 'And the boy?', 'E o menino?'],
+      ['Fer', "That's my brother, Pedro. He's nine.", 'É meu irmão, o Pedro. Ele tem nove anos.'],
+      ['Tom', 'And the dog?', 'E o cachorro?'],
+      ['Fer', "That's my grandma's dog, Biscoito!", 'É o cachorro da minha avó, o Biscoito!']
     ],
     exercises: [
       { type: 'mc', q: 'O que significa "parents"?', options: ['pais (pai e mãe)', 'parentes', 'primos', 'avós'], answer: 'pais (pai e mãe)' },
@@ -358,25 +763,145 @@ const LESSONS = {
       { type: 'mc', q: 'Como se diz "o cachorro do meu irmão"?', options: ["my brother's dog", "my dog's brother", 'the dog of brother my', "brother's my dog"], answer: "my brother's dog" },
       { type: 'build', pt: 'Minha irmã gosta de música.', answer: 'My sister likes music.', extra: ['like', 'brother'] },
       { type: 'fill', before: 'I have one', after: 'and one sister.', answers: ['brother'], hint: 'Eu tenho um irmão e uma irmã.' },
-      { type: 'build', pt: 'Esta é minha família.', answer: 'This is my family.', extra: ['are', 'mom'] }
+      { type: 'build', pt: 'Esta é minha família.', answer: 'This is my family.', extra: ['are', 'mom'] },
+      { type: 'listen', say: 'This is my cousin.', options: ['This is my cousin.', 'This is my uncle.', 'This is my aunt.', 'This is my mom.'] },
+      { type: 'speak', text: 'I have one brother.', pt: 'Eu tenho um irmão.' }
     ]
   },
 
-  routine: {
-    title: 'Rotina', en: 'Daily routine', emoji: '⏰',
+  house: {
+    title: 'Minha casa', en: 'My house', emoji: '🏠',
+    goal: ['nomear os cômodos da casa', 'usar there is e there are', 'dizer onde você está em casa'],
     intro: [
-      'Pra contar o que você faz todo dia, usamos o <b>presente simples</b>: <span class="en">I wake up, I go to school, I play volleyball</span>...',
-      'O segredo: com <span class="en">he / she / it</span> o verbo ganha um <b>-s</b>: <span class="en">She plays volleyball</span>. <span class="en">He goes to school</span>.'
+      `Pra dizer o que <b>tem</b> num lugar, use <en>there is</en> (uma coisa) e <en>there are</en> (várias): <en>There is a TV in the living room.</en> 📺 · <en>There are two bedrooms.</en>`,
+      `Pergunta: <en>Is there a garden?</en> · Negativo: <en>There isn't a pool.</en> 😢`
     ],
     tips: [
-      '<span class="en">every day</span> = todo dia.',
-      '<span class="en">in the morning</span> (de manhã) · <span class="en">in the afternoon</span> (à tarde) · <span class="en">at night</span> (à noite).',
-      'Alguns verbos ganham <b>-es</b>: <span class="en">go → goes</span>, <span class="en">watch → watches</span>.'
+      `Cuidado: esse "tem" não é <en>have</en>! "Tem uma TV na sala" = <en>There is a TV in the living room</en>.`,
+      `<en>There's</en> = There is.`,
+      `Pra dizer onde alguém está: <en>I'm in my bedroom.</en> · <en>Mom is in the kitchen.</en>`
+    ],
+    vocab: [
+      ['house', 'casa'], ['bedroom', 'quarto'], ['kitchen', 'cozinha'], ['bathroom', 'banheiro'], ['living room', 'sala de estar'],
+      ['garden', 'jardim / quintal'], ['bed', 'cama'], ['sofa', 'sofá'], ['table', 'mesa'], ['there is', 'há / tem (um)'],
+      ['there are', 'há / tem (vários)'], ['upstairs', 'no andar de cima']
+    ],
+    dialog: [
+      ['Bia', 'Fer, where are you?', 'Fer, cadê você?'],
+      ['Fer', "I'm in my bedroom. Come upstairs!", 'Estou no meu quarto. Sobe aqui!'],
+      ['Bia', 'Wow, there are a lot of posters here!', 'Uau, tem um monte de pôsteres aqui!'],
+      ['Fer', "Yes! And there is a new speaker on my desk. Let's listen to music!", 'Sim! E tem uma caixinha de som nova na minha escrivaninha. Vamos ouvir música!'],
+      ['Bia', 'Is there any pizza in the kitchen?', 'Tem pizza na cozinha?'],
+      ['Fer', "Haha, there is! Let's go!", 'Haha, tem! Vamos!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'There ___ two bathrooms in my house.', options: ['are', 'is', 'am', 'be'], answer: 'are' },
+      { type: 'mc', q: 'Em que cômodo a gente cozinha? 🍳', options: ['kitchen', 'bedroom', 'bathroom', 'garden'], answer: 'kitchen' },
+      { type: 'listen', say: 'There is a sofa in the living room.', options: ['There is a sofa in the living room.', 'There is a sofa in the bedroom.', 'There are sofas in the living room.', 'There is a TV in the living room.'] },
+      { type: 'mc', audio: 'Mom is in the kitchen.', q: 'Ouça e escolha a tradução:', options: ['A mãe está na cozinha.', 'A mãe está no quarto.', 'A mãe está no banheiro.', 'A mãe está no jardim.'], answer: 'A mãe está na cozinha.' },
+      { type: 'fill', before: 'There', after: 'a TV in my bedroom. 📺', answers: ['is'], hint: 'Tem uma TV no meu quarto.' },
+      { type: 'fill', before: 'I sleep in my', after: '. 🛏️', answers: ['bedroom', 'bed', 'room'], hint: 'Eu durmo no meu quarto.' },
+      { type: 'build', pt: 'Tem dois quartos na minha casa.', answer: 'There are two bedrooms in my house.', extra: ['is', 'have'] },
+      { type: 'speak', text: "I'm in my bedroom.", pt: 'Estou no meu quarto.' }
+    ]
+  },
+
+  colors: {
+    title: 'Cores', en: 'Colors', emoji: '🎨',
+    goal: ['nomear as cores', 'colocar a cor antes da coisa', 'dizer qual é sua cor favorita'],
+    intro: [
+      `Hora de colorir! Uma regra importante: em inglês a cor vem <b>antes</b> da coisa. É o contrário do português!`,
+      `<en>a red ball</en> = uma bola vermelha 🔴 · <en>a pink phone</en> = um celular rosa 📱`
+    ],
+    tips: [
+      `Cor não tem plural nem feminino: <en>blue shoes</en>, <en>blue shirt</en>. Fácil!`,
+      `Pra perguntar a cor: <en>What color is it?</en>`,
+      `<en>light blue</en> = azul-claro · <en>dark blue</en> = azul-escuro.`
+    ],
+    vocab: [
+      ['red', 'vermelho'], ['blue', 'azul'], ['yellow', 'amarelo'], ['green', 'verde'], ['pink', 'rosa'],
+      ['purple', 'roxo'], ['orange', 'laranja'], ['black', 'preto'], ['white', 'branco'], ['gray', 'cinza'], ['brown', 'marrom']
+    ],
+    dialog: [
+      ['Fer', 'Look at my new phone case!', 'Olha minha capinha nova de celular!'],
+      ['Bia', "It's so cute! Is it pink or purple?", 'É muito fofa! É rosa ou roxa?'],
+      ['Fer', "It's light purple. My favorite color!", 'É lilás (roxo-claro). Minha cor favorita!'],
+      ['Bia', 'My favorite color is green. Like my volleyball shirt!', 'Minha cor favorita é verde. Igual à minha camisa de vôlei!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Qual a cor do céu num dia bonito? ☀️', options: ['blue', 'red', 'brown', 'black'], answer: 'blue' },
+      { type: 'mc', q: 'Como se diz "uma bola amarela"?', options: ['a yellow ball', 'a ball yellow', 'yellow a ball', 'a balls yellow'], answer: 'a yellow ball' },
+      { type: 'fill', before: 'Bananas are', after: '. 🍌', answers: ['yellow'], hint: 'Bananas são amarelas.' },
+      { type: 'mc', audio: 'purple', q: 'Ouça e escolha a cor:', options: ['roxo', 'rosa', 'laranja', 'cinza'], answer: 'roxo' },
+      { type: 'build', pt: 'Meu celular é rosa.', answer: 'My phone is pink.', extra: ['purple', 'are'] },
+      { type: 'fill', before: 'Black + white =', after: '', answers: ['gray', 'grey'], hint: 'Preto + branco = cinza' },
+      { type: 'build', pt: 'Eu tenho uma mochila roxa.', answer: 'I have a purple backpack.', extra: ['red', 'is'] },
+      { type: 'listen', say: 'a black and white cat', options: ['a black and white cat', 'a black and white hat', 'a blue and white cat', 'a black and white car'] },
+      { type: 'speak', text: 'My favorite color is purple.', pt: 'Minha cor favorita é roxo.' }
+    ]
+  },
+
+  objects: {
+    title: 'Meus objetos', en: 'My things', emoji: '🎒',
+    goal: ['nomear objetos da escola e do dia a dia', 'usar a / an e fazer plurais', 'usar this, that, these e those'],
+    intro: [
+      `Pra apontar: <en>this</en> (este, perto) · <en>that</en> (aquele, longe) · <en>these</en> (estes, perto) · <en>those</en> (aqueles, longe). <en>This is my phone. Those are my headphones.</en> 🎧`,
+      `Antes de som de vogal, use <en>an</en>: <en>an eraser</en>, <en>an apple</en>. Nos outros casos, <en>a</en>: <en>a pen</en>, <en>a book</en>.`
+    ],
+    tips: [
+      `Plural quase sempre com <b>-s</b>: <en>book → books</en>. Terminou em s, sh, ch, x? <b>-es</b>: <en>watch → watches</en>, <en>box → boxes</en>.`,
+      `Plurais diferentões: <en>child → children</en>, <en>person → people</en>, <en>foot → feet</en>.`,
+      `Pra perguntar de quem é: <en>Whose is this?</en> → <en>It's mine!</en>`
+    ],
+    vocab: [
+      ['backpack', 'mochila'], ['pencil case', 'estojo'], ['pen', 'caneta'], ['pencil', 'lápis'], ['eraser', 'borracha'],
+      ['notebook', 'caderno'], ['book', 'livro'], ['phone', 'celular'], ['charger', 'carregador'], ['headphones', 'fones de ouvido'],
+      ['water bottle', 'garrafinha'], ['keys', 'chaves']
+    ],
+    dialog: [
+      ['Teacher', 'Whose is this pencil case?', 'De quem é este estojo?'],
+      ['Fer', "It's mine! Thank you!", 'É meu! Obrigada!'],
+      ['Teacher', 'And are these your headphones?', 'E estes são seus fones?'],
+      ['Fer', "No, they aren't. They're Bia's.", 'Não. São da Bia.'],
+      ['Bia', "Yes, they're mine! And that's my water bottle!", 'Sim, são meus! E aquela é a minha garrafinha!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'I have ___ eraser.', options: ['an', 'a', 'these', 'those'], answer: 'an' },
+      { type: 'mc', q: 'Qual é o plural de "watch"? ⌚', options: ['watches', 'watchs', 'watch', 'watchies'], answer: 'watches' },
+      { type: 'mc', q: '___ are my books. 📚 (estes, perto de mim)', options: ['These', 'This', 'That', 'Those'], answer: 'These' },
+      { type: 'listen', say: 'Those are my keys.', options: ['Those are my keys.', 'These are my keys.', 'Those are my kids.', 'This is my key.'] },
+      { type: 'fill', before: 'Can I borrow your', after: '? I need to write. ✏️', answers: ['pen', 'pencil'], hint: 'Posso pegar sua caneta emprestada? Preciso escrever.' },
+      { type: 'fill', before: 'My phone is at 1%! Where is my', after: '? 🔌', answers: ['charger'], hint: 'Meu celular está com 1%! Cadê meu carregador?' },
+      { type: 'build', pt: 'Este é o meu estojo.', answer: 'This is my pencil case.', extra: ['These', 'are'] },
+      { type: 'speak', text: 'Is this your backpack?', pt: 'Esta é a sua mochila?' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 5 · Rotina e presente simples ---------------- */
+  routine: {
+    title: 'Rotina', en: 'Daily routine', emoji: '⏰',
+    goal: ['contar sua rotina do dia', 'usar o presente simples com I e you', 'usar in the morning, at night e every day'],
+    intro: [
+      `Pra contar o que você faz todo dia, usamos o <b>presente simples</b>: <en>I wake up, I go to school, I play volleyball</en>...`,
+      `O segredo: com <en>he / she / it</en> o verbo ganha um <b>-s</b>: <en>She plays volleyball</en>. <en>He goes to school</en>. (Na próxima lição a gente treina isso!)`
+    ],
+    tips: [
+      `<en>every day</en> = todo dia.`,
+      `<en>in the morning</en> (de manhã) · <en>in the afternoon</en> (à tarde) · <en>at night</en> (à noite).`,
+      `Alguns verbos ganham <b>-es</b>: <en>go → goes</en>, <en>watch → watches</en>.`
     ],
     vocab: [
       ['wake up', 'acordar'], ['brush my teeth', 'escovar os dentes'], ['have breakfast', 'tomar café da manhã'],
       ['go to school', 'ir pra escola'], ['have lunch', 'almoçar'], ['do homework', 'fazer a lição de casa'],
       ['play volleyball', 'jogar vôlei'], ['listen to music', 'ouvir música'], ['take a shower', 'tomar banho'], ['go to bed', 'ir dormir']
+    ],
+    dialog: [
+      ['Tom', 'What time do you wake up?', 'Que horas você acorda?'],
+      ['Fer', 'I wake up at six thirty on weekdays.', 'Eu acordo às seis e meia nos dias de semana.'],
+      ['Tom', 'Wow, early! I wake up at seven.', 'Nossa, cedo! Eu acordo às sete.'],
+      ['Fer', 'I go to school in the morning and I play volleyball in the afternoon.', 'Eu vou pra escola de manhã e jogo vôlei à tarde.'],
+      ['Tom', 'And at night?', 'E à noite?'],
+      ['Fer', 'I do my homework and listen to music!', 'Eu faço a lição e ouço música!']
     ],
     exercises: [
       { type: 'mc', q: 'I ___ up at 6:30 every day. ⏰', options: ['wake', 'wakes', 'waking'], answer: 'wake' },
@@ -385,25 +910,146 @@ const LESSONS = {
       { type: 'mc', q: 'O que significa "do homework"?', options: ['fazer a lição de casa', 'arrumar a casa', 'ir pra casa', 'trabalhar em casa'], answer: 'fazer a lição de casa' },
       { type: 'build', pt: 'Eu ouço música à noite.', answer: 'I listen to music at night.', extra: ['listens', 'in'] },
       { type: 'fill', before: 'My brother', after: 'to bed at 10.', answers: ['goes'], hint: 'Meu irmão vai dormir às 10. (Lembra do -es com "he"!)' },
-      { type: 'build', pt: 'Eu vou pra escola de manhã.', answer: 'I go to school in the morning.', extra: ['at', 'goes'] }
+      { type: 'build', pt: 'Eu vou pra escola de manhã.', answer: 'I go to school in the morning.', extra: ['at', 'goes'] },
+      { type: 'listen', say: 'I take a shower at night.', options: ['I take a shower at night.', 'I take a shower in the morning.', 'I take a photo at night.', 'I go to bed at night.'] },
+      { type: 'speak', text: 'I wake up at seven.', pt: 'Eu acordo às sete.' }
     ]
   },
 
-  food: {
-    title: 'Comida', en: 'Food', emoji: '🍕',
+  presentss: {
+    title: 'Presente simples: he e she', en: 'Present simple: he & she', emoji: '👯',
+    goal: ['usar o presente simples com he, she e it', 'colocar -s, -es e -ies nos verbos', 'falar da rotina da família e dos amigos'],
     intro: [
-      'Bateu a fome? 😋 Pra dizer do que você gosta, use <span class="en">I like</span>. Do que não gosta: <span class="en">I don\'t like</span>.',
-      '<span class="en">I like pizza!</span> 🍕 · <span class="en">I don\'t like broccoli.</span> 🥦'
+      `Com <en>he</en>, <en>she</en> e <en>it</en>, o verbo ganha <b>-s</b> no presente simples: <en>I play → She plays</en> · <en>I like → He likes</en>. 🏐`,
+      `É a regra mais esquecida do inglês, então capricha! <en>My mom works in a hospital.</en> · <en>My cat sleeps all day.</en> 🐈`
     ],
     tips: [
-      '<span class="en">I\'m hungry</span> = estou com fome · <span class="en">I\'m thirsty</span> = estou com sede.',
-      'Pra pedir com educação: <span class="en">Can I have some water, please?</span>',
-      'Pão de queijo em inglês? <span class="en">cheese bread</span>! 🧀🍞'
+      `Terminou em s, sh, ch, x ou o: <b>-es</b> → <en>watches, washes, goes, does</en>.`,
+      `Consoante + y vira <b>-ies</b>: <en>study → studies</en>. Mas vogal + y fica só -s: <en>play → plays</en>.`,
+      `O irregular <en>have → has</en>: <en>She has a dog.</en>`
+    ],
+    vocab: [
+      ['works', 'trabalha'], ['lives', 'mora'], ['likes', 'gosta'], ['watches', 'assiste'], ['studies', 'estuda'], ['goes', 'vai'],
+      ['does', 'faz'], ['has', 'tem'], ['plays', 'joga'], ['sleeps', 'dorme'], ['cooks', 'cozinha']
+    ],
+    dialog: [
+      ['Tom', 'What does your mom do?', 'O que sua mãe faz (de trabalho)?'],
+      ['Fer', "She's a nurse. She works in a hospital.", 'Ela é enfermeira. Ela trabalha num hospital.'],
+      ['Tom', 'Cool! And your dad?', 'Legal! E seu pai?'],
+      ['Fer', "He's a chef. He cooks amazing food!", 'Ele é chef. Ele cozinha comidas incríveis!'],
+      ['Tom', 'And your brother?', 'E seu irmão?'],
+      ['Fer', 'Pedro? He plays video games all day!', 'O Pedro? Ele joga videogame o dia todo!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'My mom ___ in a hospital. 🏥', options: ['works', 'work', 'working', 'workes'], answer: 'works' },
+      { type: 'mc', q: 'Qual é a forma certa com "she"? (study)', options: ['studies', 'studys', 'studyes', 'study'], answer: 'studies' },
+      { type: 'mc', q: 'He ___ a dog and two cats. 🐶🐱', options: ['has', 'have', 'haves', 'having'], answer: 'has' },
+      { type: 'listen', say: 'She watches TV at night.', options: ['She watches TV at night.', 'She watched TV at night.', 'He watches TV at night.', 'She watches TV at nine.'] },
+      { type: 'fill', before: 'My brother', after: 'video games every day. 🎮', answers: ['plays'], hint: 'Meu irmão joga videogame todo dia. (play)' },
+      { type: 'fill', before: 'Bia', after: 'to school by bus. 🚌', answers: ['goes'], hint: 'A Bia vai pra escola de ônibus. (go)' },
+      { type: 'build', pt: 'Meu pai cozinha muito bem.', answer: 'My dad cooks very well.', extra: ['cook', 'good'] },
+      { type: 'build', pt: 'Ela mora no Rio.', answer: 'She lives in Rio.', extra: ['live', 'on'] },
+      { type: 'speak', text: 'She plays volleyball.', pt: 'Ela joga vôlei.' }
+    ]
+  },
+
+  presentneg: {
+    title: "Don't, doesn't e perguntas", en: 'Present simple: negatives & questions', emoji: '🙅‍♀️',
+    goal: ["negar com don't e doesn't", 'perguntar com Do e Does', 'dar respostas curtas: Yes, I do / No, she doesn\'t'],
+    intro: [
+      `Pra negar no presente simples, use <en>don't</en> (I, you, we, they) ou <en>doesn't</en> (he, she, it): <en>I don't like broccoli.</en> 🥦 · <en>She doesn't play tennis.</en>`,
+      `Pra perguntar, coloque <en>Do</en> ou <en>Does</en> no começo: <en>Do you like K-pop?</en> · <en>Does he have a dog?</en>`
+    ],
+    tips: [
+      `Com <en>doesn't</en> e <en>does</en>, o -s sai do verbo: <en>She doesn't plays</en> ❌ → <en>She doesn't play</en> ✅`,
+      `Respostas curtas: <en>Yes, I do. / No, I don't.</en> · <en>Yes, she does. / No, she doesn't.</en>`,
+      `<en>don't</en> = do not · <en>doesn't</en> = does not.`
+    ],
+    vocab: [
+      ["don't", 'não (I / you / we / they)'], ["doesn't", 'não (he / she / it)'], ['Do you...?', 'Você...?'], ['Does she...?', 'Ela...?'],
+      ['Yes, I do.', 'Sim.'], ["No, I don't.", 'Não.'], ['Yes, she does.', 'Sim (ela).'], ["No, he doesn't.", 'Não (ele).'],
+      ['like', 'gostar'], ['want', 'querer'], ['need', 'precisar'], ['know', 'saber / conhecer']
+    ],
+    dialog: [
+      ['Bia', 'Do you like K-pop?', 'Você gosta de K-pop?'],
+      ['Fer', 'Yes, I do! I love it. Do you?', 'Sim! Eu amo. E você?'],
+      ['Bia', "No, I don't. I like rock!", 'Não. Eu gosto de rock!'],
+      ['Fer', 'Does your brother like rock too?', 'Seu irmão também gosta de rock?'],
+      ['Bia', "No, he doesn't. He only likes funk!", 'Não. Ele só gosta de funk!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'She ___ like spiders. 🕷️', options: ["doesn't", "don't", "isn't", 'not'], answer: "doesn't" },
+      { type: 'mc', q: "___ you play the guitar? — No, I don't. 🎸", options: ['Do', 'Does', 'Are', 'Is'], answer: 'Do' },
+      { type: 'mc', q: 'Qual frase está certa?', options: ["He doesn't play tennis.", "He doesn't plays tennis.", "He don't play tennis.", 'He not play tennis.'], answer: "He doesn't play tennis." },
+      { type: 'listen', say: 'Does she have a cat?', options: ['Does she have a cat?', 'Does he have a cat?', 'Do you have a cat?', 'She has a cat.'] },
+      { type: 'fill', before: 'Do you like pizza? — Yes, I', after: '! 🍕', answers: ['do'], hint: 'Você gosta de pizza? — Sim, gosto!' },
+      { type: 'fill', before: 'My dad', after: 'like horror movies. 😱', answers: ["doesn't", 'does not'], hint: 'Meu pai não gosta de filmes de terror.' },
+      { type: 'build', pt: 'Você tem um irmão?', answer: 'Do you have a brother?', extra: ['Does', 'has'] },
+      { type: 'build', pt: 'Eu não gosto de segundas-feiras.', answer: "I don't like Mondays.", extra: ["doesn't", 'likes'] },
+      { type: 'speak', text: 'Do you like music?', pt: 'Você gosta de música?' }
+    ]
+  },
+
+  abilities: {
+    title: 'Esportes e habilidades (can)', en: 'Sports & abilities', emoji: '🏐',
+    goal: ['falar de esportes com play, go e do', "dizer o que você sabe fazer com can e can't", 'perguntar Can you...?'],
+    intro: [
+      `<en>can</en> = conseguir / saber fazer. É igual pra todas as pessoas e o verbo vem sem "to": <en>I can swim.</en> · <en>She can play the guitar.</en> 🎸`,
+      `Negativo: <en>can't</en> → <en>I can't skate.</en> Pergunta: <en>Can you dance?</en> → <en>Yes, I can! / No, I can't.</en>`
+    ],
+    tips: [
+      `<en>can</en> nunca ganha -s: <en>She cans</en> ❌ → <en>She can</en> ✅`,
+      `Esportes com bola usam <en>play</en>: <en>play volleyball</en>. Com -ing usam <en>go</en>: <en>go swimming</en>. Lutas e ginástica usam <en>do</en>: <en>do judo</en>.`,
+      `<en>soccer</en> = futebol nos EUA. Na Inglaterra é <en>football</en>! ⚽`
+    ],
+    vocab: [
+      ['can', 'consegue / sabe'], ["can't", 'não consegue / não sabe'], ['swim', 'nadar'], ['dance', 'dançar'], ['sing', 'cantar'],
+      ['skate', 'andar de skate'], ['ride a bike', 'andar de bicicleta'], ['play volleyball', 'jogar vôlei'], ['play soccer', 'jogar futebol'],
+      ['go swimming', 'ir nadar'], ['do gymnastics', 'fazer ginástica'], ['serve', 'sacar (no vôlei)']
+    ],
+    dialog: [
+      ['Coach', 'Fer, can you serve today?', 'Fer, você pode sacar hoje?'],
+      ['Fer', 'Yes, I can! I practice every day.', 'Sim, posso! Eu treino todo dia.'],
+      ['Tom', 'Wow, you can play really well!', 'Uau, você joga muito bem!'],
+      ['Fer', 'Thanks! Can you play volleyball, Tom?', 'Obrigada! Você sabe jogar vôlei, Tom?'],
+      ['Tom', "No, I can't. But I can skate!", 'Não sei. Mas eu sei andar de skate!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'She ___ sing very well. 🎤', options: ['can', 'cans', 'can to', 'is can'], answer: 'can' },
+      { type: 'mc', q: 'Qual verbo usamos com "volleyball"?', options: ['play', 'go', 'do', 'make'], answer: 'play' },
+      { type: 'mc', q: 'Can you swim? — No, I ___.', options: ["can't", "don't", 'am not', 'canot'], answer: "can't" },
+      { type: 'listen', say: "I can't skate.", options: ["I can't skate.", 'I can skate.', "I can't skip.", "I can't sing."] },
+      { type: 'fill', before: 'I go', after: 'on Saturdays. 🏊‍♀️', answers: ['swimming'], hint: 'Eu vou nadar aos sábados.' },
+      { type: 'fill', before: 'My brother can ride a', after: '. 🚲', answers: ['bike', 'bicycle'], hint: 'Meu irmão sabe andar de bicicleta.' },
+      { type: 'build', pt: 'Você sabe dançar?', answer: 'Can you dance?', extra: ['Do', 'dancing'] },
+      { type: 'speak', text: 'I can play volleyball.', pt: 'Eu sei jogar vôlei.' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 6 · Comida, compras e perguntas ---------------- */
+  food: {
+    title: 'Comida', en: 'Food', emoji: '🍕',
+    goal: ['nomear comidas e bebidas', 'dizer do que gosta e do que não gosta', 'dizer que está com fome ou com sede'],
+    intro: [
+      `Bateu a fome? 😋 Pra dizer do que você gosta, use <en>I like</en>. Do que não gosta: <en>I don't like</en>.`,
+      `<en>I like pizza!</en> 🍕 · <en>I don't like broccoli.</en> 🥦`
+    ],
+    tips: [
+      `<en>I'm hungry</en> = estou com fome · <en>I'm thirsty</en> = estou com sede.`,
+      `Pra pedir com educação: <en>Can I have some water, please?</en>`,
+      `Pão de queijo em inglês? <en>cheese bread</en>! 🧀🍞`
     ],
     vocab: [
       ['pizza', 'pizza'], ['ice cream', 'sorvete'], ['rice and beans', 'arroz e feijão'], ['chicken', 'frango'],
       ['bread', 'pão'], ['cheese', 'queijo'], ['apple', 'maçã'], ['juice', 'suco'], ['water', 'água'],
       ["I'm hungry", 'Estou com fome'], ["I'm thirsty", 'Estou com sede']
+    ],
+    dialog: [
+      ['Mom', 'Are you hungry, Fer?', 'Está com fome, Fer?'],
+      ['Fer', "Yes! I'm very hungry. What's for lunch?", 'Sim! Estou com muita fome. O que tem pro almoço?'],
+      ['Mom', 'Rice, beans and chicken.', 'Arroz, feijão e frango.'],
+      ['Fer', 'Yummy! Is there any juice?', 'Delícia! Tem suco?'],
+      ['Mom', 'Yes, orange juice. And ice cream for dessert!', 'Sim, suco de laranja. E sorvete de sobremesa!']
     ],
     exercises: [
       { type: 'mc', q: 'O clássico prato brasileiro, arroz e feijão, em inglês é...', options: ['rice and beans', 'rice and beings', 'race and beans', 'beans and rices'], answer: 'rice and beans' },
@@ -412,36 +1058,131 @@ const LESSONS = {
       { type: 'mc', q: 'Depois do treino de vôlei você está morrendo de sede. Você diz:', options: ["I'm thirsty!", "I'm hungry!", "I'm cheese!", "I'm tired!"], answer: "I'm thirsty!" },
       { type: 'build', pt: 'Eu não gosto de brócolis.', answer: "I don't like broccoli.", extra: ['likes', 'do'] },
       { type: 'fill', before: 'Can I have some orange', after: ', please? 🍊', answers: ['juice'], hint: 'Posso tomar um suco de laranja, por favor?' },
-      { type: 'build', pt: 'Eu amo pão de queijo!', answer: 'I love cheese bread!', extra: ['likes', 'milk'] }
+      { type: 'build', pt: 'Eu amo pão de queijo!', answer: 'I love cheese bread!', extra: ['likes', 'milk'] },
+      { type: 'listen', say: 'I like apples.', options: ['I like apples.', 'I like apple juice.', "I don't like apples.", 'I like pineapples.'] },
+      { type: 'speak', text: "I'm hungry!", pt: 'Estou com fome!' }
+    ]
+  },
+
+  snack: {
+    title: 'Na cantina', en: 'At the snack bar', emoji: '🥪',
+    goal: ['pedir comida com Can I have...? e I\'d like...', 'responder a ofertas com Yes, please / No, thank you', 'usar some e any'],
+    intro: [
+      `Pra pedir com educação: <en>Can I have a cheese sandwich, please?</en> 🥪 ou <en>I'd like an orange juice, please.</en>`,
+      `Quando alguém te oferece algo: <en>Would you like some popcorn?</en> → <en>Yes, please!</en> / <en>No, thank you.</en> 🍿`
+    ],
+    tips: [
+      `<en>some</en> = um pouco / alguns (frases afirmativas e ofertas). <en>any</en> = algum / nenhum (perguntas e negativas): <en>Is there any milk?</en> · <en>There isn't any milk.</en>`,
+      `Quando te entregam algo, dizem <en>Here you are!</en> = Aqui está!`,
+      `<en>I'd like</en> = I would like (eu gostaria).`
+    ],
+    vocab: [
+      ['Can I have...?', 'Posso pedir...?'], ["I'd like...", 'Eu gostaria de...'], ['Would you like...?', 'Você gostaria de...?'],
+      ['Yes, please!', 'Sim, por favor!'], ['No, thank you.', 'Não, obrigada.'], ['Here you are!', 'Aqui está!'],
+      ['sandwich', 'sanduíche'], ['popcorn', 'pipoca'], ['cookie', 'cookie / biscoito'], ['milk', 'leite'], ['some', 'um pouco / alguns'], ['any', 'algum / nenhum']
+    ],
+    dialog: [
+      ['Fer', 'Hi! Can I have a cheese sandwich, please?', 'Oi! Posso pedir um sanduíche de queijo, por favor?'],
+      ['Server', 'Sure! Would you like a drink?', 'Claro! Você gostaria de uma bebida?'],
+      ['Fer', "Yes, please. I'd like an orange juice.", 'Sim, por favor. Eu gostaria de um suco de laranja.'],
+      ['Server', 'Here you are!', 'Aqui está!'],
+      ['Fer', 'Thank you! Are there any cookies?', 'Obrigada! Tem cookies?'],
+      ['Server', "Sorry, there aren't any cookies today.", 'Desculpa, hoje não tem cookies.']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Como pedir com educação?', options: ['Can I have a juice, please?', 'Give me juice!', 'I want juice now.', 'Juice, you!'], answer: 'Can I have a juice, please?' },
+      { type: 'mc', q: '"Would you like some popcorn?" 🍿 Você quer! Responda:', options: ['Yes, please!', 'Yes, I would like!', 'Yes, you are!', 'Here you are!'], answer: 'Yes, please!' },
+      { type: 'mc', q: 'Is there ___ milk? 🥛', options: ['any', 'some', 'a', 'an'], answer: 'any' },
+      { type: 'listen', say: "I'd like a sandwich, please.", options: ["I'd like a sandwich, please.", "I'd like a hot dog, please.", "I'd like a sandwich, thanks.", "I'd like some sandwiches."] },
+      { type: 'fill', before: 'Here you', after: '! — Thank you!', answers: ['are'], hint: 'Aqui está! — Obrigada!' },
+      { type: 'fill', before: 'I would like', after: 'water, please. 💧', answers: ['some'], hint: 'Eu gostaria de um pouco de água, por favor.' },
+      { type: 'build', pt: 'Posso pedir um cookie, por favor?', answer: 'Can I have a cookie, please?', extra: ['any', 'Do'] },
+      { type: 'speak', text: 'Can I have a cheese sandwich, please?', pt: 'Posso pedir um sanduíche de queijo, por favor?' }
+    ]
+  },
+
+  clothes: {
+    title: 'Roupas e compras', en: 'Clothes & shopping', emoji: '👕',
+    goal: ['nomear roupas', 'perguntar o preço com How much...?', 'dizer se algo é grande, caro ou barato'],
+    intro: [
+      `Pra perguntar o preço: <en>How much is this T-shirt?</en> (uma coisa) · <en>How much are these sneakers?</en> (várias). Resposta: <en>It's twenty reais.</en> 💸`,
+      `Pra comentar: <en>It's too big.</en> (grande demais) · <en>It's cheap!</en> (barato) · <en>It's expensive!</en> (caro) · <en>I'll take it!</en> (vou levar!)`
+    ],
+    tips: [
+      `Algumas roupas são sempre plural: <en>jeans, shorts, pants, sneakers</en> → <en>How much ARE these jeans?</en>`,
+      `<en>wear</en> = vestir / usar: <en>I wear a uniform at school.</en>`,
+      `Tamanhos: <en>small</en> (P) · <en>medium</en> (M) · <en>large</en> (G).`
+    ],
+    vocab: [
+      ['T-shirt', 'camiseta'], ['jeans', 'calça jeans'], ['shorts', 'short / bermuda'], ['dress', 'vestido'], ['skirt', 'saia'],
+      ['sneakers', 'tênis'], ['jacket', 'jaqueta'], ['cap', 'boné'], ['How much is it?', 'Quanto custa?'], ['cheap', 'barato'],
+      ['expensive', 'caro'], ['too big', 'grande demais']
+    ],
+    dialog: [
+      ['Fer', 'Excuse me, how much is this jacket?', 'Com licença, quanto custa esta jaqueta?'],
+      ['Seller', "It's eighty reais.", 'Custa oitenta reais.'],
+      ['Fer', "Hmm, it's a bit expensive. And these sneakers?", 'Hmm, é um pouco cara. E estes tênis?'],
+      ['Seller', "They're on sale! Only fifty reais.", 'Estão em promoção! Só cinquenta reais.'],
+      ['Fer', 'Cool! Do you have size thirty-six?', 'Legal! Vocês têm tamanho trinta e seis?'],
+      ['Seller', 'Yes! Here you are.', 'Sim! Aqui está.'],
+      ['Fer', "Perfect! I'll take them!", 'Perfeito! Vou levar!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'How much ___ these jeans? 👖', options: ['are', 'is', 'am', 'be'], answer: 'are' },
+      { type: 'mc', q: 'Como se diz "tênis" (o calçado)? 👟', options: ['sneakers', 'tennis', 'shoes tennis', 'socks'], answer: 'sneakers' },
+      { type: 'mc', q: 'A camiseta custa R$ 500. Você acha:', options: ["It's too expensive!", "It's too cheap!", "It's too small!", "It's on sale!"], answer: "It's too expensive!" },
+      { type: 'listen', say: 'How much is this cap?', options: ['How much is this cap?', 'How much is this cup?', 'How many caps?', 'How much is this cake?'] },
+      { type: 'fill', before: 'This dress is too', after: '. I need a smaller size. 👗', answers: ['big'], hint: 'Este vestido está grande demais. Preciso de um tamanho menor.' },
+      { type: 'fill', before: 'How', after: "is this T-shirt? — It's thirty reais.", answers: ['much'], hint: 'Quanto custa esta camiseta? — Custa trinta reais.' },
+      { type: 'build', pt: 'Quanto custa esta saia?', answer: 'How much is this skirt?', extra: ['many', 'are'] },
+      { type: 'speak', text: 'How much is this T-shirt?', pt: 'Quanto custa esta camiseta?' }
     ]
   },
 
   questions: {
     title: 'Perguntas simples', en: 'Simple questions', emoji: '❓',
+    goal: ['usar What, Where, Who, When, Why e How', 'fazer perguntas pra conhecer alguém', 'responder perguntas do dia a dia'],
     intro: [
-      'Agora você vai puxar papo! As palavras de pergunta (as <b>WH-questions</b>) vêm no começo da frase:',
-      '<span class="en">What</span> (o quê / qual) · <span class="en">Where</span> (onde) · <span class="en">Who</span> (quem) · <span class="en">When</span> (quando) · <span class="en">Why</span> (por quê) · <span class="en">How</span> (como)'
+      `Agora você vai puxar papo! As palavras de pergunta (as <b>WH-questions</b>) vêm no começo da frase:`,
+      `<en>What</en> (o quê / qual) · <en>Where</en> (onde) · <en>Who</en> (quem) · <en>When</en> (quando) · <en>Why</en> (por quê) · <en>How</en> (como)`
     ],
     tips: [
-      'Com o verbo to be, ele pula pra frente: <span class="en">You are happy</span> → <span class="en">Are you happy?</span>',
-      'Respostas curtas: <span class="en">Yes, I am.</span> / <span class="en">No, I\'m not.</span>',
-      '<span class="en">How old are you?</span> é a pergunta da idade.'
+      `Com o verbo to be, ele pula pra frente: <en>You are happy</en> → <en>Are you happy?</en>`,
+      `Respostas curtas: <en>Yes, I am.</en> / <en>No, I'm not.</en>`,
+      `<en>How old are you?</en> é a pergunta da idade. <en>Why?</en> se responde com <en>Because...</en> (porque).`
     ],
     vocab: [
       ['What?', 'O quê? / Qual?'], ['Where?', 'Onde?'], ['Who?', 'Quem?'], ['When?', 'Quando?'], ['Why?', 'Por quê?'], ['How?', 'Como?'],
       ["What's your name?", 'Qual é o seu nome?'], ['How old are you?', 'Quantos anos você tem?'],
       ['Where are you from?', 'De onde você é?'], ["What's your favorite song?", 'Qual sua música favorita?']
     ],
+    dialog: [
+      ['Tom', "What's your favorite song, Fer?", 'Qual é a sua música favorita, Fer?'],
+      ['Fer', "It's a K-pop song! Why?", 'É uma música de K-pop! Por quê?'],
+      ['Tom', "Because there's a dance party on Friday!", 'Porque vai ter uma festa com dança na sexta!'],
+      ['Fer', 'Really? Where is it?', 'Sério? Onde é?'],
+      ['Tom', 'At school, in the gym.', 'Na escola, no ginásio.'],
+      ['Fer', 'Cool! When does it start?', 'Legal! Quando começa?'],
+      ['Tom', "At seven. Let's go together!", 'Às sete. Vamos juntos!']
+    ],
     exercises: [
       { type: 'mc', q: '___ is your name?', options: ['What', 'Where', 'Who', 'When'], answer: 'What' },
-      { type: 'mc', q: '___ are you from? — I\'m from Brazil! 🇧🇷', options: ['Where', 'When', 'Who', 'Why'], answer: 'Where' },
+      { type: 'mc', q: "___ are you from? — I'm from Brazil! 🇧🇷", options: ['Where', 'When', 'Who', 'Why'], answer: 'Where' },
       { type: 'fill', before: 'How', after: "are you? — I'm twelve.", answers: ['old'], hint: 'Quantos anos você tem? — Tenho doze.' },
       { type: 'mc', q: 'Are you tired? — Yes, I ___.', options: ['am', 'is', 'are', 'do'], answer: 'am' },
       { type: 'mc', audio: 'Who is your best friend?', q: 'Ouça e escolha a tradução:', options: ['Quem é sua melhor amiga?', 'Onde está sua melhor amiga?', 'Quando você vê sua melhor amiga?', 'Por que ela é sua melhor amiga?'], answer: 'Quem é sua melhor amiga?' },
       { type: 'build', pt: 'Você é do Brasil?', answer: 'Are you from Brazil?', extra: ['is', 'Where'] },
-      { type: 'build', pt: 'Qual é a sua música favorita?', answer: 'What is your favorite song?', extra: ['Where', 'are'] }
+      { type: 'build', pt: 'Qual é a sua música favorita?', answer: 'What is your favorite song?', extra: ['Where', 'are'] },
+      { type: 'listen', say: 'Where do you live?', options: ['Where do you live?', 'Who do you love?', 'When do you leave?', 'Where do you go?'] },
+      { type: 'speak', text: "What's your favorite song?", pt: 'Qual é a sua música favorita?' }
     ]
   }
+};
+
+/* Personagens dos diálogos (emoji + tom de voz) */
+const CAST = {
+  Fer: { e: '👧', p: 1.25 }, Lola: { e: '🦜', p: 1.6 }, Bia: { e: '👱‍♀️', p: 1.1 }, Tom: { e: '👦', p: 0.85 },
+  Mom: { e: '👩', p: 1.0 }, Teacher: { e: '👩‍🏫', p: 0.95 }, Coach: { e: '🧢', p: 0.8 }, Server: { e: '👩‍🍳', p: 1.05 }, Seller: { e: '🧑‍💼', p: 0.9 }
 };
 
 /* ---------- NÍVEL INTERMEDIÁRIO ---------- */
@@ -664,12 +1405,51 @@ const soon = (id, title, emoji, sub) => ({ id, title, emoji, sub, soon: true });
 
 const LEVELS = [
   {
-    id: 'iniciante', name: 'Iniciante', emoji: '🌱', sub: 'Primeiros passos no inglês',
+    id: 'iniciante', name: 'Iniciante', emoji: '🌱', sub: 'Nível A1 · primeiros passos no inglês', gated: true,
     c1: '#ff5d8f', c2: '#ff9a3c', cd: '#e0416f', soft: '#ffe6ef',
     modules: [
-      { title: 'Módulo 1 · Primeiros passos', desc: 'Dizer oi, falar de você e contar até 100', lessons: ['greetings', 'tobe', 'numbers'] },
-      { title: 'Módulo 2 · Meu mundo', desc: 'Cores, família e as comidas que você ama', lessons: ['colors', 'family', 'food'] },
-      { title: 'Módulo 3 · Meu dia a dia', desc: 'Contar sua rotina e fazer perguntas', lessons: ['routine', 'questions'] }
+      { title: 'Módulo 1 · Olá, mundo!', desc: 'Apresentações e cumprimentos', lessons: ['greetings', 'intro', 'alphabet', 'classroom'],
+        review: [
+          `Cumprimentos: <en>Hi! Hello! Good morning / afternoon / evening</en>. <en>Good night</en> só pra se despedir.`,
+          `Se apresentar: <en>My name is... · I'm twelve years old · I'm from Brazil</en>.`,
+          `Soletrar: <en>How do you spell it?</en> Lembre: E soa "í" e I soa "ai".`,
+          `Na aula: <en>please, thank you, sorry, excuse me, Can you repeat, please?</en>`
+        ] },
+      { title: 'Módulo 2 · Eu, você e o verbo to be', desc: 'Verbo to be e pronomes', lessons: ['pronouns', 'tobe', 'tobeneg', 'possessives'],
+        review: [
+          `Pronomes: <en>I, you, he, she, it, we, they</en>. <en>it</en> = coisas e animais.`,
+          `To be: <en>I am · you / we / they are · he / she / it is</en>.`,
+          `Negativo com <en>not</en> (<en>isn't, aren't</en>). Pergunta com o verbo na frente: <en>Are you ready?</en>`,
+          `Possessivos: <en>my, your, his, her, our, their</en>. Adjetivo antes do nome: <en>long hair</en>.`
+        ] },
+      { title: 'Módulo 3 · Números, horas e datas', desc: 'Contar, ver as horas e marcar compromissos', lessons: ['numbers', 'time', 'days', 'dates'],
+        review: [
+          `Números: <en>-teen</en> (13 a 19) e <en>-ty</en> (20, 30...). <en>twenty-five</en> = 25.`,
+          `Horas: <en>What time is it? It's seven o'clock / seven thirty</en>. Use <en>at</en>: <en>at four</en>.`,
+          `Dias com maiúscula e <en>on</en>: <en>on Monday</en>. <en>today, tomorrow, yesterday, weekend</en>.`,
+          `Meses com <en>in</en> (<en>in May</en>), datas com <en>on</en> e ordinais: <en>on May third</en>.`
+        ] },
+      { title: 'Módulo 4 · Família, casa e objetos', desc: 'Sua família, sua casa e suas coisas', lessons: ['family', 'house', 'colors', 'objects'],
+        review: [
+          `Família: <en>mom, dad, sister, brother, grandma, cousin</en>... e o <en>'s</en>: <en>my mom's phone</en>.`,
+          `Casa: <en>bedroom, kitchen, bathroom, living room</en>. <en>There is</en> (uma coisa) / <en>there are</en> (várias).`,
+          `Cor antes da coisa: <en>a pink phone</en>.`,
+          `<en>this / that / these / those</en>, <en>a</en> / <en>an</en> e plurais (<en>books, watches, children</en>).`
+        ] },
+      { title: 'Módulo 5 · Meu dia a dia', desc: 'Rotina e presente simples', lessons: ['routine', 'presentss', 'presentneg', 'abilities'],
+        review: [
+          `Rotina: <en>wake up, have breakfast, go to school, do homework, go to bed</en>.`,
+          `He / she / it ganham -s: <en>She plays · He watches · She studies · He has</en>.`,
+          `Negativo: <en>don't / doesn't</en>. Pergunta: <en>Do you...? Does she...?</en>`,
+          `<en>can / can't</en> pra habilidades. <en>play</en> volleyball, <en>go</en> swimming, <en>do</en> gymnastics.`
+        ] },
+      { title: 'Módulo 6 · Comida, compras e perguntas', desc: 'Comer, comprar e puxar papo', lessons: ['food', 'snack', 'clothes', 'questions'],
+        review: [
+          `Comida: <en>I like / I don't like</en>. <en>I'm hungry / I'm thirsty</en>.`,
+          `Pedir: <en>Can I have...? / I'd like...</en>. Oferecer: <en>Would you like...?</en>`,
+          `Compras: <en>How much is it? / How much are they?</en> · <en>cheap, expensive, too big</en>.`,
+          `Perguntas: <en>What, Where, Who, When, Why, How</en>.`
+        ] }
     ]
   },
   {
@@ -695,14 +1475,21 @@ const LEVELS = [
   }
 ];
 
+const PASS = 0.7; // nota mínima da prova
+
 const ACHIEVEMENTS = [
   { id: 'first', icon: '🚀', name: 'Primeiro passo', desc: 'Concluir a 1ª lição', test: s => doneCount(s) >= 1 },
   { id: 'perfect', icon: '💎', name: 'Perfeitinha', desc: '3 estrelas numa lição', test: s => Object.values(s.lessons).some(l => l.stars === 3) },
   { id: 'streak10', icon: '⚡', name: 'Imparável', desc: '10 acertos seguidos', test: s => s.bestStreak >= 10 },
   { id: 'listener', icon: '🎧', name: 'Ouvido de ouro', desc: 'Ouvir 30 pronúncias', test: s => s.listens >= 30 },
+  { id: 'speaker', icon: '🎤', name: 'Falante', desc: 'Acertar 10 frases faladas', test: s => s.spoken >= 10 },
   { id: 'five', icon: '🔥', name: 'Pegando fogo', desc: 'Concluir 5 lições', test: s => doneCount(s) >= 5 },
   { id: 'fifty', icon: '🎯', name: 'Mira certeira', desc: '50 respostas certas', test: s => s.correct >= 50 },
+  { id: 'test1', icon: '📝', name: 'Aprovada!', desc: 'Passar na 1ª prova', test: s => Object.values(s.mods).some(m => m.passed) },
+  { id: 'perfecttest', icon: '💯', name: 'Gabaritou', desc: '100% numa prova', test: s => Object.values(s.mods).some(m => m.best === 100) },
+  { id: 'fixer', icon: '🔍', name: 'Detetive de erros', desc: 'Corrigir 10 erros', test: s => s.fixed >= 10 },
   { id: 'beginner', icon: '🏆', name: 'Iniciante completa', desc: 'Todas as lições do Iniciante', test: s => levelDone(s, LEVELS[0]) === levelTotal(LEVELS[0]) },
+  { id: 'a1', icon: '🌍', name: 'Nível A1', desc: 'Passar nas 6 provas do Iniciante', test: s => testsPassed(LEVELS[0], s) === LEVELS[0].modules.length },
   { id: 'allgold', icon: '👑', name: 'Chuva de ouro', desc: '3 estrelas em todo o Iniciante', test: s => levelLessons(LEVELS[0]).every(id => (s.lessons[id] || {}).stars === 3) },
   { id: 'inter', icon: '🎓', name: 'Intermediária completa', desc: 'Todas as lições do Intermediário', test: s => levelDone(s, LEVELS[1]) === levelTotal(LEVELS[1]) },
   { id: 'comeback', icon: '💪', name: 'Não desisto!', desc: 'Refazer uma lição', test: s => Object.values(s.lessons).some(l => l.attempts >= 2) }
@@ -715,16 +1502,17 @@ const TIPS = [
   'Ouvir suas músicas favoritas em inglês treina muito o ouvido! 🎧',
   'Toque no 🔊 e repita em voz alta. Ninguém tá olhando! 😄',
   '<b>Parents</b> = pai e mãe. Parentes = <b>relatives</b>. Pegadinha! 😜',
-  'Errar faz parte. Cada erro é um treino a mais! 💪',
+  'Errar faz parte. Seus erros vão pra área <b>Revisar erros</b> pra você treinar de novo! 💪',
   'Muda o idioma do celular pra inglês por um dia. Desafio aceito? 📱',
-  'Em inglês a cor vem antes: <b>a pink phone</b>, não "a phone pink"! 🎨'
+  'No exercício de fala 🎤, fale devagar e pertinho do celular!',
+  'Cada módulo termina com uma <b>prova</b>. Com 70% você libera o próximo! 🔓'
 ];
 
 /* =========================================================
    ESTADO E ARMAZENAMENTO
    ========================================================= */
 const KEY = 'inglesFernanda.v1';
-const freshState = () => ({ lessons: {}, correct: 0, answered: 0, streak: 0, bestStreak: 0, listens: 0, achievements: {} });
+const freshState = () => ({ lessons: {}, mods: {}, mistakes: {}, correct: 0, answered: 0, streak: 0, bestStreak: 0, listens: 0, spoken: 0, fixed: 0, achievements: {} });
 let S = load();
 function load() {
   try {
@@ -738,9 +1526,29 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 const levelLessons = lv => lv.modules.flatMap(m => m.lessons).filter(l => typeof l === 'string');
 const levelTotal = lv => lv.modules.reduce((n, m) => n + m.lessons.length, 0);
 const levelDone = (s, lv) => levelLessons(lv).filter(id => s.lessons[id] && s.lessons[id].done).length;
-const doneCount = s => Object.values(s.lessons).filter(l => l.done).length;
-const totalStars = s => Object.values(s.lessons).reduce((n, l) => n + (l.stars || 0), 0);
+const doneCount = s => Object.keys(s.lessons).filter(id => LESSONS[id] && s.lessons[id].done).length;
+const modKey = (lv, mi) => lv.id + '-m' + mi;
+const modRec = (lv, mi, s = S) => s.mods[modKey(lv, mi)] || {};
+const testsPassed = (lv, s = S) => lv.gated ? lv.modules.filter((m, mi) => modRec(lv, mi, s).passed).length : 0;
+const totalStars = s => Object.keys(s.lessons).reduce((n, id) => n + (LESSONS[id] ? s.lessons[id].stars || 0 : 0), 0) + Object.values(s.mods).reduce((n, m) => n + (m.review || 0), 0);
 const MEDAL = { 1: ['🥉', 'Medalha de bronze'], 2: ['🥈', 'Medalha de prata'], 3: ['🥇', 'Medalha de ouro'] };
+
+function moduleUnlocked(lv, mi) {
+  if (!lv.gated || mi === 0) return true;
+  if (modRec(lv, mi - 1).passed) return true;
+  // progresso antigo: se já fez alguma lição deste módulo, ele continua aberto
+  return lv.modules[mi].lessons.some(id => S.lessons[id] && S.lessons[id].done);
+}
+function locate(id) {
+  for (const lv of LEVELS) for (let mi = 0; mi < lv.modules.length; mi++) if (lv.modules[mi].lessons.includes(id)) return { lv, mi };
+  return null;
+}
+function exRef(ref) {
+  const [lid, i] = String(ref).split(':');
+  const ls = LESSONS[lid];
+  return ls && ls.exercises[+i] ? ls.exercises[+i] : null;
+}
+const mistakeRefs = () => Object.keys(S.mistakes).filter(r => exRef(r));
 
 function checkAchievements() {
   const fresh = [];
@@ -757,17 +1565,19 @@ function checkAchievements() {
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rich = s => String(s).replace(/<en>/g, '<span class="en">').replace(/<\/en>/g, '</span>');
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const norm = s => String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:"¿¡]/g, ' ').replace(/\s+/g, ' ').trim();
 const starsHTML = (n, max = 3) => Array.from({ length: max }, (_, i) => `<span class="${i < n ? 'on' : ''}">★</span>`).join('');
+const calcStars = pct => pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : 1;
 
 function toast(msg) {
   document.querySelectorAll('.toast').forEach(t => t.remove());
   const t = document.createElement('div');
   t.className = 'toast'; t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 2600);
+  setTimeout(() => t.remove(), 2800);
 }
 
 function confetti(n = 60) {
@@ -802,44 +1612,104 @@ function beep(ok) {
   } catch (e) {}
 }
 
-/* Pronúncia (speechSynthesis, voz en-US) */
+/* ---------- Pronúncia (speechSynthesis, voz en-US) ---------- */
+const TTS = 'speechSynthesis' in window;
 let enVoice = null;
 function pickVoice() {
-  if (!('speechSynthesis' in window)) return;
+  if (!TTS) return;
   const vs = speechSynthesis.getVoices();
   const us = vs.filter(v => /en[-_]US/i.test(v.lang));
   const pref = ['Samantha', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Allison', 'Ava'];
   enVoice = pref.map(p => us.find(v => v.name.includes(p))).find(Boolean) || us[0] || vs.find(v => /^en/i.test(v.lang)) || null;
 }
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function speak(text, slow) {
-  if (!('speechSynthesis' in window)) { toast('Seu navegador não tem voz 😕 Tente no Chrome ou Safari.'); return; }
-  speechSynthesis.cancel();
+if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function utter(text, opts = {}) {
   const u = new SpeechSynthesisUtterance(text.replace(/___/g, 'blank'));
   u.lang = 'en-US';
   if (enVoice) u.voice = enVoice;
-  u.rate = slow ? 0.6 : 0.9;
-  speechSynthesis.speak(u);
+  u.rate = opts.slow ? 0.6 : 0.9;
+  u.pitch = opts.pitch || 1;
+  return u;
+}
+function speak(text, slow, pitch) {
+  if (!TTS) { toast('Seu navegador não tem voz 😕 Tente no Chrome ou Safari.'); return; }
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utter(text, { slow, pitch }));
   S.listens++; save();
+}
+function speakLines(lines, onLine) {
+  if (!TTS) { toast('Seu navegador não tem voz 😕 Tente no Chrome ou Safari.'); return; }
+  speechSynthesis.cancel();
+  lines.forEach(([who, en], k) => {
+    const u = utter(en, { pitch: (CAST[who] || {}).p });
+    u.onstart = () => onLine && onLine(k);
+    if (k === lines.length - 1) u.onend = () => onLine && onLine(-1);
+    speechSynthesis.speak(u);
+  });
+  S.listens++; save();
+}
+
+/* ---------- Reconhecimento de voz (SpeechRecognition, en-US) ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let curRec = null;
+function stopRec() { if (curRec) { try { curRec.abort(); } catch (e) {} curRec = null; } }
+const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function numWords(n) {
+  n = +n;
+  if (n < 20) return NUMW[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + NUMW[n % 10] : '');
+  if (n === 100) return 'one hundred';
+  return String(n);
+}
+const CONTR = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are',
+  "what's": 'what is', "that's": 'that is', "there's": 'there is', "where's": 'where is', "who's": 'who is', "isn't": 'is not', "aren't": 'are not',
+  "don't": 'do not', "doesn't": 'does not', "can't": 'can not', 'cannot': 'can not', "i'd": 'i would', "i'll": 'i will', "won't": 'will not', "let's": 'let us' };
+function speechWords(s) {
+  s = String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/-/g, ' ');
+  s = s.replace(/(\d+):(\d+)/g, (m, h, mm) => numWords(h) + ' ' + (mm === '00' ? "o'clock" : numWords(mm)));
+  s = s.replace(/\d+/g, m => numWords(m));
+  s = s.replace(/[a-z]+'[a-z]+|cannot/g, w => CONTR[w] || w);
+  return s.replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
+}
+function speechScore(heard, target) {
+  const h = speechWords(heard), t = speechWords(target);
+  if (!t.length) return 0;
+  const pool = h.slice(); let hit = 0;
+  t.forEach(w => { const k = pool.indexOf(w); if (k >= 0) { hit++; pool.splice(k, 1); } });
+  return Math.max(0, hit - Math.max(0, pool.length - 1) * 0.5) / t.length;
 }
 
 /* =========================================================
    ROTAS
    ========================================================= */
-let L = null; // sessão da lição atual
+let L = null; // sessão atual (lição, revisão, prova ou revisão de erros)
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 window.addEventListener('hashchange', render);
+const levelById = id => LEVELS.find(l => l.id === id);
 function render() {
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  stopRec();
+  if (TTS) speechSynthesis.cancel();
   const h = location.hash.replace(/^#\/?/, '').split('/');
   window.scrollTo(0, 0);
-  if (h[0] === 'level' && LEVELS.find(l => l.id === h[1])) return renderLevel(LEVELS.find(l => l.id === h[1]));
-  if (h[0] === 'lesson' && LESSONS[h[1]]) return startLesson(h[1]);
+  const lv = levelById(h[1]);
+  if (h[0] === 'level' && lv) return renderLevel(lv);
+  if (h[0] === 'lesson' && LESSONS[h[1]]) {
+    const loc = locate(h[1]);
+    if (loc && !moduleUnlocked(loc.lv, loc.mi)) { toast('🔒 Esse módulo ainda está trancado. Passe na prova do anterior!'); return renderLevel(loc.lv); }
+    return startLesson(h[1]);
+  }
+  if ((h[0] === 'review' || h[0] === 'test') && lv && lv.gated && lv.modules[+h[2]]) {
+    const mi = +h[2];
+    if (!moduleUnlocked(lv, mi)) { toast('🔒 Esse módulo ainda está trancado.'); return renderLevel(lv); }
+    return h[0] === 'review' ? startReview(lv, mi) : startTest(lv, mi);
+  }
+  if (h[0] === 'mistakes') return renderMistakes();
   if (h[0] === 'medals') return renderMedals();
   renderHome();
 }
-const levelOf = id => LEVELS.find(lv => levelLessons(lv).includes(id));
 const styleVars = lv => `--c1:${lv.c1};--c2:${lv.c2};--cd:${lv.cd};--soft:${lv.soft}`;
+const topBar = (back, title) => `<div class="top"><button class="icon-btn" id="back" aria-label="Voltar">←</button><h1>${title}</h1></div>`;
 
 /* =========================================================
    TELA INICIAL
@@ -849,7 +1719,9 @@ function renderHome() {
   const hr = new Date().getHours();
   const hello = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
   const acc = S.answered ? Math.round(S.correct / S.answered * 100) : 0;
-  const medals = doneCount(S) + Object.keys(S.achievements).length;
+  const trophies = LEVELS.reduce((n, lv) => n + testsPassed(lv), 0);
+  const medals = doneCount(S) + trophies + Object.keys(S.achievements).length;
+  const nMist = mistakeRefs().length;
   app.innerHTML = `<div class="fade">
     <div class="top">
       <div class="logo">🦜</div>
@@ -863,97 +1735,234 @@ function renderHome() {
       <div class="stat"><b>🎯 ${acc}%</b><span>acertos</span></div>
     </div>
     <div class="levels">${LEVELS.map(lv => {
-      const tot = levelTotal(lv), done = levelDone(S, lv);
+      const tot = levelTotal(lv), done = levelDone(S, lv), nl = levelLessons(lv).length;
       const st = levelLessons(lv).reduce((n, id) => n + ((S.lessons[id] || {}).stars || 0), 0);
+      const tp = testsPassed(lv), nm = lv.modules.length;
+      const prog = lv.gated ? (done + tp) / (tot + nm) : tot ? done / tot : 0;
       return `<button class="level-card ${lv.soon ? 'soon' : ''}" style="${styleVars(lv)}" data-lv="${lv.id}">
         <div class="lv-emoji">${lv.emoji}</div>
         <div class="lv-info">
           <h2>${lv.name} ${lv.soon ? '<span class="tag">em breve</span>' : ''}</h2>
           <p>${lv.sub}</p>
-          <div class="pbar"><div style="width:${tot ? done / tot * 100 : 0}%"></div></div>
-          <div class="lv-meta"><span>${lv.soon ? `${tot} lições chegando 🔒` : `${done}/${tot} lições`}</span><span>${lv.soon ? '' : `⭐ ${st}/${levelLessons(lv).length * 3}`}</span></div>
+          <div class="pbar"><div style="width:${prog * 100}%"></div></div>
+          <div class="lv-meta"><span>${lv.soon ? `${tot} lições chegando 🔒` : `${done}/${tot} lições${lv.gated ? ` · 🏆 ${tp}/${nm} provas` : ''}`}</span><span>${lv.soon ? '' : `⭐ ${st}/${nl * 3}`}</span></div>
         </div>
       </button>`;
     }).join('')}</div>
-    <button class="btn link-btn" id="toMedals">🏅 Minhas medalhas</button>
+    <div class="home-btns">
+      <button class="btn" id="toMistakes">🔁 Revisar erros ${nMist ? `<span class="count">${nMist}</span>` : ''}</button>
+      <button class="btn" id="toMedals">🏅 Medalhas</button>
+    </div>
     <div class="foot-note">Feito com 💖 pra Fernanda · seu progresso fica salvo neste aparelho</div>
   </div>`;
   app.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => go('#/level/' + b.dataset.lv));
   $('#toMedals').onclick = () => go('#/medals');
+  $('#toMistakes').onclick = () => go('#/mistakes');
 }
 
 /* =========================================================
    PÁGINA DO NÍVEL
    ========================================================= */
+function nextTarget(lv) {
+  for (let mi = 0; mi < lv.modules.length; mi++) {
+    if (!moduleUnlocked(lv, mi)) return null;
+    const m = lv.modules[mi];
+    const l = m.lessons.find(id => typeof id === 'string' && !(S.lessons[id] && S.lessons[id].done));
+    if (l) return '#/lesson/' + l;
+    if (lv.gated && !modRec(lv, mi).passed) return modRec(lv, mi).review ? `#/test/${lv.id}/${mi}` : `#/review/${lv.id}/${mi}`;
+  }
+  return null;
+}
 function renderLevel(lv) {
   L = null;
-  const ids = levelLessons(lv);
-  const nextId = ids.find(id => !(S.lessons[id] && S.lessons[id].done));
-  const tot = levelTotal(lv), done = levelDone(S, lv);
+  const tot = levelTotal(lv), done = levelDone(S, lv), tp = testsPassed(lv), nm = lv.modules.length;
+  const nxt = nextTarget(lv);
+  const prog = lv.gated ? (done + tp) / (tot + nm) : tot ? done / tot : 0;
+  const complete = lv.gated ? tp === nm : done === tot;
   app.innerHTML = `<div class="fade" style="${styleVars(lv)}">
-    <div class="top"><button class="icon-btn" id="back" aria-label="Voltar">←</button><h1>${lv.emoji} ${lv.name}</h1></div>
+    ${topBar('#/', `${lv.emoji} ${lv.name}`)}
     <div class="level-head">
-      <h2>${lv.soon ? 'Em breve! 🔒' : done === tot ? 'Nível completo! 🏆' : 'Bora aprender! 💪'}</h2>
-      <p>${lv.soon ? 'A estrutura já está pronta. As lições vão chegar em breve — termine o Iniciante enquanto isso!' : `${done} de ${tot} lições concluídas`}</p>
-      <div class="pbar"><div style="width:${tot ? done / tot * 100 : 0}%"></div></div>
+      <h2>${lv.soon ? 'Em breve! 🔒' : complete ? 'Nível completo! 🏆' : 'Bora aprender! 💪'}</h2>
+      <p>${lv.soon ? 'A estrutura já está pronta. As lições vão chegar em breve!' : `${done} de ${tot} lições${lv.gated ? ` · ${tp} de ${nm} provas aprovadas` : ' concluídas'}`}</p>
+      <div class="pbar"><div style="width:${prog * 100}%"></div></div>
     </div>
-    ${lv.modules.map(m => `<div class="module">
-      <h3>${m.title}</h3><div class="mdesc">${m.desc}</div>
-      ${m.lessons.map(l => {
+    ${lv.modules.map((m, mi) => {
+      const open = moduleUnlocked(lv, mi);
+      const mDone = m.lessons.filter(id => typeof id === 'string' && S.lessons[id] && S.lessons[id].done).length;
+      const r = modRec(lv, mi);
+      let html = `<div class="module ${open ? '' : 'locked'}">
+        <div class="mhead"><h3>${open ? '' : '🔒 '}${m.title}</h3>${lv.gated ? `<span class="mcount">${r.passed ? '🏆' : `${mDone}/${m.lessons.length}`}</span>` : ''}</div>
+        <div class="mdesc">${m.desc}</div>
+        ${open ? '' : `<div class="lock-note">Tire pelo menos 70% na prova do módulo anterior pra liberar 🔓</div>`}`;
+      html += m.lessons.map(l => {
         if (typeof l !== 'string') return `<button class="lesson-item" disabled>
           <div class="le">${l.emoji}</div><div class="lt"><b>${l.title}</b><span>${l.sub}</span></div><span class="lock">em breve</span></button>`;
-        const ls = LESSONS[l], rec = S.lessons[l] || {};
-        return `<button class="lesson-item ${l === nextId ? 'next' : ''}" data-lesson="${l}">
+        const ls = LESSONS[l], rec = S.lessons[l] || {}, isNext = nxt === '#/lesson/' + l;
+        return `<button class="lesson-item ${isNext ? 'next' : ''}" data-go="#/lesson/${l}" ${open ? '' : 'disabled'}>
           <div class="le">${ls.emoji}</div>
-          <div class="lt"><b>${ls.title}</b><span>${l === nextId ? 'Próxima lição ▶' : ls.en}</span></div>
+          <div class="lt"><b>${ls.title}</b><span>${isNext ? 'Próxima lição ▶' : ls.en}</span></div>
           <div class="ls">${starsHTML(rec.stars || 0)}</div></button>`;
-      }).join('')}
-    </div>`).join('')}
+      }).join('');
+      if (lv.gated) {
+        const rg = `#/review/${lv.id}/${mi}`, tg = `#/test/${lv.id}/${mi}`;
+        html += `<button class="lesson-item special ${nxt === rg ? 'next' : ''}" data-go="${rg}" ${open ? '' : 'disabled'}>
+            <div class="le">📚</div><div class="lt"><b>Revisão do módulo</b><span>${nxt === rg ? 'Próximo passo ▶' : 'Resumo + exercícios misturados'}</span></div>
+            <div class="ls">${starsHTML(r.review || 0)}</div></button>
+          <button class="lesson-item special ${nxt === tg ? 'next' : ''}" data-go="${tg}" ${open ? '' : 'disabled'}>
+            <div class="le">📝</div><div class="lt"><b>Prova do módulo</b><span>${r.passed ? `Aprovada! Melhor nota: ${r.best}%` : r.attempts ? `Melhor nota: ${r.best}% · precisa de 70%` : 'Tire 70% pra liberar o próximo módulo'}</span></div>
+            ${r.passed ? '<span class="trophy">🏆</span>' : ''}</button>`;
+      }
+      return html + '</div>';
+    }).join('')}
   </div>`;
   $('#back').onclick = () => go('#/');
-  app.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => go('#/lesson/' + b.dataset.lesson));
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
 
 /* =========================================================
-   LIÇÃO: EXPLICAÇÃO + VOCABULÁRIO
+   SESSÕES
    ========================================================= */
+function prep(ex, ref) {
+  let it = Object.assign({}, ex, { ref });
+  if (ex.type === 'listen') it = { type: 'mc', listen: true, audio: ex.say, q: 'Toque no 🔊 e escolha o que você ouviu:', options: ex.options, answer: ex.say, ref };
+  if (it.options) it.options = shuffle(it.options);
+  return it;
+}
+function pickFrom(lid, n, filter) {
+  const list = LESSONS[lid].exercises.map((e, i) => [e, i]).filter(([e]) => filter(e));
+  return shuffle(list).slice(0, n).map(([e, i]) => prep(e, lid + ':' + i));
+}
+function newSession(o) { L = Object.assign({ i: 0, correct: 0, skipped: 0, fixedNow: 0, checked: false }, o); }
+
 function startLesson(id) {
+  const { lv, mi } = locate(id);
   const lesson = LESSONS[id];
-  L = { id, lesson, level: levelOf(id), i: 0, correct: 0, checked: false };
-  L.items = lesson.exercises.map(ex => Object.assign({}, ex, ex.options ? { options: shuffle(ex.options) } : {}));
+  newSession({ kind: 'lesson', id, lesson, level: lv, mi, back: '#/level/' + lv.id,
+    items: lesson.exercises.map((e, i) => prep(e, id + ':' + i)) });
   renderLearn();
 }
+function startReview(lv, mi) {
+  const m = lv.modules[mi];
+  const items = shuffle(m.lessons.flatMap(id => pickFrom(id, 2, e => e.type !== 'speak')));
+  const sp = shuffle(m.lessons.flatMap(id => pickFrom(id, 1, e => e.type === 'speak'))).slice(0, 1);
+  newSession({ kind: 'review', level: lv, mi, back: '#/level/' + lv.id, items: items.concat(sp) });
+  renderReviewIntro();
+}
+function startTest(lv, mi) {
+  const m = lv.modules[mi];
+  newSession({ kind: 'test', level: lv, mi, back: '#/level/' + lv.id,
+    items: shuffle(m.lessons.flatMap(id => pickFrom(id, 3, e => e.type !== 'speak'))) });
+  renderTestIntro();
+}
+function startMistakes() {
+  const refs = shuffle(mistakeRefs()).slice(0, 10);
+  newSession({ kind: 'mistakes', back: '#/mistakes', items: refs.map(r => prep(exRef(r), r)) });
+  renderExercise();
+}
 
+/* =========================================================
+   LIÇÃO: OBJETIVO, GRAMÁTICA, VOCABULÁRIO E DIÁLOGO
+   ========================================================= */
 function renderLearn() {
-  const { lesson, level } = L;
+  const { lesson, level, mi } = L;
+  const m = level.modules[mi];
+  const pos = m.lessons.indexOf(L.id) + 1;
   app.innerHTML = `<div class="fade" style="${styleVars(level)}">
-    <div class="top"><button class="icon-btn" id="back" aria-label="Voltar">←</button><h1>${level.emoji} ${level.name}</h1></div>
-    <div class="hero"><div class="he">${lesson.emoji}</div><h2>${lesson.title}</h2><small>${lesson.en}</small></div>
-    <div class="card"><h3>📖 Entendendo</h3>${lesson.intro.map(p => `<p>${p}</p>`).join('')}</div>
-    <div class="card"><h3>💡 Dicas rápidas</h3><ul class="tips">${lesson.tips.map(t => `<li>${t}</li>`).join('')}</ul></div>
+    ${topBar(L.back, `${level.emoji} ${level.name}`)}
+    <div class="hero"><div class="he">${lesson.emoji}</div><h2>${lesson.title}</h2><small>${lesson.en}</small>
+      <div><span class="crumb">${level.gated ? `Módulo ${mi + 1} · Lição ${pos} de ${m.lessons.length}` : m.title}</span></div></div>
+    ${lesson.goal ? `<div class="card goal"><h3>🎯 Ao final, você vai saber:</h3><ul>${lesson.goal.map(g => `<li>${rich(g)}</li>`).join('')}</ul></div>` : ''}
+    <div class="card"><h3>📖 Entendendo</h3>${lesson.intro.map(p => `<p>${rich(p)}</p>`).join('')}</div>
+    <div class="card"><h3>💡 Dicas rápidas</h3><ul class="tips">${lesson.tips.map(t => `<li>${rich(t)}</li>`).join('')}</ul></div>
     <div class="card"><h3>🗂️ Vocabulário <small style="color:var(--muted);font-weight:600">· toque pra ouvir</small></h3>
       <div class="vocab">${lesson.vocab.map(([en, pt], i) => `<button class="voc" data-i="${i}"><div class="vt"><b>${esc(en)}</b><span>${esc(pt)}</span></div><span class="spk">🔊</span></button>`).join('')}</div>
     </div>
+    ${lesson.dialog ? `<div class="card">
+      <div class="dlg-head"><h3>💬 Diálogo</h3><div class="chips"><button class="chip" id="playDlg">▶ Ouvir</button><button class="chip" id="trDlg">👀 Tradução</button></div></div>
+      <div class="dialog" id="dlg">${lesson.dialog.map(([who, en, pt], k) => `<div class="dl ${who === 'Fer' ? 'me' : ''}" data-k="${k}">
+        <div class="av">${(CAST[who] || { e: '🙂' }).e}</div>
+        <div class="bub"><small>${esc(who)}</small><div class="den">${esc(en)}</div><div class="dpt">${esc(pt)}</div></div>
+        <button class="spk-mini" data-k="${k}" aria-label="Ouvir fala">🔊</button></div>`).join('')}</div>
+    </div>` : ''}
     <div class="row-btns"><button class="btn primary" id="practice">Bora praticar! 🚀</button></div>
   </div>`;
-  $('#back').onclick = () => go('#/level/' + level.id);
+  $('#back').onclick = () => go(L.back);
   app.querySelectorAll('.voc').forEach(b => b.onclick = () => {
     app.querySelectorAll('.voc.playing').forEach(x => x.classList.remove('playing'));
     b.classList.add('playing'); setTimeout(() => b.classList.remove('playing'), 900);
-    speak(lesson.vocab[+b.dataset.i][0]);
+    const v = lesson.vocab[+b.dataset.i];
+    speak(v[2] || v[0]);
   });
-  $('#practice').onclick = () => { window.scrollTo(0, 0); renderExercise(); };
+  if (lesson.dialog) {
+    const mark = k => app.querySelectorAll('.dl').forEach(d => d.classList.toggle('speaking', +d.dataset.k === k));
+    $('#playDlg').onclick = () => speakLines(lesson.dialog, mark);
+    $('#trDlg').onclick = () => {
+      const on = $('#dlg').classList.toggle('show-pt');
+      $('#trDlg').classList.toggle('on', on);
+      $('#trDlg').textContent = on ? '🙈 Esconder' : '👀 Tradução';
+    };
+    app.querySelectorAll('.spk-mini').forEach(b => b.onclick = () => {
+      const [who, en] = lesson.dialog[+b.dataset.k];
+      mark(+b.dataset.k); speak(en, false, (CAST[who] || {}).p);
+      setTimeout(() => mark(-1), 1500);
+    });
+  }
+  $('#practice').onclick = () => { if (TTS) speechSynthesis.cancel(); window.scrollTo(0, 0); renderExercise(); };
+}
+
+/* ---------- Revisão e prova: telas de abertura ---------- */
+function renderReviewIntro() {
+  const { level: lv, mi } = L, m = lv.modules[mi];
+  app.innerHTML = `<div class="fade" style="${styleVars(lv)}">
+    ${topBar(L.back, `${lv.emoji} ${lv.name}`)}
+    <div class="hero"><div class="he">📚</div><h2>Revisão</h2><small>${m.title}</small></div>
+    <div class="card goal"><h3>🧠 O que você aprendeu</h3><ul>${m.review.map(r => `<li>${rich(r)}</li>`).join('')}</ul></div>
+    <div class="card"><h3>📋 Lições do módulo</h3>
+      ${m.lessons.map(id => `<div class="mini-row"><span>${LESSONS[id].emoji} ${LESSONS[id].title}</span><span class="ls">${starsHTML((S.lessons[id] || {}).stars || 0)}</span></div>`).join('')}
+    </div>
+    <div class="row-btns"><button class="btn primary" id="go">Treinar agora (${L.items.length} exercícios) 💪</button></div>
+  </div>`;
+  $('#back').onclick = () => go(L.back);
+  $('#go').onclick = () => { window.scrollTo(0, 0); renderExercise(); };
+}
+function renderTestIntro() {
+  const { level: lv, mi } = L, m = lv.modules[mi], r = modRec(lv, mi);
+  const n = L.items.length, need = Math.ceil(n * PASS);
+  const allDone = m.lessons.every(id => S.lessons[id] && S.lessons[id].done);
+  app.innerHTML = `<div class="fade" style="${styleVars(lv)}">
+    ${topBar(L.back, `${lv.emoji} ${lv.name}`)}
+    <div class="hero"><div class="he">📝</div><h2>Prova do Módulo ${mi + 1}</h2><small>${m.title.replace(/^Módulo \d+ · /, '')}</small></div>
+    <div class="card"><h3>📏 Como funciona</h3><ul class="tips">
+      <li>${n} questões misturadas das 4 lições do módulo.</li>
+      <li>Você precisa acertar pelo menos <b>${need} de ${n}</b> (70%) pra liberar ${mi + 1 < lv.modules.length ? `o <b>Módulo ${mi + 2}</b>` : 'o certificado de <b>Nível A1</b> 🌍'}.</li>
+      <li>Pode tentar quantas vezes quiser. Cada tentativa sorteia questões diferentes!</li>
+      <li>O que você errar vai pra área <b>Revisar erros</b> 🔁</li>
+    </ul></div>
+    ${r.attempts ? `<div class="card"><p>${r.passed ? '🏆 Você já foi aprovada!' : '📈 Sua melhor nota até agora:'} <b>${r.best}%</b> (${r.attempts} tentativa${r.attempts > 1 ? 's' : ''})</p></div>` : ''}
+    ${allDone ? '' : `<div class="card note">💡 Dica da Lola: faça as 4 lições e a revisão antes. Assim fica bem mais fácil!</div>`}
+    <div class="row-btns"><button class="btn primary" id="go">Começar a prova ✍️</button></div>
+  </div>`;
+  $('#back').onclick = () => go(L.back);
+  $('#go').onclick = () => { window.scrollTo(0, 0); renderExercise(); };
 }
 
 /* =========================================================
    EXERCÍCIOS
    ========================================================= */
+function sessTag() {
+  const n = L.items.length;
+  if (L.kind === 'test') return `<div class="sess-tag">📝 Prova · Módulo ${L.mi + 1} · questão ${L.i + 1} de ${n}</div>`;
+  if (L.kind === 'review') return `<div class="sess-tag">📚 Revisão · Módulo ${L.mi + 1}</div>`;
+  if (L.kind === 'mistakes') return `<div class="sess-tag">🔁 Revisando erros · ${L.i + 1} de ${n}</div>`;
+  return '';
+}
 function renderExercise() {
+  stopRec();
   const ex = L.items[L.i];
-  L.checked = false; L.sel = null;
+  L.checked = false; L.sel = null; L.tries = 0;
   let body = '';
   if (ex.type === 'mc') {
-    body = `<div class="q-type">${ex.audio ? '🎧 Ouça com atenção' : 'Escolha a resposta certa'}</div>
+    body = `<div class="q-type">${ex.listen ? '🎧 O que você ouviu?' : ex.audio ? '🎧 Ouça com atenção' : 'Escolha a resposta certa'}</div>
       ${ex.audio ? `<div class="listen-big"><button id="play" aria-label="Ouvir">🔊</button><button class="slow" id="playSlow" aria-label="Ouvir devagar">🐢</button></div>` : ''}
       <div class="q">${esc(ex.q)}</div>
       <div class="opts">${ex.options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
@@ -962,6 +1971,12 @@ function renderExercise() {
     body = `<div class="q-type">Complete a frase</div>
       <div class="fill">${esc(ex.before)} <input class="blank" id="blank" style="width:${w}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Resposta">${/^[!?.,]/.test(ex.after) ? '' : ' '}${esc(ex.after)}</div>
       <div class="hint">💡 ${esc(ex.hint)}</div>`;
+  } else if (ex.type === 'speak') {
+    body = `<div class="q-type">🎤 Fale em inglês</div>
+      <div class="speak-card"><div class="st"><div class="speak-en">${esc(ex.text)}</div><div class="speak-pt">${esc(ex.pt)}</div></div>
+        <button class="icon-btn" id="hear" aria-label="Ouvir modelo">🔊</button></div>
+      <div class="mic-wrap"><button class="mic" id="mic" aria-label="Falar" ${SR ? '' : 'disabled'}>🎤</button>
+        <div class="mic-msg" id="micMsg">${SR ? 'Ouça o modelo no 🔊, depois toque no microfone e fale a frase.' : 'Seu navegador não tem reconhecimento de voz 😕<br>Fale a frase em voz alta pra treinar e toque em <b>Pular</b>. (No Chrome do celular funciona!)'}</div></div>`;
   } else {
     body = `<div class="q-type">Monte a frase em inglês</div>
       <div class="pt-sentence"><small>Traduza:</small>"${esc(ex.pt)}"</div>
@@ -969,16 +1984,20 @@ function renderExercise() {
       <div class="bank" id="bank"></div>`;
   }
   app.innerHTML = `<div class="ex-top">
-      <button class="icon-btn" id="quit" aria-label="Sair da lição">✕</button>
+      <button class="icon-btn" id="quit" aria-label="Sair">✕</button>
       <div class="ex-bar"><div style="width:${L.i / L.items.length * 100}%"></div></div>
       <span class="streak ${S.streak >= 2 ? 'on' : ''}">🔥 ${S.streak}</span>
     </div>
+    ${sessTag()}
     <div class="ex-body fade" id="exBody">${body}</div>
-    <div class="ex-foot" id="foot"><button class="btn primary" id="check" disabled>Verificar</button></div>`;
+    <div class="ex-foot" id="foot">${ex.type === 'speak'
+      ? `<button class="btn ${SR ? 'ghost' : 'primary'}" id="skip">${SR ? 'Não posso falar agora · Pular ⏭️' : 'Pular ⏭️'}</button>`
+      : '<button class="btn primary" id="check" disabled>Verificar</button>'}</div>`;
 
-  $('#quit').onclick = () => go('#/level/' + L.level.id);
+  $('#quit').onclick = () => go(L.back);
+
+  if (ex.type === 'speak') return setupSpeak(ex);
   $('#check').onclick = check;
-
   if (ex.type === 'mc') {
     if (ex.audio) {
       $('#play').onclick = () => speak(ex.audio);
@@ -999,6 +2018,46 @@ function renderExercise() {
   } else {
     setupBuild(ex);
   }
+}
+
+/* ---- falar: reconhecimento de voz ---- */
+function setupSpeak(ex) {
+  const sess = L, idx = L.i;
+  const alive = () => L === sess && L.i === idx && !L.checked;
+  $('#hear').onclick = () => speak(ex.text);
+  $('#skip').onclick = () => { stopRec(); L.skipped++; next(); };
+  if (!SR) return;
+  const mic = $('#mic'), msg = $('#micMsg');
+  mic.onclick = () => {
+    if (!alive()) return;
+    if (curRec) { try { curRec.stop(); } catch (e) {} return; }
+    if (TTS) speechSynthesis.cancel();
+    let rec;
+    try { rec = new SR(); } catch (e) { msg.innerHTML = 'O microfone não está disponível aqui. Toque em <b>Pular</b>.'; return; }
+    curRec = rec;
+    rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 5; rec.continuous = false;
+    mic.classList.add('on'); msg.textContent = 'Estou ouvindo... 👂 Pode falar!';
+    rec.onresult = e => {
+      if (!alive()) return;
+      const alts = Array.from(e.results[0]).map(a => a.transcript);
+      let best = { t: alts[0] || '', s: 0 };
+      alts.forEach(t => { const s = speechScore(t, ex.text); if (s > best.s) best = { t, s }; });
+      if (best.s >= 0.7) return grade(true, ex.text, ex.text, best.t);
+      L.tries++;
+      if (L.tries >= 3) return grade(false, ex.text, ex.text, best.t);
+      msg.innerHTML = `Ouvi: “${esc(best.t)}” 🤔<br>Quase! Ouça o modelo e tente de novo (${3 - L.tries} ${3 - L.tries > 1 ? 'tentativas' : 'tentativa'}).`;
+    };
+    rec.onerror = e => {
+      if (!alive()) return;
+      msg.innerHTML = e.error === 'not-allowed' || e.error === 'service-not-allowed'
+        ? 'Preciso de permissão pra usar o microfone 🎙️ Libere no navegador ou toque em <b>Pular</b>.'
+        : e.error === 'no-speech' ? 'Não ouvi nada... Toque no 🎤 e fale mais alto! 📢'
+        : e.error === 'aborted' ? msg.innerHTML
+        : 'Ops, o microfone não funcionou. Tente de novo ou toque em <b>Pular</b>.';
+    };
+    rec.onend = () => { mic.classList.remove('on'); if (curRec === rec) curRec = null; };
+    try { rec.start(); } catch (e) { mic.classList.remove('on'); curRec = null; msg.innerHTML = 'Não consegui ligar o microfone. Tente de novo ou toque em <b>Pular</b>.'; }
+  };
 }
 
 /* ---- montar frase: tocar ou arrastar ---- */
@@ -1083,7 +2142,7 @@ function check() {
   if (ex.type === 'mc') {
     ok = L.sel === ex.answer;
     correctText = ex.answer;
-    sayText = ex.audio || (/[a-z]/i.test(ex.answer) && !/[ãçéêíóú]/i.test(ex.answer) ? ex.q.includes('___') ? ex.q.replace('___', ex.answer).replace(/\(.*?\)/g, '').replace(/[^\x00-\x7F]+/g, '').trim() : ex.answer : '');
+    sayText = ex.audio || (/[a-z]/i.test(ex.answer) && !/[ãçéêíóúà]/i.test(ex.answer) ? ex.q.includes('___') ? ex.q.replace('___', ex.answer).replace(/\(.*?\)/g, '').replace(/[^\x00-\x7F]+/g, '').trim() : ex.answer : '');
     app.querySelectorAll('.opt').forEach(b => {
       const v = ex.options[+b.dataset.i];
       b.disabled = true;
@@ -1103,10 +2162,21 @@ function check() {
     $('#az').classList.add(ok ? 'right' : 'wrong');
     correctText = sayText = ex.answer;
   }
+  grade(ok, correctText, sayText);
+}
+
+function grade(ok, correctText, sayText, heard) {
+  const ex = L.items[L.i];
+  stopRec();
   L.checked = true;
   S.answered++;
   if (ok) { S.correct++; L.correct++; S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak); }
   else S.streak = 0;
+  if (ex.type === 'speak') { if (ok) S.spoken++; }
+  else if (ex.ref) {
+    if (ok && S.mistakes[ex.ref]) { delete S.mistakes[ex.ref]; S.fixed++; L.fixedNow++; }
+    else if (!ok) S.mistakes[ex.ref] = Date.now();
+  }
   save();
   beep(ok);
 
@@ -1115,7 +2185,9 @@ function check() {
   if (ok && S.streak >= 2) { st.classList.remove('on'); void st.offsetWidth; st.classList.add('on'); }
 
   const msg = ok ? pick(PRAISE) : pick(ENCOURAGE);
-  const extra = ok
+  let extra;
+  if (heard != null) extra = `<div>Ouvi: “${esc(heard)}”</div>` + (ok ? '' : `<div>Treine ouvindo o modelo no 🔊 e repetindo devagar.</div>`);
+  else extra = ok
     ? (S.streak >= 3 ? `<div>🔥 ${S.streak} acertos seguidos!</div>` : (sayText ? `<div class="ans">${esc(correctText)}</div>` : ''))
     : `<div>Resposta certa: <span class="ans">${esc(correctText)}</span></div>`;
   const foot = $('#foot');
@@ -1130,17 +2202,30 @@ function check() {
 }
 
 function next() {
+  stopRec();
   L.i++;
   window.scrollTo(0, 0);
-  if (L.i < L.items.length) renderExercise(); else finishLesson();
+  if (L.i < L.items.length) renderExercise(); else finish();
 }
 
 /* =========================================================
-   RESULTADO
+   RESULTADOS
    ========================================================= */
-function finishLesson() {
-  const total = L.items.length, pct = L.correct / total;
-  const stars = pct >= 0.9 ? 3 : pct >= 0.6 ? 2 : 1;
+function finish() {
+  const answered = L.items.length - L.skipped;
+  const pct = answered ? L.correct / answered : 1;
+  ({ lesson: finishLesson, review: finishReview, test: finishTest, mistakes: finishMistakes })[L.kind](pct, answered);
+}
+const statRow = (answered, pct) => `<div class="res-stats">
+    <div class="stat"><b>${L.correct}/${answered}</b><span>acertos</span></div>
+    <div class="stat"><b>${Math.round(pct * 100)}%</b><span>precisão</span></div>
+    <div class="stat"><b>⭐ ${totalStars(S)}</b><span>no total</span></div>
+  </div>${L.skipped ? `<p class="sub small">${L.skipped} exercício${L.skipped > 1 ? 's' : ''} de fala pulado${L.skipped > 1 ? 's' : ''} (não conta na nota)</p>` : ''}`;
+const achHTML = list => list.length ? `<div class="new-ach"><h4>🎊 Nova conquista desbloqueada!</h4>${list.map(a => `<div>${a.icon} ${a.name} <small style="color:var(--muted);font-weight:600">· ${a.desc}</small></div>`).join('')}</div>` : '';
+function bindResult(map) { Object.entries(map).forEach(([id, fn]) => { const b = $('#' + id); if (b) b.onclick = fn; }); }
+
+function finishLesson(pct, answered) {
+  const stars = calcStars(pct);
   const rec = S.lessons[L.id] || { stars: 0, attempts: 0, best: 0 };
   const prevStars = rec.stars;
   rec.attempts++; rec.done = true;
@@ -1150,35 +2235,140 @@ function finishLesson() {
   S.lessons[L.id] = rec;
   save();
   const newAch = checkAchievements();
-
-  const ids = levelLessons(L.level);
-  const nextId = ids[ids.indexOf(L.id) + 1];
+  const lv = L.level, mi = L.mi, lid = L.id;
+  const seq = lv.gated ? lv.modules[mi].lessons : levelLessons(lv);
+  const nextId = seq[seq.indexOf(lid) + 1];
+  const nextBtn = nextId
+    ? `<button class="btn primary" id="nextBtn">Próxima lição: ${LESSONS[nextId].emoji} ${LESSONS[nextId].title}</button>`
+    : lv.gated ? `<button class="btn primary" id="nextBtn">📚 Revisão do Módulo ${mi + 1}</button>` : '';
   const [mIcon, mName] = MEDAL[stars];
   const title = stars === 3 ? 'Perfeito, Fer! 🎉' : stars === 2 ? 'Mandou muito bem! ✨' : 'Lição concluída! 💪';
   const sub = stars === 3 ? 'Você é uma estrela do inglês!' : stars === 2 ? 'Mais um pouquinho e é ouro!' : 'Refaça quando quiser pra ganhar mais estrelas.';
-  app.innerHTML = `<div class="result fade" style="${styleVars(L.level)}">
+  app.innerHTML = `<div class="result fade" style="${styleVars(lv)}">
     <div style="font-size:3rem">${L.lesson.emoji}</div>
-    <h2>${title}</h2>
-    <p class="sub">${sub}</p>
+    <h2>${title}</h2><p class="sub">${sub}</p>
     <div class="big-stars">${[0, 1, 2].map(i => `<span class="${i < stars ? 'on' : ''}" style="animation-delay:${.2 + i * .25}s">★</span>`).join('')}</div>
     <div class="medal-card"><div class="md">${mIcon}</div><div><b>${mName}!</b><span>${L.lesson.title}${stars > prevStars && prevStars ? ' · nova melhor marca! 📈' : ''}</span></div></div>
-    <div class="res-stats">
-      <div class="stat"><b>${L.correct}/${total}</b><span>acertos</span></div>
-      <div class="stat"><b>${Math.round(pct * 100)}%</b><span>precisão</span></div>
-      <div class="stat"><b>⭐ ${totalStars(S)}</b><span>no total</span></div>
-    </div>
-    ${newAch.length ? `<div class="new-ach"><h4>🎊 Nova conquista desbloqueada!</h4>${newAch.map(a => `<div>${a.icon} ${a.name} <small style="color:var(--muted);font-weight:600">· ${a.desc}</small></div>`).join('')}</div>` : ''}
+    ${statRow(answered, pct)}
+    ${achHTML(newAch)}
     <div class="row-btns">
-      ${nextId ? `<button class="btn primary" id="nextLesson">Próxima lição: ${LESSONS[nextId].emoji} ${LESSONS[nextId].title}</button>` : ''}
-      <button class="btn ${nextId ? '' : 'primary'}" id="redo">🔁 Refazer lição</button>
-      <button class="btn ghost" id="toLevel">Voltar ao nível ${L.level.name}</button>
+      ${nextBtn}
+      <button class="btn ${nextBtn ? '' : 'primary'}" id="redo">🔁 Refazer lição</button>
+      <button class="btn ghost" id="toLevel">Voltar ao nível ${lv.name}</button>
     </div>
   </div>`;
   if (stars >= 2 || newAch.length) confetti(stars === 3 ? 90 : 50);
-  if (nextId) $('#nextLesson').onclick = () => go('#/lesson/' + nextId);
-  const lid = L.id, lvid = L.level.id;
-  $('#redo').onclick = () => { startLesson(lid); renderExercise(); };
-  $('#toLevel').onclick = () => go('#/level/' + lvid);
+  bindResult({
+    nextBtn: () => go(nextId ? '#/lesson/' + nextId : `#/review/${lv.id}/${mi}`),
+    redo: () => { startLesson(lid); renderExercise(); },
+    toLevel: () => go('#/level/' + lv.id)
+  });
+}
+
+function finishReview(pct, answered) {
+  const lv = L.level, mi = L.mi, key = modKey(lv, mi);
+  const stars = calcStars(pct);
+  const rec = S.mods[key] || {};
+  rec.review = Math.max(rec.review || 0, stars);
+  S.mods[key] = rec; save();
+  const newAch = checkAchievements();
+  app.innerHTML = `<div class="result fade" style="${styleVars(lv)}">
+    <div style="font-size:3rem">📚</div>
+    <h2>${stars === 3 ? 'Revisão perfeita! 🎉' : stars === 2 ? 'Revisão feita! ✨' : 'Revisão concluída! 💪'}</h2>
+    <p class="sub">${stars >= 2 ? 'Você está pronta pra prova!' : 'Que tal revisar os erros antes da prova?'}</p>
+    <div class="big-stars">${[0, 1, 2].map(i => `<span class="${i < stars ? 'on' : ''}" style="animation-delay:${.2 + i * .25}s">★</span>`).join('')}</div>
+    ${statRow(answered, pct)}
+    ${achHTML(newAch)}
+    <div class="row-btns">
+      <button class="btn primary" id="toTest">📝 Fazer a prova do Módulo ${mi + 1}</button>
+      ${mistakeRefs().length ? `<button class="btn" id="toMist">🔁 Revisar erros (${mistakeRefs().length})</button>` : ''}
+      <button class="btn ghost" id="toLevel">Voltar ao nível ${lv.name}</button>
+    </div>
+  </div>`;
+  if (stars >= 2) confetti(40);
+  bindResult({ toTest: () => go(`#/test/${lv.id}/${mi}`), toMist: () => go('#/mistakes'), toLevel: () => go('#/level/' + lv.id) });
+}
+
+function finishTest(pct, answered) {
+  const lv = L.level, mi = L.mi, key = modKey(lv, mi);
+  const score = Math.round(pct * 100), passed = pct >= PASS;
+  const rec = S.mods[key] || {};
+  const wasPassed = !!rec.passed;
+  rec.attempts = (rec.attempts || 0) + 1;
+  rec.best = Math.max(rec.best || 0, score);
+  rec.passed = wasPassed || passed;
+  S.mods[key] = rec; save();
+  const newAch = checkAchievements();
+  const last = mi + 1 >= lv.modules.length;
+  const nextMod = !last ? lv.modules[mi + 1] : null;
+  const nMist = mistakeRefs().length;
+  app.innerHTML = `<div class="result fade" style="${styleVars(lv)}">
+    <div style="font-size:3.4rem">${passed ? '🏆' : '💪'}</div>
+    <h2>${passed ? (score === 100 ? 'Gabaritou, Fer! 💯' : 'Aprovada! 🎉') : 'Faltou pouquinho!'}</h2>
+    <p class="sub">${passed
+      ? (last ? 'Você completou todo o Nível A1! 🌍' : (wasPassed ? 'Mandou bem de novo!' : `<b>${nextMod.title}</b> liberado! 🔓`))
+      : `Você fez ${score}% e precisa de 70%. Revise os erros e tente de novo, você consegue!`}</p>
+    <div class="score-ring ${passed ? 'pass' : 'fail'}"><b>${score}%</b><span>${L.correct} de ${answered}</span></div>
+    ${passed ? `<div class="medal-card"><div class="md">🏆</div><div><b>Troféu do Módulo ${mi + 1}</b><span>${lv.modules[mi].title.replace(/^Módulo \d+ · /, '')} · melhor nota ${rec.best}%</span></div></div>` : ''}
+    ${achHTML(newAch)}
+    <div class="row-btns">
+      ${passed && !last ? `<button class="btn primary" id="nextMod">Começar o Módulo ${mi + 2} 🚀</button>` : ''}
+      ${!passed && nMist ? `<button class="btn primary" id="toMist">🔁 Revisar erros (${nMist})</button>` : ''}
+      ${!passed ? `<button class="btn" id="retry">📝 Tentar a prova de novo</button>` : ''}
+      <button class="btn ghost" id="toLevel">Voltar ao nível ${lv.name}</button>
+    </div>
+  </div>`;
+  if (passed) confetti(110);
+  bindResult({
+    nextMod: () => go('#/lesson/' + lv.modules[mi + 1].lessons[0]),
+    toMist: () => go('#/mistakes'),
+    retry: () => { startTest(lv, mi); },
+    toLevel: () => go('#/level/' + lv.id)
+  });
+}
+
+function finishMistakes(pct, answered) {
+  const newAch = checkAchievements();
+  const left = mistakeRefs().length;
+  app.innerHTML = `<div class="result fade">
+    <div style="font-size:3rem">🔍</div>
+    <h2>${L.fixedNow === answered && answered ? 'Todos corrigidos! 🎉' : 'Treino feito! 💪'}</h2>
+    <p class="sub">Você corrigiu <b>${L.fixedNow}</b> de ${answered} erro${answered === 1 ? '' : 's'}.</p>
+    ${statRow(answered, pct)}
+    ${achHTML(newAch)}
+    <p class="sub">${left ? `Ainda ${left === 1 ? 'falta 1 questão' : `faltam ${left} questões`} pra revisar.` : 'Sua lista de erros está zerada! ✨'}</p>
+    <div class="row-btns">
+      ${left ? `<button class="btn primary" id="more">🔁 Treinar mais</button>` : ''}
+      <button class="btn ${left ? '' : 'primary'}" id="home">🏠 Início</button>
+    </div>
+  </div>`;
+  if (L.fixedNow) confetti(40);
+  bindResult({ more: () => startMistakes(), home: () => go('#/') });
+}
+
+/* =========================================================
+   REVISAR ERROS
+   ========================================================= */
+function renderMistakes() {
+  L = null;
+  const refs = mistakeRefs();
+  const by = {};
+  refs.forEach(r => { const lid = r.split(':')[0]; by[lid] = (by[lid] || 0) + 1; });
+  app.innerHTML = `<div class="fade">
+    ${topBar('#/', '🔁 Revisar erros')}
+    ${refs.length ? `
+      <div class="mascot"><div class="bird">🦜</div><div class="bubble"><b>Lola diz:</b> Aqui ficam as questões que você errou. Acertou? Ela sai da lista! 🧹</div></div>
+      <div class="card"><h3>📌 ${refs.length} ${refs.length === 1 ? 'questão' : 'questões'} pra treinar</h3>
+        ${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([lid, n]) => `<div class="mini-row"><span>${LESSONS[lid].emoji} ${LESSONS[lid].title}</span><span class="count">${n}</span></div>`).join('')}
+      </div>
+      <div class="row-btns"><button class="btn primary" id="go">Treinar ${Math.min(10, refs.length)} ${Math.min(10, refs.length) === 1 ? 'questão' : 'questões'} 💪</button></div>`
+    : `<div class="result" style="flex:none;margin-top:30px"><div style="font-size:3.4rem">✨</div><h2>Nenhum erro pra revisar!</h2>
+        <p class="sub">Quando você errar uma questão, ela aparece aqui pra você treinar de novo.</p></div>
+      <div class="row-btns"><button class="btn primary" id="home">🏠 Voltar ao início</button></div>`}
+    ${S.fixed ? `<p class="sub small" style="text-align:center">🔍 Você já corrigiu ${S.fixed} erro${S.fixed > 1 ? 's' : ''} no total!</p>` : ''}
+  </div>`;
+  $('#back').onclick = () => go('#/');
+  bindResult({ go: () => { window.scrollTo(0, 0); startMistakes(); }, home: () => go('#/') });
 }
 
 /* =========================================================
@@ -1186,21 +2376,25 @@ function finishLesson() {
    ========================================================= */
 function renderMedals() {
   L = null;
-  const ids = LEVELS.filter(lv => !lv.soon).flatMap(levelLessons);
+  const levels = LEVELS.filter(lv => !lv.soon);
   app.innerHTML = `<div class="fade">
-    <div class="top"><button class="icon-btn" id="back" aria-label="Voltar">←</button><h1>🏅 Minhas medalhas<small>${doneCount(S)} lições · ${Object.keys(S.achievements).length} conquistas · ⭐ ${totalStars(S)}</small></h1></div>
-    <h3 class="section-title">Medalhas das lições</h3>
-    <div class="grid3">${ids.map(id => {
-      const r = S.lessons[id], ls = LESSONS[id];
-      return r && r.done
-        ? `<div class="badge"><div class="bi">${MEDAL[r.stars][0]}</div><b>${ls.title}</b><span>${starsHTML(r.stars).replace(/class="on"/g, 'style="color:#ffc93c"').replace(/class=""/g, 'style="color:#e4dcee"')}</span></div>`
-        : `<div class="badge off"><div class="bi">${ls.emoji}</div><b>${ls.title}</b><span>a conquistar</span></div>`;
-    }).join('')}</div>
+    ${topBar('#/', `🏅 Minhas medalhas<small>${doneCount(S)} lições · ${Object.keys(S.achievements).length} conquistas · ⭐ ${totalStars(S)}</small>`)}
+    ${levels.map(lv => `<h3 class="section-title">${lv.emoji} Medalhas do ${lv.name}</h3>
+      <div class="grid3">${levelLessons(lv).map(id => {
+        const r = S.lessons[id], ls = LESSONS[id];
+        return r && r.done
+          ? `<div class="badge"><div class="bi">${MEDAL[r.stars][0]}</div><b>${ls.title}</b><span>${starsHTML(r.stars).replace(/class="on"/g, 'style="color:#ffc93c"').replace(/class=""/g, 'style="color:#e4dcee"')}</span></div>`
+          : `<div class="badge off"><div class="bi">${ls.emoji}</div><b>${ls.title}</b><span>a conquistar</span></div>`;
+      }).join('')}</div>
+      ${lv.gated ? `<h3 class="section-title">🏆 Troféus das provas</h3><div class="grid3">${lv.modules.map((m, mi) => {
+        const r = modRec(lv, mi);
+        return `<div class="badge ${r.passed ? '' : 'off'}"><div class="bi">🏆</div><b>Módulo ${mi + 1}</b><span>${r.passed ? `nota ${r.best}%` : r.attempts ? `melhor: ${r.best}%` : 'a conquistar'}</span></div>`;
+      }).join('')}</div>` : ''}`).join('')}
     <h3 class="section-title">Conquistas especiais</h3>
     <div class="grid3">${ACHIEVEMENTS.map(a => `<div class="badge ${S.achievements[a.id] ? '' : 'off'}"><div class="bi">${a.icon}</div><b>${a.name}</b><span>${a.desc}</span></div>`).join('')}</div>
     <div class="card" style="margin-top:18px">
       <h3>📊 Seus números</h3>
-      <p>Respostas certas: <b>${S.correct}</b> de <b>${S.answered}</b><br>Maior sequência de acertos: <b>🔥 ${S.bestStreak}</b><br>Pronúncias ouvidas: <b>🎧 ${S.listens}</b></p>
+      <p>Respostas certas: <b>${S.correct}</b> de <b>${S.answered}</b><br>Maior sequência de acertos: <b>🔥 ${S.bestStreak}</b><br>Pronúncias ouvidas: <b>🎧 ${S.listens}</b><br>Frases faladas certinho: <b>🎤 ${S.spoken}</b><br>Erros corrigidos: <b>🔍 ${S.fixed}</b></p>
     </div>
     <button class="btn ghost" id="reset">🗑️ Apagar meu progresso</button>
   </div>`;
