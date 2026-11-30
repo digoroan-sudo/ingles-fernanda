@@ -444,6 +444,222 @@ const LESSONS = {
   }
 };
 
+/* ---------- NÍVEL INTERMEDIÁRIO ---------- */
+Object.assign(LESSONS, {
+  past: {
+    title: 'Passado simples', en: 'Simple past', emoji: '📸',
+    intro: [
+      'Pra contar o que já aconteceu (ontem, no fim de semana, nas férias), usamos o <b>passado simples</b>. Os verbos regulares ganham <b>-ed</b>: <span class="en">play → played</span>, <span class="en">watch → watched</span>.',
+      'Os irregulares têm forma própria e vale decorar os mais usados: <span class="en">go → went</span>, <span class="en">have → had</span>, <span class="en">see → saw</span>, <span class="en">eat → ate</span>, <span class="en">send → sent</span>.'
+    ],
+    tips: [
+      'Negativo e pergunta usam <span class="en">did</span>: <span class="en">I didn\'t go.</span> / <span class="en">Did you watch it?</span>',
+      'Depois de <span class="en">did</span>, o verbo volta ao normal: <span class="en">Did you went</span> ❌ → <span class="en">Did you go</span> ✅',
+      '<span class="en">yesterday</span> = ontem · <span class="en">last weekend</span> = fim de semana passado · <span class="en">two days ago</span> = dois dias atrás.'
+    ],
+    vocab: [
+      ['played', 'jogou / brincou'], ['watched', 'assistiu'], ['studied', 'estudou'], ['went', 'foi'], ['had', 'teve / comeu'],
+      ['saw', 'viu'], ['ate', 'comeu'], ['sent', 'mandou'], ['yesterday', 'ontem'], ['last week', 'semana passada'], ['ago', 'atrás']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Yesterday I ___ volleyball with my friends. 🏐', options: ['played', 'play', 'playing', 'plays'], answer: 'played' },
+      { type: 'mc', q: 'Qual é o passado de "go"?', options: ['went', 'goed', 'goes', 'going'], answer: 'went' },
+      { type: 'fill', before: 'Last weekend we', after: 'a movie at the mall. 🍿', answers: ['watched', 'saw'], hint: 'No fim de semana passado nós assistimos um filme no shopping.' },
+      { type: 'mc', q: '___ you study for the test? — Yes, I did! 📚', options: ['Did', 'Do', 'Were', 'Does'], answer: 'Did' },
+      { type: 'mc', audio: 'I ate pizza yesterday.', q: 'Ouça e escolha a tradução:', options: ['Eu comi pizza ontem.', 'Eu como pizza todo dia.', 'Eu vou comer pizza amanhã.', 'Eu estou comendo pizza.'], answer: 'Eu comi pizza ontem.' },
+      { type: 'build', pt: 'Eu não fui à festa.', answer: "I didn't go to the party.", extra: ['went', 'did'] },
+      { type: 'build', pt: 'Ela me mandou uma mensagem ontem.', answer: 'She sent me a message yesterday.', extra: ['send', 'tomorrow'] }
+    ]
+  },
+
+  future: {
+    title: 'Futuro: will e going to', en: 'Future', emoji: '🔮',
+    intro: [
+      'Tem dois jeitos de falar do futuro! <span class="en">going to</span> é pra <b>planos já decididos</b>: <span class="en">I\'m going to visit my grandma on Sunday.</span>',
+      '<span class="en">will</span> é pra <b>decisões na hora, promessas e previsões</b>: <span class="en">I\'ll help you!</span> · <span class="en">It will be fun!</span>'
+    ],
+    tips: [
+      '<span class="en">will</span> vira <span class="en">\'ll</span>: <span class="en">I\'ll, you\'ll, she\'ll</span>. O negativo é <span class="en">won\'t</span> (= will not).',
+      '<span class="en">going to</span> precisa do to be: <span class="en">I\'m going to, she\'s going to, we\'re going to</span>.',
+      'Viu sinais de que algo vai acontecer? Use going to: <span class="en">Look at the clouds! It\'s going to rain.</span> 🌧️'
+    ],
+    vocab: [
+      ['tomorrow', 'amanhã'], ['tonight', 'hoje à noite'], ['next week', 'semana que vem'], ['next year', 'ano que vem'], ['soon', 'em breve'],
+      ["I'll help you", 'Eu vou te ajudar (decisão na hora)'], ["I won't", 'Eu não vou'], ["I'm going to", 'Eu vou (plano)'], ['maybe', 'talvez'], ['I promise', 'Eu prometo']
+    ],
+    exercises: [
+      { type: 'mc', q: 'O celular da sua mãe tocou e você decide atender na hora. O que você diz? 📱', options: ["I'll get it!", 'I got it yesterday.', 'I getting it now.', 'I get it last week.'], answer: "I'll get it!" },
+      { type: 'mc', q: 'Next Saturday I ___ going to play in the volleyball tournament. 🏆', options: ['am', 'is', 'will', 'did'], answer: 'am' },
+      { type: 'fill', before: 'I promise I', after: 'tell anyone! 🤐', answers: ["won't", 'will not'], hint: 'Prometo que não vou contar pra ninguém! (negativo de will)' },
+      { type: 'mc', q: 'Como se diz "ano que vem"?', options: ['next year', 'last year', 'this year', 'every year'], answer: 'next year' },
+      { type: 'fill', before: "Look at those black clouds! It's going to", after: '. 🌧️', answers: ['rain'], hint: 'Olha essas nuvens pretas! Vai chover.' },
+      { type: 'build', pt: 'Nós vamos visitar a vovó amanhã.', answer: 'We are going to visit grandma tomorrow.', extra: ['will', 'yesterday'] },
+      { type: 'build', pt: 'Eu vou te ajudar com a lição.', answer: 'I will help you with the homework.', extra: ['going', 'helped'] }
+    ]
+  },
+
+  continuous: {
+    title: 'Presente contínuo', en: 'Present continuous', emoji: '🎬',
+    intro: [
+      'Pra falar do que está acontecendo <b>agora</b>: verbo to be + verbo com <b>-ing</b>. É o nosso "-ndo": ouvindo, jogando, dançando!',
+      '<span class="en">I am listening to music.</span> 🎧 · <span class="en">She is playing volleyball.</span> 🏐 · <span class="en">They are chatting.</span> 💬'
+    ],
+    tips: [
+      'Verbo terminado em -e perde o e: <span class="en">dance → dancing</span>, <span class="en">write → writing</span>.',
+      'Alguns dobram a última letra: <span class="en">swim → swimming</span>, <span class="en">run → running</span>, <span class="en">sit → sitting</span>.',
+      'Pergunta: o to be vai pra frente. <span class="en">Are you sleeping?</span> · <span class="en">What are you doing?</span>'
+    ],
+    vocab: [
+      ['now', 'agora'], ['right now', 'agora mesmo'], ['at the moment', 'no momento'], ['What are you doing?', 'O que você está fazendo?'],
+      ["I'm studying", 'Estou estudando'], ["I'm chatting", 'Estou conversando (no chat)'], ["She's dancing", 'Ela está dançando'],
+      ["They're running", 'Eles estão correndo'], ["I'm watching a series", 'Estou vendo uma série'], ['swimming', 'nadando']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Shh! The baby ___ sleeping. 👶', options: ['is', 'are', 'am'], answer: 'is' },
+      { type: 'mc', q: 'Qual é a forma certa de "swim" + -ing? 🏊‍♀️', options: ['swimming', 'swiming', 'swimeing', 'swimmming'], answer: 'swimming' },
+      { type: 'fill', before: "I'm", after: 'to my favorite song right now! 🎶', answers: ['listening'], hint: 'Estou ouvindo minha música favorita agora!' },
+      { type: 'mc', audio: 'What are you doing?', q: 'Ouça e escolha a tradução:', options: ['O que você está fazendo?', 'O que você fez?', 'O que você vai fazer?', 'O que você faz?'], answer: 'O que você está fazendo?' },
+      { type: 'mc', q: 'Sua amiga manda: "Are you watching the game?" Você está assistindo. Resposta:', options: ['Yes, I am!', 'Yes, I do!', 'Yes, I watching!', 'Yes, I was!'], answer: 'Yes, I am!' },
+      { type: 'build', pt: 'Elas estão jogando vôlei agora.', answer: 'They are playing volleyball now.', extra: ['is', 'play'] },
+      { type: 'build', pt: 'Por que você está rindo?', answer: 'Why are you laughing?', extra: ['is', 'laugh'] }
+    ]
+  },
+
+  compare: {
+    title: 'Comparativos e superlativos', en: 'Comparatives', emoji: '⚖️',
+    intro: [
+      'Quem é mais alta? Qual é a melhor música? Palavras curtas ganham <b>-er</b> (mais) e <b>-est</b> (o/a mais): <span class="en">tall → taller → the tallest</span>.',
+      'Palavras longas usam <span class="en">more</span> e <span class="en">the most</span>: <span class="en">beautiful → more beautiful → the most beautiful</span>.'
+    ],
+    tips: [
+      'Pra comparar duas coisas, use <span class="en">than</span> (do que): <span class="en">My sister is taller than me.</span>',
+      'Terminou em -y? Vira -ier / -iest: <span class="en">funny → funnier → the funniest</span>.',
+      'Irregulares famosos: <span class="en">good → better → the best</span> · <span class="en">bad → worse → the worst</span>.'
+    ],
+    vocab: [
+      ['taller', 'mais alto(a)'], ['the tallest', 'o(a) mais alto(a)'], ['faster', 'mais rápido(a)'], ['funnier', 'mais engraçado(a)'],
+      ['bigger', 'maior'], ['smaller', 'menor'], ['better', 'melhor'], ['the best', 'o(a) melhor'], ['worse', 'pior'],
+      ['more interesting', 'mais interessante'], ['than', 'do que']
+    ],
+    exercises: [
+      { type: 'mc', q: 'My brother is ___ than me. 📏', options: ['taller', 'tallest', 'more tall', 'tall'], answer: 'taller' },
+      { type: 'mc', q: 'She is ___ player on the team! 🏐 (a melhor)', options: ['the best', 'the better', 'the most good', 'best than'], answer: 'the best' },
+      { type: 'fill', before: 'A cat is smaller', after: 'a dog. 🐱🐶', answers: ['than'], hint: 'Um gato é menor do que um cachorro.' },
+      { type: 'mc', q: 'Qual é o comparativo de "funny"? 😂', options: ['funnier', 'funnyer', 'more funny', 'funniest'], answer: 'funnier' },
+      { type: 'fill', before: 'Math is', after: 'than History for me. 😩', answers: ['more difficult'], hint: 'Matemática é mais difícil que História pra mim. (use: difficult)' },
+      { type: 'build', pt: 'Esta é a melhor música do ano!', answer: 'This is the best song of the year!', extra: ['better', 'more'] },
+      { type: 'build', pt: 'Meu celular é mais novo que o seu.', answer: 'My phone is newer than yours.', extra: ['newest', 'then'] }
+    ]
+  },
+
+  prepositions: {
+    title: 'Preposições de lugar e tempo', en: 'Prepositions', emoji: '📍',
+    intro: [
+      'Preposições dizem <b>onde</b> e <b>quando</b>. Lugar: <span class="en">in</span> (dentro), <span class="en">on</span> (em cima), <span class="en">under</span> (embaixo), <span class="en">next to</span> (do lado), <span class="en">between</span> (entre), <span class="en">behind</span> (atrás), <span class="en">in front of</span> (na frente).',
+      'Tempo: <span class="en">at</span> pra horários (<span class="en">at 7 o\'clock</span>), <span class="en">on</span> pra dias (<span class="en">on Monday</span>), <span class="en">in</span> pra meses, anos e partes do dia (<span class="en">in July</span>, <span class="en">in the morning</span>).'
+    ],
+    tips: [
+      'Truque do tempo: <b>AT</b> 🕐 hora → <b>ON</b> 📅 dia → <b>IN</b> 🗓️ mês/ano. Do menor pro maior!',
+      'Exceção: <span class="en">at night</span> = à noite.',
+      '<span class="en">on the bus</span>, <span class="en">on the phone</span> = no ônibus, no telefone.'
+    ],
+    vocab: [
+      ['in', 'dentro de / em'], ['on', 'em cima de / em'], ['under', 'embaixo de'], ['next to', 'ao lado de'], ['between', 'entre'],
+      ['behind', 'atrás de'], ['in front of', 'na frente de'], ["at 3 o'clock", 'às 3 horas'], ['on Monday', 'na segunda-feira'], ['in July', 'em julho']
+    ],
+    exercises: [
+      { type: 'mc', q: 'My phone is ___ my backpack. 🎒 (dentro)', options: ['in', 'on', 'under', 'at'], answer: 'in' },
+      { type: 'mc', q: 'Volleyball practice is ___ Tuesday. 📅', options: ['on', 'in', 'at'], answer: 'on' },
+      { type: 'fill', before: 'The movie starts', after: "8 o'clock. 🎬", answers: ['at'], hint: 'O filme começa às 8 horas.' },
+      { type: 'mc', q: 'Como se diz "O gato está embaixo da cama"? 🐈', options: ['The cat is under the bed.', 'The cat is on the bed.', 'The cat is behind the bed.', 'The cat is in the bed.'], answer: 'The cat is under the bed.' },
+      { type: 'fill', before: 'My birthday is', after: 'March. 🎂', answers: ['in'], hint: 'Meu aniversário é em março.' },
+      { type: 'build', pt: 'A escola fica ao lado do parque.', answer: 'The school is next to the park.', extra: ['on', 'between'] },
+      { type: 'build', pt: 'Eu sento entre a Ana e a Bia.', answer: 'I sit between Ana and Bia.', extra: ['next', 'on'] }
+    ]
+  },
+
+  hobbies: {
+    title: 'Rotina e hobbies', en: 'Routine & hobbies', emoji: '🎸',
+    intro: [
+      'Agora com mais detalhe: <b>com que frequência</b> você faz as coisas e o que você curte! <span class="en">always</span> (sempre) → <span class="en">usually</span> (geralmente) → <span class="en">often</span> (frequentemente) → <span class="en">sometimes</span> (às vezes) → <span class="en">never</span> (nunca).',
+      'Eles vêm <b>antes</b> do verbo: <span class="en">I always eat breakfast.</span> Mas <b>depois</b> do to be: <span class="en">I am never late!</span> ⏰'
+    ],
+    tips: [
+      'Pra falar de hobby: <span class="en">love / like / enjoy / hate</span> + verbo com -ing: <span class="en">I love dancing!</span> 💃',
+      '<span class="en">How often...?</span> = Com que frequência...?',
+      '<span class="en">once a week</span> = uma vez por semana · <span class="en">twice a week</span> = duas vezes por semana.'
+    ],
+    vocab: [
+      ['always', 'sempre'], ['usually', 'geralmente'], ['often', 'frequentemente'], ['sometimes', 'às vezes'], ['never', 'nunca'],
+      ['hobby', 'passatempo'], ['drawing', 'desenhar'], ['dancing', 'dançar'], ['playing video games', 'jogar videogame'],
+      ['reading', 'ler'], ['once a week', 'uma vez por semana'], ['twice a week', 'duas vezes por semana']
+    ],
+    exercises: [
+      { type: 'mc', q: 'I ___ forget my homework. 😇 (nunca)', options: ['never', 'always', 'sometimes', 'often'], answer: 'never' },
+      { type: 'mc', q: 'Qual frase está certa?', options: ['I always play volleyball on Saturdays.', 'I play always volleyball on Saturdays.', 'Always I volleyball play on Saturdays.', 'I play volleyball on always Saturdays.'], answer: 'I always play volleyball on Saturdays.' },
+      { type: 'fill', before: 'I love', after: 'TikTok videos with my friends. 📱', answers: ['making'], hint: 'Eu amo fazer vídeos de TikTok com minhas amigas. (use: make + ing)' },
+      { type: 'mc', q: '"How often do you practice volleyball?" Qual a melhor resposta?', options: ['Twice a week.', 'Yes, I do.', 'At the gym.', 'Because I like it.'], answer: 'Twice a week.' },
+      { type: 'mc', audio: 'She sometimes draws animals.', q: 'Ouça e escolha a tradução:', options: ['Ela às vezes desenha animais.', 'Ela sempre desenha animais.', 'Ela nunca desenha animais.', 'Ela está desenhando animais.'], answer: 'Ela às vezes desenha animais.' },
+      { type: 'build', pt: 'Eu geralmente leio antes de dormir.', answer: 'I usually read before bed.', extra: ['always', 'reads'] },
+      { type: 'build', pt: 'Qual é o seu hobby favorito?', answer: 'What is your favorite hobby?', extra: ['Where', 'are'] }
+    ]
+  },
+
+  directions: {
+    title: 'Dando direções', en: 'Directions', emoji: '🗺️',
+    intro: [
+      'Um turista te pediu ajuda? Ou você está perdida numa viagem? Pra perguntar: <span class="en">Excuse me, where is the...?</span> ou <span class="en">How do I get to...?</span>',
+      'Pra explicar: <span class="en">go straight</span> (siga reto) ⬆️, <span class="en">turn left</span> (vire à esquerda) ⬅️, <span class="en">turn right</span> (vire à direita) ➡️.'
+    ],
+    tips: [
+      'Sempre comece com <span class="en">Excuse me!</span> = Com licença! 🙋‍♀️',
+      '<span class="en">on the corner</span> = na esquina · <span class="en">across from</span> = em frente (do outro lado da rua).',
+      '<span class="en">first / second / third</span> = primeira / segunda / terceira: <span class="en">Take the second street on the left.</span>'
+    ],
+    vocab: [
+      ['Excuse me', 'Com licença'], ['Where is...?', 'Onde fica...?'], ['go straight', 'siga reto'], ['turn left', 'vire à esquerda'],
+      ['turn right', 'vire à direita'], ['on the corner', 'na esquina'], ['across from', 'em frente a'], ['near', 'perto'], ['far', 'longe'],
+      ['block', 'quarteirão'], ['bakery', 'padaria'], ['pharmacy', 'farmácia']
+    ],
+    exercises: [
+      { type: 'mc', q: 'Como pedir informação com educação?', options: ['Excuse me, where is the bakery?', 'Hey you, bakery where?', 'Give me the bakery!', 'Where bakery is, please?'], answer: 'Excuse me, where is the bakery?' },
+      { type: 'mc', q: '"Turn left" significa...', options: ['vire à esquerda', 'vire à direita', 'siga reto', 'volte'], answer: 'vire à esquerda' },
+      { type: 'mc', audio: 'Go straight and turn right.', q: 'Ouça e escolha a tradução:', options: ['Siga reto e vire à direita.', 'Vire à esquerda e siga reto.', 'Siga reto e vire à esquerda.', 'Volte e vire à direita.'], answer: 'Siga reto e vire à direita.' },
+      { type: 'fill', before: 'The pharmacy is on the', after: ', next to the bank. 💊', answers: ['corner'], hint: 'A farmácia fica na esquina, ao lado do banco.' },
+      { type: 'mc', q: "Is the mall far? — No, it's ___! Only two blocks. 🛍️", options: ['near', 'far', 'left', 'straight'], answer: 'near' },
+      { type: 'build', pt: 'Como eu chego ao estádio?', answer: 'How do I get to the stadium?', extra: ['where', 'is'] },
+      { type: 'build', pt: 'Pegue a segunda rua à esquerda.', answer: 'Take the second street on the left.', extra: ['right', 'first'] }
+    ]
+  },
+
+  shopping: {
+    title: 'No restaurante e na loja', en: 'Restaurant & shopping', emoji: '🛍️',
+    intro: [
+      'Hora de usar o inglês de verdade! Pra pedir com educação: <span class="en">I\'d like...</span> (eu gostaria de...) ou <span class="en">Can I have..., please?</span> 🍔',
+      'Na loja: <span class="en">How much is it?</span> (quanto custa?) e <span class="en">Can I try it on?</span> (posso provar?) 👕'
+    ],
+    tips: [
+      '<span class="en">I\'d like</span> = I would like. É bem mais educado que <span class="en">I want</span>.',
+      '<span class="en">How much is it?</span> (uma coisa) · <span class="en">How much are they?</span> (várias).',
+      'O garçom pode perguntar <span class="en">Are you ready to order?</span> (Posso anotar o pedido?). Pra pagar: <span class="en">Can I pay by card?</span> 💳'
+    ],
+    vocab: [
+      ['menu', 'cardápio'], ["I'd like...", 'Eu gostaria de...'], ['Can I have...?', 'Posso pedir...?'], ['the check, please', 'a conta, por favor'],
+      ['How much is it?', 'Quanto custa?'], ['Can I try it on?', 'Posso provar?'], ['size', 'tamanho'], ['cheap', 'barato'],
+      ['expensive', 'caro'], ['Anything else?', 'Mais alguma coisa?'], ["That's all, thanks!", 'É só isso, obrigada!']
+    ],
+    exercises: [
+      { type: 'mc', q: 'O garçom pergunta: "Are you ready to order?" Você responde:', options: ["Yes! I'd like a cheeseburger, please.", 'Yes, I am order.', "No, I'm a cheeseburger.", 'I like order, thanks.'], answer: "Yes! I'd like a cheeseburger, please." },
+      { type: 'mc', q: 'Você quer saber o preço de um tênis. Pergunte: 👟', options: ['How much are these sneakers?', 'How many are these sneakers?', 'What price sneakers?', 'How much is cost sneakers?'], answer: 'How much are these sneakers?' },
+      { type: 'fill', before: 'Can I', after: "it on? I think it's my size. 👕", answers: ['try'], hint: 'Posso provar? Acho que é o meu tamanho.' },
+      { type: 'mc', audio: 'Anything else?', q: 'Ouça e escolha a tradução:', options: ['Mais alguma coisa?', 'Quanto custa?', 'Posso provar?', 'A conta, por favor.'], answer: 'Mais alguma coisa?' },
+      { type: 'fill', before: "Wow, 300 dollars? That's too", after: '! 😱', answers: ['expensive'], hint: 'Uau, 300 dólares? Isso é caro demais!' },
+      { type: 'build', pt: 'Eu gostaria de um suco de laranja, por favor.', answer: "I'd like an orange juice, please.", extra: ['a', 'want'] },
+      { type: 'build', pt: 'Você tem isso num tamanho menor?', answer: 'Do you have this in a smaller size?', extra: ['bigger', 'are'] }
+    ]
+  }
+});
+
 const soon = (id, title, emoji, sub) => ({ id, title, emoji, sub, soon: true });
 
 const LEVELS = [
@@ -457,15 +673,12 @@ const LEVELS = [
     ]
   },
   {
-    id: 'intermediario', name: 'Intermediário', emoji: '🚀', sub: 'Contar histórias e comparar coisas', soon: true,
+    id: 'intermediario', name: 'Intermediário', emoji: '🚀', sub: 'Contar histórias, planos e se virar na rua',
     c1: '#8b5cf6', c2: '#3b82f6', cd: '#6d3fe0', soft: '#efe8ff',
     modules: [
-      { title: 'Módulo 1 · Agora mesmo', desc: 'O que está acontecendo neste momento', lessons: [
-        soon('i-cont', 'Presente contínuo', '🎬', 'I am playing...'), soon('i-there', 'There is / There are', '🏫', 'O que tem na escola'), soon('i-places', 'Lugares da cidade', '🗺️', 'Onde fica?') ] },
-      { title: 'Módulo 2 · Contando histórias', desc: 'Falar do que aconteceu', lessons: [
-        soon('i-was', 'Was / Were', '📸', 'Passado do to be'), soon('i-past', 'Passado regular', '📝', 'played, watched...'), soon('i-irreg', 'Passado irregular', '🌀', 'went, had, saw...') ] },
-      { title: 'Módulo 3 · Comparando e planejando', desc: 'Quem é mais alto? O que vai rolar?', lessons: [
-        soon('i-comp', 'Comparativos', '⚖️', 'taller, better...'), soon('i-super', 'Superlativos', '🏆', 'the best!'), soon('i-going', 'Going to', '📅', 'Planos pro fim de semana') ] }
+      { title: 'Módulo 1 · Ontem, hoje e amanhã', desc: 'Contar o que aconteceu, o que está rolando e seus planos', lessons: ['past', 'continuous', 'future'] },
+      { title: 'Módulo 2 · Descrevendo o mundo', desc: 'Comparar, dizer onde e quando, e falar dos seus hobbies', lessons: ['compare', 'prepositions', 'hobbies'] },
+      { title: 'Módulo 3 · Inglês na rua', desc: 'Dar direções e se virar no restaurante e na loja', lessons: ['directions', 'shopping'] }
     ]
   },
   {
@@ -491,6 +704,7 @@ const ACHIEVEMENTS = [
   { id: 'fifty', icon: '🎯', name: 'Mira certeira', desc: '50 respostas certas', test: s => s.correct >= 50 },
   { id: 'beginner', icon: '🏆', name: 'Iniciante completa', desc: 'Todas as lições do Iniciante', test: s => levelDone(s, LEVELS[0]) === levelTotal(LEVELS[0]) },
   { id: 'allgold', icon: '👑', name: 'Chuva de ouro', desc: '3 estrelas em todo o Iniciante', test: s => levelLessons(LEVELS[0]).every(id => (s.lessons[id] || {}).stars === 3) },
+  { id: 'inter', icon: '🎓', name: 'Intermediária completa', desc: 'Todas as lições do Intermediário', test: s => levelDone(s, LEVELS[1]) === levelTotal(LEVELS[1]) },
   { id: 'comeback', icon: '💪', name: 'Não desisto!', desc: 'Refazer uma lição', test: s => Object.values(s.lessons).some(l => l.attempts >= 2) }
 ];
 
@@ -869,7 +1083,7 @@ function check() {
   if (ex.type === 'mc') {
     ok = L.sel === ex.answer;
     correctText = ex.answer;
-    sayText = ex.audio || (/[a-z]/i.test(ex.answer) && !/[ãçéêíóú]/i.test(ex.answer) ? ex.q.includes('___') ? ex.q.replace('___', ex.answer).replace(/[^\x00-\x7F]+/g, '').trim() : ex.answer : '');
+    sayText = ex.audio || (/[a-z]/i.test(ex.answer) && !/[ãçéêíóú]/i.test(ex.answer) ? ex.q.includes('___') ? ex.q.replace('___', ex.answer).replace(/\(.*?\)/g, '').replace(/[^\x00-\x7F]+/g, '').trim() : ex.answer : '');
     app.querySelectorAll('.opt').forEach(b => {
       const v = ex.options[+b.dataset.i];
       b.disabled = true;
@@ -972,7 +1186,7 @@ function finishLesson() {
    ========================================================= */
 function renderMedals() {
   L = null;
-  const ids = levelLessons(LEVELS[0]);
+  const ids = LEVELS.filter(lv => !lv.soon).flatMap(levelLessons);
   app.innerHTML = `<div class="fade">
     <div class="top"><button class="icon-btn" id="back" aria-label="Voltar">←</button><h1>🏅 Minhas medalhas<small>${doneCount(S)} lições · ${Object.keys(S.achievements).length} conquistas · ⭐ ${totalStars(S)}</small></h1></div>
     <h3 class="section-title">Medalhas das lições</h3>
