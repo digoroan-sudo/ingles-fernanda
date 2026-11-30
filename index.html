@@ -273,6 +273,37 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .score-ring b{font-size:2.2rem;line-height:1}
 .score-ring span{color:var(--muted);font-weight:700;font-size:.85rem;margin-top:4px}
 .sub.small{font-size:.85rem}
+
+/* ---------- v5: leituras, prova final e certificado ---------- */
+.reading .rd-text p{margin:0 0 8px;line-height:1.5;font-weight:600}
+.reading .rd-text p:last-child{margin-bottom:0}
+.reading .rd-pt{display:none;margin-top:10px;padding-top:10px;border-top:2px dashed var(--line);color:var(--muted);font-style:italic;font-size:.9rem}
+.reading .rd-pt p{margin:0 0 6px;line-height:1.4}
+.reading.show-pt .rd-pt{display:block}
+.reading{background:linear-gradient(135deg,#fff,#f3fffb)}
+.reading.in-ex{margin-bottom:14px;font-size:.95rem}
+.final-mod{margin-top:6px}
+.cert-btn{background:linear-gradient(135deg,#ffd76a,#ffb23c);color:#5a3b00;box-shadow:0 4px 0 #d89a1e;margin-top:14px}
+.cert-btn:active:not(:disabled){box-shadow:0 1px 0 #d89a1e}
+.cert{background:linear-gradient(135deg,#ffd76a,#ff9a3c,#ff5d8f);padding:6px;border-radius:22px;margin-bottom:14px;box-shadow:0 8px 24px rgba(120,60,0,.18)}
+.cert-in{background:#fffdf6;border-radius:17px;padding:22px 18px;text-align:center;border:2px dashed #e8c36a}
+.cert-top{font-size:2.6rem;line-height:1}
+.cert-kicker{font-size:.75rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-d);margin-top:6px}
+.cert-title{margin:4px 0 10px;font-size:1.45rem;color:#5a3b00;font-family:Georgia,"Times New Roman",serif}
+.cert-small{margin:0;color:var(--muted);font-weight:700}
+.cert-name{font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:2.6rem;color:var(--purple-d);margin:4px 0 6px;line-height:1.15;word-break:break-word}
+.cert-text{font-size:.9rem;line-height:1.5;margin:0 0 12px}
+.cert-levels{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cert-levels span{background:#fff3d1;border:2px solid #f0d58c;border-radius:99px;padding:4px 12px;font-weight:900;font-size:.85rem}
+.cert-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.cert-stats b{display:block;font-size:1.1rem}
+.cert-stats span{font-size:.7rem;color:var(--muted);font-weight:800;text-transform:uppercase}
+.cert-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+.cert-foot .sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:1.15rem;border-bottom:2px solid #d9c38d;padding-bottom:2px}
+.cert-foot span{font-size:.68rem;color:var(--muted);font-weight:800}
+.cert-foot .seal{font-size:2.4rem}
+.name-input{width:100%;font:inherit;font-weight:800;font-size:1.1rem;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fbf7ff;color:var(--ink)}
+.name-input:focus{outline:none;border-color:var(--purple)}
 </style>
 </head>
 <body>
@@ -2086,6 +2117,1064 @@ Object.assign(LESSONS, {
   }
 });
 
+/* ---------- NÍVEL AVANÇADO (B1 do Quadro Europeu) ----------
+   Além dos tipos de sempre, cada lição tem uma leitura (reading)
+   e exercícios 'read' com perguntas de interpretação sobre ela. */
+Object.assign(CAST, { Doctor: { e: '👩‍⚕️', p: 1.0 } });
+Object.assign(LESSONS, {
+
+  /* ---------------- MÓDULO 1 · Present perfect ---------------- */
+  pperfect: {
+    title: 'Present perfect', en: 'Present perfect', emoji: '🌍',
+    goal: ['formar o present perfect com have / has + particípio', 'falar de coisas que já aconteceram sem dizer quando', 'conhecer os particípios mais usados'],
+    intro: [
+      `O <b>present perfect</b> liga o passado ao presente: <en>I have finished my homework.</en> (já terminei, e isso importa agora). Forma: <en>have / has</en> + <b>particípio</b>.`,
+      `Regulares: particípio = passado (<en>played, watched</en>). Irregulares têm forma própria: <en>go → gone</en>, <en>see → seen</en>, <en>eat → eaten</en>, <en>do → done</en>, <en>be → been</en>, <en>write → written</en>.`
+    ],
+    tips: [
+      `Forma curta: <en>I've, you've, she's, we've, they've</en>. Negativo: <en>haven't / hasn't</en>.`,
+      `Disse QUANDO (yesterday, last year)? Use o passado simples: <en>I saw it yesterday.</en> Sem quando: <en>I've seen it.</en>`,
+      `<en>She's</en> pode ser "she is" ou "she has": <en>She's gone</en> = she has gone.`
+    ],
+    vocab: [
+      ['have done', 'fiz / tenho feito'], ['has gone', 'foi (e não voltou)'], ['seen', 'visto'], ['eaten', 'comido'], ['written', 'escrito'],
+      ['been', 'estado / ido'], ['finished', 'terminado'], ['lost', 'perdido'], ['broken', 'quebrado'], ['forgotten', 'esquecido'],
+      ["haven't", 'não (present perfect)'], ["hasn't", 'não (he / she / it)']
+    ],
+    dialog: [
+      ['Mom', 'Have you finished your homework?', 'Você já terminou sua lição?'],
+      ['Fer', "Yes, I have! And I've packed my bag for the trip.", 'Sim! E já arrumei minha mala pra viagem.'],
+      ['Mom', 'Great! Has your brother packed his bag?', 'Ótimo! Seu irmão arrumou a mala dele?'],
+      ['Fer', "No, he hasn't. He's lost his charger again!", 'Não. Ele perdeu o carregador de novo!'],
+      ['Mom', 'Oh no... Pedro!', 'Ah não... Pedro!']
+    ],
+    reading: {
+      title: 'A message from Bia',
+      text: `Hi Fer! I have some news. I've joined the school band! I've played the drums for two weeks and I've already learned three songs. My parents haven't heard me play yet because I practice at school. Have you finished your Science project?`,
+      pt: `Oi Fer! Tenho novidades. Entrei na banda da escola! Toco bateria há duas semanas e já aprendi três músicas. Meus pais ainda não me ouviram tocar porque eu treino na escola. Você já terminou seu trabalho de Ciências?`
+    },
+    exercises: [
+      { type: 'mc', q: 'I ___ finished my homework. ✅', options: ['have', 'has', 'am', 'did'], answer: 'have' },
+      { type: 'mc', q: 'Qual é o particípio de "eat"?', options: ['eaten', 'ate', 'eated', 'eating'], answer: 'eaten' },
+      { type: 'mc', q: 'Qual frase está certa?', options: ['I saw that movie yesterday.', 'I have seen that movie yesterday.', 'I have saw that movie.', 'I seen that movie yesterday.'], answer: 'I saw that movie yesterday.' },
+      { type: 'listen', say: "She's lost her keys.", options: ["She's lost her keys.", "He's lost his keys.", "She's found her keys.", "She's lost her phone."] },
+      { type: 'fill', before: 'My brother', after: 'broken his phone again! 📱', answers: ['has'], hint: 'Meu irmão quebrou o celular de novo!' },
+      { type: 'fill', before: "We haven't", after: 'the new episode yet. 📺', answers: ['seen', 'watched'], hint: 'Ainda não vimos o episódio novo. (see / watch)' },
+      { type: 'build', pt: 'Eu esqueci minha senha.', answer: 'I have forgotten my password.', extra: ['forgot', 'has'] },
+      { type: 'read', q: 'What has Bia joined?', options: ['the school band', 'the volleyball team', 'a dance class', 'a Science club'], answer: 'the school band' },
+      { type: 'read', q: "Why haven't Bia's parents heard her play?", options: ['Because she practices at school.', 'Because she plays too loud.', 'Because they are busy.', 'Because she has no drums.'], answer: 'Because she practices at school.' },
+      { type: 'speak', text: "I've finished my homework.", pt: 'Eu terminei minha lição.' }
+    ]
+  },
+
+  ppexperience: {
+    title: 'Experiências de vida', en: 'Life experiences', emoji: '✈️',
+    goal: ['perguntar sobre experiências com Have you ever...?', 'responder com ever, never, once e twice', 'contar os detalhes usando o passado simples'],
+    intro: [
+      `Pra perguntar se alguém já fez algo na vida: <en>Have you ever...?</en> → <en>Have you ever been to the beach?</en> 🏖️ <en>Have you ever eaten sushi?</en> 🍣`,
+      `Respostas: <en>Yes, I have. I've been there twice.</en> · <en>No, I haven't. I've never tried it.</en> Na hora de contar os detalhes (quando, como foi), use o passado simples: <en>I went there last year. It was amazing!</en>`
+    ],
+    tips: [
+      `<en>been to</en> = já foi (e voltou): <en>I've been to Rio.</en> <en>gone to</en> = foi e ainda está lá.`,
+      `<en>never</en> já é negativo: <en>I've never seen snow.</en> (nada de "haven't never") ❄️`,
+      `<en>once</en> = uma vez · <en>twice</en> = duas vezes · <en>three times</en> = três vezes.`
+    ],
+    vocab: [
+      ['Have you ever...?', 'Você já...?'], ['ever', 'alguma vez'], ['never', 'nunca'], ['been to', 'já foi a'], ['tried', 'experimentado'],
+      ['met', 'conhecido (pessoa)'], ['ridden', 'andado (de cavalo, bicicleta)'], ['flown', 'voado'], ['once', 'uma vez'], ['twice', 'duas vezes'],
+      ['abroad', 'no exterior'], ['snow', 'neve']
+    ],
+    dialog: [
+      ['Tom', 'Have you ever been abroad, Fer?', 'Você já foi pro exterior, Fer?'],
+      ['Fer', "No, I haven't. But I've been to Argentina... oh wait, that's abroad!", 'Não. Mas já fui pra Argentina... ah, espera, isso é exterior!'],
+      ['Tom', 'Haha! Have you ever seen snow?', 'Haha! Você já viu neve?'],
+      ['Fer', 'Never! What about you?', 'Nunca! E você?'],
+      ['Tom', "Yes, I have. Every winter in my city! I've built lots of snowmen.", 'Sim. Todo inverno na minha cidade! Já fiz um monte de bonecos de neve.'],
+      ['Fer', "So cool! I've never built one.", 'Que demais! Eu nunca fiz um.']
+    ],
+    reading: {
+      title: "Tom's experiences",
+      text: `Tom is only twelve, but he has done a lot of things. He has flown on a plane five times and he has visited three countries. He has never ridden a horse, but he wants to try. Last year he went to Brazil for the first time, and he loved it. He has eaten pão de queijo every day since then!`,
+      pt: `O Tom só tem doze anos, mas já fez muita coisa. Ele já andou de avião cinco vezes e já visitou três países. Ele nunca andou a cavalo, mas quer experimentar. No ano passado ele foi ao Brasil pela primeira vez e amou. Desde então ele come pão de queijo todo dia!`
+    },
+    exercises: [
+      { type: 'mc', q: '___ you ever eaten sushi? 🍣', options: ['Have', 'Did', 'Are', 'Has'], answer: 'Have' },
+      { type: 'mc', q: '"Have you ever seen snow?" Qual resposta está certa?', options: ["No, I've never seen snow.", "No, I haven't never seen snow.", "No, I didn't never see snow.", 'No, I never have saw snow.'], answer: "No, I've never seen snow." },
+      { type: 'mc', q: 'I have been to the beach ___. (duas vezes)', options: ['twice', 'two', 'second', 'double'], answer: 'twice' },
+      { type: 'listen', say: 'Have you ever met a famous person?', options: ['Have you ever met a famous person?', 'Have you ever met a famous player?', 'Did you meet a famous person?', 'Have you ever been a famous person?'] },
+      { type: 'fill', before: "I've never", after: 'a horse. 🐴', answers: ['ridden'], hint: 'Eu nunca andei a cavalo. (ride)' },
+      { type: 'fill', before: 'Yes, I have. I went there last', after: '. It was amazing!', answers: ['year', 'summer', 'month', 'week'], hint: 'Sim, já fui. Fui lá no ano passado. Foi incrível!' },
+      { type: 'build', pt: 'Você já andou de avião?', answer: 'Have you ever flown on a plane?', extra: ['flew', 'Did'] },
+      { type: 'read', q: 'How many countries has Tom visited?', options: ['three', 'five', 'two', 'one'], answer: 'three' },
+      { type: 'read', q: 'What has Tom never done?', options: ['ridden a horse', 'flown on a plane', 'visited Brazil', 'eaten pão de queijo'], answer: 'ridden a horse' },
+      { type: 'speak', text: "I've never seen snow.", pt: 'Eu nunca vi neve.' }
+    ]
+  },
+
+  ppjust: {
+    title: 'Just, already e yet', en: 'Just, already & yet', emoji: '⏱️',
+    goal: ['dizer que algo acabou de acontecer com just', 'dizer que algo já aconteceu com already', 'perguntar e negar com yet'],
+    intro: [
+      `Três palavrinhas muito usadas com o present perfect: <en>just</en> (acabou de), <en>already</en> (já) e <en>yet</en> (ainda / já, em perguntas).`,
+      `<en>I've just woken up.</en> 😴 · <en>She's already eaten.</en> · <en>Have you finished yet?</en> · <en>I haven't finished yet.</en> (ainda não)`
+    ],
+    tips: [
+      `<en>just</en> e <en>already</en> ficam entre have e o particípio: <en>I've just arrived.</en>`,
+      `<en>yet</en> fica no FINAL, só em perguntas e negativas: <en>Not yet!</en> = Ainda não!`,
+      `Mensagem clássica: <en>I've just arrived!</en> = Acabei de chegar! 📍`
+    ],
+    vocab: [
+      ['just', 'acabou de'], ['already', 'já'], ['yet', 'ainda / já (pergunta)'], ['Not yet!', 'Ainda não!'], ['arrived', 'chegado'],
+      ['woken up', 'acordado'], ['left', 'saído / partido'], ['started', 'começado'], ['sent', 'enviado'], ['replied', 'respondido'],
+      ['downloaded', 'baixado'], ['posted', 'postado']
+    ],
+    dialog: [
+      ['Bia', 'Have you seen the new episode yet?', 'Você já viu o episódio novo?'],
+      ['Fer', "Not yet! Don't tell me anything!", 'Ainda não! Não me conta nada!'],
+      ['Bia', "OK, OK. I've just watched it and... wow!", 'Tá, tá. Acabei de assistir e... uau!'],
+      ['Fer', "Stop! I've already downloaded it. I'll watch it tonight.", 'Para! Já baixei. Vou ver hoje à noite.'],
+      ['Bia', "Have you replied to Tom's message yet?", 'Você já respondeu a mensagem do Tom?'],
+      ['Fer', "Yes, I've just sent him a voice message.", 'Sim, acabei de mandar um áudio pra ele.']
+    ],
+    reading: {
+      title: 'Group chat: Volleyball Team 🏐',
+      text: `Coach: Hi girls! I've just sent you the schedule for the tournament. Have you all read it yet?\nFer: Yes! I've already read it. Our first game is on Saturday at 9.\nBia: I haven't read it yet. I've just woken up!\nCoach: Bia, please read it now. The bus leaves at 7:30!`,
+      pt: `Técnica: Oi, meninas! Acabei de mandar o cronograma do torneio. Todas já leram?\nFer: Sim! Já li. Nosso primeiro jogo é no sábado às 9.\nBia: Ainda não li. Acabei de acordar!\nTécnica: Bia, por favor leia agora. O ônibus sai às 7:30!`
+    },
+    exercises: [
+      { type: 'mc', q: 'Have you done your homework ___?', options: ['yet', 'already', 'just', 'ever'], answer: 'yet' },
+      { type: 'mc', q: 'Como se diz "Acabei de chegar!"? 📍', options: ["I've just arrived!", "I've arrived yet!", 'I just have arrived!', "I've already arrive!"], answer: "I've just arrived!" },
+      { type: 'mc', q: 'Qual frase está certa?', options: ['She has already eaten.', 'She has eaten already yet.', 'Already she has eat.', 'She already has ate.'], answer: 'She has already eaten.' },
+      { type: 'listen', say: "I haven't replied yet.", options: ["I haven't replied yet.", 'I have replied already.', "I haven't relied yet.", "I haven't replied to you."] },
+      { type: 'fill', before: '— Have you finished? — Not', after: '! Give me five minutes. ⏳', answers: ['yet'], hint: '— Já terminou? — Ainda não! Me dá cinco minutos.' },
+      { type: 'fill', before: "Wow, you've", after: 'finished? That was fast! ⚡', answers: ['already'], hint: 'Uau, você já terminou? Foi rápido!' },
+      { type: 'build', pt: 'Ela acabou de postar uma foto.', answer: 'She has just posted a photo.', extra: ['yet', 'posts'] },
+      { type: 'read', q: 'Who has just woken up?', options: ['Bia', 'Fer', 'the coach', 'Tom'], answer: 'Bia' },
+      { type: 'read', q: 'What time does the bus leave?', options: ['at 7:30', 'at 9:00', 'at 9:30', 'at 7:00'], answer: 'at 7:30' },
+      { type: 'speak', text: "I've just arrived!", pt: 'Acabei de chegar!' }
+    ]
+  },
+
+  ppfor: {
+    title: 'For, since e How long...?', en: 'For, since & How long', emoji: '⏳',
+    goal: ['dizer há quanto tempo algo acontece com for e since', 'perguntar How long have you...?', 'escolher entre present perfect e passado simples'],
+    intro: [
+      `Pra algo que começou no passado e continua até hoje: <en>I've played volleyball for three years.</en> 🏐 · <en>I've lived here since 2020.</en>`,
+      `<en>for</en> + período (<en>for two years, for a week</en>) · <en>since</en> + ponto de início (<en>since 2020, since Monday, since I was eight</en>). Pergunta: <en>How long have you known Bia?</en>`
+    ],
+    tips: [
+      `Em português dizemos "jogo vôlei há 3 anos" (presente). Em inglês: <en>I have played</en>! Nada de <en>I play for three years</en> ❌`,
+      `Passado simples = terminou: <en>I lived in Recife for two years</en> (não moro mais). Present perfect = continua: <en>I've lived here for two years.</en>`,
+      `<en>since I was a kid</en> = desde criança.`
+    ],
+    vocab: [
+      ['for', 'por / há (período)'], ['since', 'desde'], ['How long...?', 'Há quanto tempo...?'], ['known', 'conhecido'], ['lived', 'morado'],
+      ['had', 'tido'], ['for ages', 'há séculos'], ['since Monday', 'desde segunda'], ['since I was eight', 'desde os oito anos'],
+      ['a long time', 'muito tempo'], ['recently', 'recentemente'], ['kindergarten', 'jardim de infância']
+    ],
+    dialog: [
+      ['Tom', 'How long have you played volleyball?', 'Há quanto tempo você joga vôlei?'],
+      ['Fer', "I've played since I was eight. So... for four years!", 'Jogo desde os oito anos. Então... há quatro anos!'],
+      ['Tom', 'And how long have you known Bia?', 'E há quanto tempo você conhece a Bia?'],
+      ['Fer', "Forever! We've been friends since kindergarten.", 'Desde sempre! Somos amigas desde o jardim de infância.'],
+      ['Tom', "Wow! I've only lived here for six months.", 'Uau! Eu só moro aqui há seis meses.'],
+      ['Fer', "But we've already become good friends!", 'Mas a gente já virou bons amigos!']
+    ],
+    reading: {
+      title: "Grandma's bakery",
+      text: `My grandma has had a small bakery in our town since 1995. She has made pão de queijo there for almost thirty years! Before that, she worked in a hospital for ten years. She has never closed the bakery on a Saturday. Everybody in town knows her, and she has known some customers since they were babies.`,
+      pt: `Minha avó tem uma padariazinha na nossa cidade desde 1995. Ela faz pão de queijo lá há quase trinta anos! Antes disso, trabalhou num hospital por dez anos. Ela nunca fechou a padaria num sábado. Todo mundo na cidade conhece ela, e ela conhece alguns clientes desde que eram bebês.`
+    },
+    exercises: [
+      { type: 'mc', q: "I've lived here ___ 2020. 🏠", options: ['since', 'for', 'ago', 'during'], answer: 'since' },
+      { type: 'mc', q: 'She has studied English ___ three years.', options: ['for', 'since', 'ago', 'by'], answer: 'for' },
+      { type: 'mc', q: 'Como se diz "Jogo vôlei há quatro anos"?', options: ["I've played volleyball for four years.", 'I play volleyball for four years.', 'I played volleyball since four years.', "I'm playing volleyball four years ago."], answer: "I've played volleyball for four years." },
+      { type: 'listen', say: 'How long have you known her?', options: ['How long have you known her?', 'How long have you known him?', 'How long did you know her?', 'How old is she now?'] },
+      { type: 'fill', before: "We've been friends", after: 'kindergarten. 👭', answers: ['since'], hint: 'Somos amigas desde o jardim de infância.' },
+      { type: 'fill', before: 'How', after: 'have you had your dog? 🐶', answers: ['long'], hint: 'Há quanto tempo você tem seu cachorro?' },
+      { type: 'build', pt: 'Eu conheço a Bia há sete anos.', answer: "I've known Bia for seven years.", extra: ['since', 'know'] },
+      { type: 'read', q: 'When did grandma open her bakery?', options: ['in 1995', 'in 2005', 'ten years ago', 'last Saturday'], answer: 'in 1995' },
+      { type: 'read', q: 'What did grandma do before the bakery?', options: ['She worked in a hospital.', 'She was a teacher.', 'She lived abroad.', 'She made cakes at home.'], answer: 'She worked in a hospital.' },
+      { type: 'speak', text: "I've played volleyball for four years.", pt: 'Eu jogo vôlei há quatro anos.' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 2 · Modais ---------------- */
+  could: {
+    title: 'Can e could', en: 'Can & could', emoji: '🙋‍♀️',
+    goal: ['falar de habilidades no presente (can) e no passado (could)', 'fazer pedidos educados com Could you...?', 'pedir permissão com Could I...?'],
+    intro: [
+      `<en>could</en> é o passado de <en>can</en>: <en>I can swim now, but I couldn't swim when I was five.</en> 🏊‍♀️`,
+      `E é o jeito mais educado de pedir algo: <en>Could you help me, please?</en> · <en>Could I borrow your charger?</en> Fica muito mais gentil que <en>Give me...</en>!`
+    ],
+    tips: [
+      `Depois de can / could, verbo sem "to": <en>Could you open</en> ✅ <en>Could you to open</en> ❌`,
+      `Respostas a pedidos: <en>Sure! / Of course! / No problem!</en> ou <en>Sorry, I can't.</en>`,
+      `<en>borrow</en> = pegar emprestado · <en>lend</en> = emprestar: <en>Could you lend me your pen?</en>`
+    ],
+    vocab: [
+      ['could', 'podia / conseguia'], ["couldn't", 'não conseguia'], ['Could you...?', 'Você poderia...?'], ['Could I...?', 'Eu poderia...?'],
+      ['borrow', 'pegar emprestado'], ['lend', 'emprestar'], ['Of course!', 'Claro!'], ['No problem!', 'Sem problema!'],
+      ['be able to', 'conseguir / ser capaz'], ['pick me up', 'me buscar'], ['turn down', 'abaixar (volume)'], ['repeat', 'repetir']
+    ],
+    dialog: [
+      ['Fer', 'Mom, could you take me to practice today?', 'Mãe, você poderia me levar ao treino hoje?'],
+      ['Mom', "Sorry, I can't. I'm working late. Could Dad take you?", 'Desculpa, não posso. Vou trabalhar até tarde. O papai poderia te levar?'],
+      ['Fer', "He's traveling. Could I go with Bia's mom?", 'Ele está viajando. Eu poderia ir com a mãe da Bia?'],
+      ['Mom', 'Of course! Could you call her and ask?', 'Claro! Você poderia ligar pra ela e perguntar?'],
+      ['Fer', 'Sure! No problem.', 'Claro! Sem problema.']
+    ],
+    reading: {
+      title: 'When I was little',
+      text: `When I was five, I couldn't swim and I couldn't ride a bike. I was afraid of the water! But my dad was very patient. Every Sunday he took me to the pool. After a few months, I could swim across the pool. Now I can swim really well, and I want to learn to surf.`,
+      pt: `Quando eu tinha cinco anos, não sabia nadar nem andar de bicicleta. Tinha medo da água! Mas meu pai era muito paciente. Todo domingo ele me levava à piscina. Depois de alguns meses, eu conseguia atravessar a piscina nadando. Agora nado muito bem e quero aprender a surfar.`
+    },
+    exercises: [
+      { type: 'mc', q: 'When I was three, I ___ read. 📖', options: ["couldn't", "can't", "don't could", "wasn't can"], answer: "couldn't" },
+      { type: 'mc', q: 'Qual é o pedido mais educado?', options: ['Could you open the window, please?', 'Open the window now!', 'You could to open the window?', 'Could you opening the window?'], answer: 'Could you open the window, please?' },
+      { type: 'mc', q: '"Could I borrow your pen?" significa...', options: ['Eu poderia pegar sua caneta emprestada?', 'Você comprou uma caneta?', 'Eu posso vender sua caneta?', 'Onde está minha caneta?'], answer: 'Eu poderia pegar sua caneta emprestada?' },
+      { type: 'listen', say: 'Could you turn down the music?', options: ['Could you turn down the music?', 'Could you turn up the music?', 'Can you turn off the light?', 'Could you choose the music?'] },
+      { type: 'fill', before: 'Could you', after: 'me your charger? Mine is broken. 🔌', answers: ['lend'], hint: 'Você poderia me emprestar seu carregador? (lend ou borrow?)' },
+      { type: 'fill', before: "I'm sorry, I", after: 'come to your party yesterday. 😢', answers: ["couldn't", 'could not'], hint: 'Desculpa, não consegui ir na sua festa ontem.' },
+      { type: 'build', pt: 'Você poderia repetir, por favor?', answer: 'Could you repeat that, please?', extra: ['can', 'repeating'] },
+      { type: 'read', q: 'What was the writer afraid of when she was five?', options: ['the water', 'bikes', 'her dad', 'the dark'], answer: 'the water' },
+      { type: 'read', q: 'What can she do now?', options: ['swim really well', 'surf very well', 'ride a horse', 'teach swimming'], answer: 'swim really well' },
+      { type: 'speak', text: 'Could you help me, please?', pt: 'Você poderia me ajudar, por favor?' }
+    ]
+  },
+
+  should: {
+    title: 'Should: conselhos', en: 'Should: advice', emoji: '💡',
+    goal: ["dar conselhos com should e shouldn't", 'pedir conselho com What should I do?', 'usar If I were you, I\'d... (se eu fosse você)'],
+    intro: [
+      `<en>should</en> = deveria. É o verbo dos conselhos: <en>You should sleep more.</en> 😴 · <en>You shouldn't use your phone so late.</en>`,
+      `Pra pedir conselho: <en>What should I do?</en> · <en>Should I tell her?</en> Outro jeito de aconselhar: <en>If I were you, I'd talk to the coach.</en> (Se eu fosse você, falaria com a técnica.)`
+    ],
+    tips: [
+      `<en>should</en> é igual pra todo mundo e não leva "to": <en>She should study</en> ✅`,
+      `Pra suavizar: <en>Maybe you should...</en> · <en>I think you should...</en>`,
+      `<en>shouldn't</en> = should not.`
+    ],
+    vocab: [
+      ['should', 'deveria'], ["shouldn't", 'não deveria'], ['What should I do?', 'O que eu devo fazer?'], ['advice', 'conselho'],
+      ['If I were you...', 'Se eu fosse você...'], ['apologize', 'pedir desculpas'], ['rest', 'descansar'], ['stay up late', 'ficar acordada até tarde'],
+      ['worried', 'preocupada'], ['nervous', 'nervosa'], ['talk to', 'conversar com'], ['forgive', 'perdoar']
+    ],
+    dialog: [
+      ['Fer', "Bia, I need some advice. I'm so nervous about the tournament.", 'Bia, preciso de um conselho. Estou muito nervosa com o torneio.'],
+      ['Bia', 'You should sleep well the night before.', 'Você deveria dormir bem na noite anterior.'],
+      ['Fer', 'Should I practice more?', 'Eu deveria treinar mais?'],
+      ['Bia', "No, you shouldn't train too much. You should rest!", 'Não, você não deveria treinar demais. Você deveria descansar!'],
+      ['Fer', 'And what about my serve?', 'E o meu saque?'],
+      ['Bia', "If I were you, I'd talk to the coach. She always has good tips.", 'Se eu fosse você, falaria com a técnica. Ela sempre tem boas dicas.']
+    ],
+    reading: {
+      title: 'Ask Lola 🦜 (advice column)',
+      text: `Dear Lola, my best friend is angry with me because I forgot her birthday. What should I do? (Sad Sofia)\nDear Sofia, don't worry! First, you should apologize. You shouldn't send just a text message: talk to her in person. If I were you, I'd make her a card or a small gift. Good friends forgive each other! (Lola)`,
+      pt: `Querida Lola, minha melhor amiga está brava comigo porque esqueci o aniversário dela. O que devo fazer? (Sofia Triste)\nQuerida Sofia, não se preocupe! Primeiro, você deveria pedir desculpas. Não deveria mandar só uma mensagem: converse com ela pessoalmente. Se eu fosse você, faria um cartão ou um presentinho. Bons amigos se perdoam! (Lola)`
+    },
+    exercises: [
+      { type: 'mc', q: 'Sua amiga está com dor de cabeça. Conselho: 🤕', options: ['You should rest.', 'You should to rest.', 'You shoulds rest.', 'You resting should.'], answer: 'You should rest.' },
+      { type: 'mc', q: "You ___ eat so much candy. 🍬 It's bad for your teeth.", options: ["shouldn't", 'should', "don't should", 'not should'], answer: "shouldn't" },
+      { type: 'mc', q: 'Como se diz "Se eu fosse você..."?', options: ['If I were you...', 'If I am you...', 'If you were me...', 'If I being you...'], answer: 'If I were you...' },
+      { type: 'listen', say: 'What should I do?', options: ['What should I do?', 'What should I wear?', 'What could I do?', 'What did I do?'] },
+      { type: 'fill', before: 'I think you should', after: 'to her. She is your friend! 💬', answers: ['talk', 'speak'], hint: 'Acho que você deveria conversar com ela. Ela é sua amiga!' },
+      { type: 'fill', before: "You shouldn't stay up", after: '. You have a test tomorrow! 📝', answers: ['late'], hint: 'Você não deveria ficar acordada até tarde. Tem prova amanhã!' },
+      { type: 'build', pt: 'Você deveria beber mais água.', answer: 'You should drink more water.', extra: ['to', 'drinks'] },
+      { type: 'read', q: "Why is Sofia's friend angry?", options: ['Sofia forgot her birthday.', 'Sofia broke her phone.', "Sofia didn't call her.", 'Sofia lost her gift.'], answer: 'Sofia forgot her birthday.' },
+      { type: 'read', q: 'What does Lola think Sofia should NOT do?', options: ['send just a text message', 'apologize', 'make a card', 'talk in person'], answer: 'send just a text message' },
+      { type: 'speak', text: 'You should talk to the coach.', pt: 'Você deveria falar com a técnica.' }
+    ]
+  },
+
+  must: {
+    title: 'Must e have to: regras', en: 'Must & have to', emoji: '📜',
+    goal: ['falar de regras e obrigações com must e have to', "diferenciar mustn't (proibido) de don't have to (não precisa)", 'entender placas e regulamentos'],
+    intro: [
+      `<en>must</en> e <en>have to</en> = ter que / dever (obrigação): <en>You must wear a uniform.</en> · <en>I have to study tonight.</en> 📚`,
+      `A pegadinha mais famosa: <en>mustn't</en> = <b>proibido</b> 🚫 (<en>You mustn't run by the pool.</en>) × <en>don't have to</en> = <b>não precisa</b> 😌 (<en>You don't have to come.</en>)`
+    ],
+    tips: [
+      `<en>must</en> aparece mais em regras escritas e placas. No dia a dia, a gente fala mais <en>have to</en>.`,
+      `Passado: só <en>had to</en>: <en>I had to wake up early yesterday.</en>`,
+      `<en>have to</en> muda com he / she: <en>She has to</en>. Pergunta: <en>Do I have to...?</en>`
+    ],
+    vocab: [
+      ['must', 'deve / tem que'], ["mustn't", 'é proibido'], ['have to', 'ter que'], ['has to', 'tem que (ele / ela)'], ["don't have to", 'não precisa'],
+      ['had to', 'teve que'], ['rule', 'regra'], ['allowed', 'permitido'], ['uniform', 'uniforme'], ['on time', 'no horário'],
+      ['turn off', 'desligar'], ['quiet', 'em silêncio']
+    ],
+    dialog: [
+      ['Coach', 'OK, team! Here are the rules for the trip.', 'Certo, time! Aqui estão as regras da viagem.'],
+      ['Coach', "You must be at the bus at 7. You mustn't be late!", 'Vocês devem estar no ônibus às 7. Não podem se atrasar!'],
+      ['Fer', 'Do we have to wear the uniform on the bus?', 'Temos que usar o uniforme no ônibus?'],
+      ['Coach', "No, you don't have to. But you have to bring it in your bag.", 'Não precisa. Mas têm que trazer na mala.'],
+      ['Bia', 'Can we use our phones?', 'Podemos usar o celular?'],
+      ['Coach', 'Yes, but you must turn them off at night!', 'Sim, mas devem desligar à noite!']
+    ],
+    reading: {
+      title: 'Sunny Hill School Library: Rules',
+      text: `1. You must be quiet in the library.\n2. You mustn't eat or drink near the books.\n3. You can borrow three books for two weeks.\n4. You don't have to bring your student card, but you have to know your student number.\n5. If you lose a book, you have to pay for it.`,
+      pt: `1. Você deve fazer silêncio na biblioteca.\n2. É proibido comer ou beber perto dos livros.\n3. Você pode pegar três livros por duas semanas.\n4. Você não precisa trazer sua carteirinha, mas tem que saber seu número de aluno.\n5. Se perder um livro, tem que pagar por ele.`
+    },
+    exercises: [
+      { type: 'mc', q: '"You mustn\'t use your phone in class." significa...', options: ['É proibido usar o celular na aula.', 'Você não precisa usar o celular na aula.', 'Você deve usar o celular na aula.', 'Você pode usar o celular na aula.'], answer: 'É proibido usar o celular na aula.' },
+      { type: 'mc', q: "Tomorrow is a holiday! 🎉 You ___ go to school.", options: ["don't have to", "mustn't", 'must', 'has to'], answer: "don't have to" },
+      { type: 'mc', q: 'Qual é o passado de "have to"?', options: ['had to', 'haved to', 'must to', 'musted'], answer: 'had to' },
+      { type: 'listen', say: "You mustn't be late!", options: ["You mustn't be late!", 'You must be late!', "You don't have to be late!", "You mustn't be loud!"] },
+      { type: 'fill', before: 'My brother', after: 'to clean his room every Saturday. 🧹', answers: ['has'], hint: 'Meu irmão tem que limpar o quarto todo sábado.' },
+      { type: 'fill', before: 'Yesterday I', after: 'to wake up at 5 for the trip. 😴', answers: ['had'], hint: 'Ontem eu tive que acordar às 5 pra viagem.' },
+      { type: 'build', pt: 'Você não precisa trazer comida.', answer: "You don't have to bring food.", extra: ["mustn't", 'has'] },
+      { type: 'read', q: 'How many books can you borrow?', options: ['three', 'two', 'five', 'one'], answer: 'three' },
+      { type: 'read', q: 'What happens if you lose a book?', options: ['You have to pay for it.', 'You can borrow another one.', "You mustn't come back.", "You don't have to do anything."], answer: 'You have to pay for it.' },
+      { type: 'speak', text: 'I have to study tonight.', pt: 'Eu tenho que estudar hoje à noite.' }
+    ]
+  },
+
+  might: {
+    title: 'Might e may: possibilidades', en: 'Might & may', emoji: '🤔',
+    goal: ['falar de possibilidades com might e may', 'usar maybe, probably e definitely', 'responder sem ter certeza'],
+    intro: [
+      `<en>might</en> e <en>may</en> = talvez / pode ser que: <en>It might rain later.</en> 🌦️ · <en>I may go to the party.</en>`,
+      `Escala de certeza: <en>definitely</en> (com certeza) → <en>probably</en> (provavelmente) → <en>might / may</en> (talvez) → <en>probably won't</en> → <en>definitely won't</en>.`
+    ],
+    tips: [
+      `Negativo: <en>might not</en> / <en>may not</en>: <en>She might not come.</en>`,
+      `<en>maybe</en> (talvez) vai no começo da frase: <en>Maybe I'll go.</en> = <en>I might go.</en>`,
+      `<en>May I...?</en> também é um pedido de permissão super educado: <en>May I come in?</en>`
+    ],
+    vocab: [
+      ['might', 'talvez / pode ser que'], ['may', 'talvez / pode'], ['might not', 'talvez não'], ['maybe', 'talvez'], ['probably', 'provavelmente'],
+      ['definitely', 'com certeza'], ['perhaps', 'quem sabe'], ["I'm not sure", 'não tenho certeza'], ['It depends', 'depende'],
+      ['later', 'mais tarde'], ['storm', 'tempestade'], ['cancelled', 'cancelado']
+    ],
+    dialog: [
+      ['Bia', 'Are you coming to the beach tomorrow?', 'Você vai na praia amanhã?'],
+      ['Fer', "I'm not sure. I might have a volleyball game.", 'Não tenho certeza. Pode ser que eu tenha jogo de vôlei.'],
+      ['Bia', 'The weather app says it might rain.', 'O app do tempo diz que pode chover.'],
+      ['Fer', "Then the game might be cancelled! And I'll definitely go to the beach!", 'Então talvez o jogo seja cancelado! E eu vou com certeza à praia!'],
+      ['Bia', "But if it rains, we probably won't go to the beach either!", 'Mas se chover, provavelmente a gente também não vai à praia!']
+    ],
+    reading: {
+      title: 'Weather report for teens 🌦️',
+      text: `Tomorrow will be a strange day! In the morning it will probably be sunny and hot. But in the afternoon there might be a storm, so you should take an umbrella. Some outdoor events may be cancelled. On Sunday it will definitely be cold, so don't forget your jacket!`,
+      pt: `Amanhã vai ser um dia estranho! De manhã provavelmente vai fazer sol e calor. Mas à tarde pode ter uma tempestade, então leve um guarda-chuva. Alguns eventos ao ar livre podem ser cancelados. No domingo com certeza vai fazer frio, então não esqueça a jaqueta!`
+    },
+    exercises: [
+      { type: 'mc', q: '"It might rain." significa...', options: ['Pode ser que chova.', 'Com certeza vai chover.', 'Nunca chove.', 'Choveu ontem.'], answer: 'Pode ser que chova.' },
+      { type: 'mc', q: 'Qual palavra mostra MAIS certeza?', options: ['definitely', 'probably', 'might', 'maybe'], answer: 'definitely' },
+      { type: 'mc', q: "She ___ come to the party. She isn't sure. 🤷‍♀️", options: ['might', 'must', 'has to', 'should to'], answer: 'might' },
+      { type: 'listen', say: 'I might not go to school tomorrow.', options: ['I might not go to school tomorrow.', 'I must not go to school tomorrow.', 'I might go to school tomorrow.', 'I might not go to school today.'] },
+      { type: 'fill', before: "I'm not sure. I", after: 'visit my grandma on Sunday. 👵', answers: ['might', 'may'], hint: 'Não tenho certeza. Talvez eu visite minha avó no domingo.' },
+      { type: 'fill', before: "It's very cloudy. It", after: 'rain later. ☁️', answers: ['might', 'may'], hint: 'Está muito nublado. Pode ser que chova mais tarde. (talvez)' },
+      { type: 'build', pt: 'Talvez o jogo seja cancelado.', answer: 'The game might be cancelled.', extra: ['must', 'cancel'] },
+      { type: 'read', q: 'What will the weather be like tomorrow morning?', options: ['sunny and hot', 'cold and rainy', 'stormy', 'snowy'], answer: 'sunny and hot' },
+      { type: 'read', q: 'What should you take tomorrow afternoon?', options: ['an umbrella', 'a jacket', 'sunglasses', 'a coat'], answer: 'an umbrella' },
+      { type: 'speak', text: "I'm not sure. I might go.", pt: 'Não tenho certeza. Talvez eu vá.' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 3 · Condicionais ---------------- */
+  zerocond: {
+    title: 'Zero conditional: fatos', en: 'Zero conditional', emoji: '🔬',
+    goal: ['falar de fatos e verdades com If + presente, presente', 'trocar if por when quando algo sempre acontece', 'explicar como as coisas funcionam'],
+    intro: [
+      `O <b>zero conditional</b> fala de coisas que <b>sempre</b> acontecem, como regras da natureza: <en>If you heat ice, it melts.</en> 🧊 · <en>If I don't sleep, I get grumpy.</en> 😤`,
+      `Estrutura: <en>If</en> + presente, presente. Como é sempre verdade, dá pra trocar <en>if</en> por <en>when</en>: <en>When it rains, the streets get wet.</en>`
+    ],
+    tips: [
+      `A ordem pode inverter: <en>Plants die if they don't get water.</en> (sem vírgula quando o if vem no meio)`,
+      `Ótimo pra instruções: <en>If the app freezes, restart your phone.</en> 📱`,
+      `<en>get</en> + adjetivo = ficar: <en>get tired, get hungry, get angry</en>.`
+    ],
+    vocab: [
+      ['if', 'se'], ['when', 'quando'], ['melt', 'derreter'], ['boil', 'ferver'], ['freeze', 'congelar'], ['heat', 'esquentar'],
+      ['get wet', 'ficar molhado'], ['get tired', 'ficar cansada'], ['get angry', 'ficar brava'], ['plants', 'plantas'], ['die', 'morrer'], ['restart', 'reiniciar']
+    ],
+    dialog: [
+      ['Tom', 'Why is your phone so slow?', 'Por que seu celular está tão lento?'],
+      ['Fer', 'If I open too many apps, it gets slow.', 'Se eu abro muitos apps, ele fica lento.'],
+      ['Tom', 'When my phone gets slow, I restart it.', 'Quando meu celular fica lento, eu reinicio.'],
+      ['Fer', 'Good idea! And if the battery is low, it turns off by itself.', 'Boa ideia! E se a bateria está fraca, ele desliga sozinho.'],
+      ['Tom', 'Maybe you need a new phone!', 'Talvez você precise de um celular novo!']
+    ],
+    reading: {
+      title: 'Science class: water 💧',
+      text: `Water is amazing! If you heat water to 100 degrees, it boils. If you cool it to zero degrees, it freezes and becomes ice. When ice gets warm, it melts. And when the sun heats the sea, some water goes up into the sky and makes clouds. When the clouds get heavy, it rains!`,
+      pt: `A água é incrível! Se você esquenta a água a 100 graus, ela ferve. Se esfria até zero grau, ela congela e vira gelo. Quando o gelo esquenta, ele derrete. E quando o sol esquenta o mar, um pouco de água sobe pro céu e forma nuvens. Quando as nuvens ficam pesadas, chove!`
+    },
+    exercises: [
+      { type: 'mc', q: 'If you heat ice, it ___. 🧊', options: ['melts', 'melted', 'will melting', 'melting'], answer: 'melts' },
+      { type: 'mc', q: 'Qual frase é um zero conditional (fato que sempre acontece)?', options: ["If I don't sleep, I get tired.", "If I won't sleep, I got tired.", "If I didn't sleep, I would get tired.", "If I sleep, I'll be tired tomorrow."], answer: "If I don't sleep, I get tired." },
+      { type: 'mc', q: 'Pra fatos que sempre acontecem, podemos trocar "if" por...', options: ['when', 'because', 'but', 'so'], answer: 'when' },
+      { type: 'listen', say: "If plants don't get water, they die.", options: ["If plants don't get water, they die.", "If plants don't get water, they dry.", 'If plants get water, they grow.', "If pets don't get water, they die."] },
+      { type: 'fill', before: 'If you mix blue and yellow, you', after: 'green. 🎨', answers: ['get'], hint: 'Se você mistura azul e amarelo, você obtém verde.' },
+      { type: 'fill', before: 'When I', after: 'hungry, I get grumpy. 😤', answers: ['get', 'am'], hint: 'Quando fico com fome, fico mal-humorada.' },
+      { type: 'build', pt: 'Se chove, as ruas ficam molhadas.', answer: 'If it rains, the streets get wet.', extra: ['will', 'rained'] },
+      { type: 'read', q: 'At what temperature does water boil?', options: ['100 degrees', 'zero degrees', '50 degrees', '10 degrees'], answer: '100 degrees' },
+      { type: 'read', q: 'When does it rain?', options: ['when the clouds get heavy', 'when ice melts', 'when the sea is cold', 'when water boils'], answer: 'when the clouds get heavy' },
+      { type: 'speak', text: 'If I eat too much, I feel sick.', pt: 'Se eu como demais, passo mal.' }
+    ]
+  },
+
+  firstcond: {
+    title: 'First conditional', en: 'First conditional', emoji: '🌦️',
+    goal: ['falar de situações possíveis no futuro', 'usar If + presente, will + verbo', "fazer acordos e avisos (If you..., I'll...)"],
+    intro: [
+      `O <b>first conditional</b> fala de algo que <b>pode</b> acontecer no futuro e da consequência: <en>If it rains, we'll stay home.</en> 🌧️ · <en>If you study, you'll pass the test.</en> 📝`,
+      `Estrutura: <en>If</en> + presente, <en>will</en> + verbo. Atenção: depois do if, NADA de will! <en>If it will rain</en> ❌ → <en>If it rains</en> ✅`
+    ],
+    tips: [
+      `<en>unless</en> = a não ser que (= if not): <en>We'll lose unless we practice.</en>`,
+      `Perfeito pra promessas e avisos: <en>If you tell anyone, I'll never speak to you again!</en> 😤`,
+      `Com <en>when</en> é certeza: <en>When I get home, I'll call you.</en>`
+    ],
+    vocab: [
+      ['If it rains', 'se chover'], ["I'll stay", 'vou ficar'], ['unless', 'a não ser que'], ['as soon as', 'assim que'], ['pass', 'passar (prova)'],
+      ['fail', 'reprovar / falhar'], ['get home', 'chegar em casa'], ['give up', 'desistir'], ['deal', 'acordo'], ['grades', 'notas'],
+      ['win', 'ganhar'], ['lose', 'perder']
+    ],
+    dialog: [
+      ['Fer', "If we win on Saturday, we'll go to the final!", 'Se ganharmos no sábado, vamos pra final!'],
+      ['Coach', "Yes! But if you don't sleep well, you'll be tired.", 'Sim! Mas se vocês não dormirem bem, vão estar cansadas.'],
+      ['Bia', "If I'm nervous, will you help me, coach?", 'Se eu estiver nervosa, você me ajuda, técnica?'],
+      ['Coach', "Of course. And if we lose, it won't be the end of the world.", 'Claro. E se perdermos, não vai ser o fim do mundo.'],
+      ['Fer', "We won't lose unless we give up!", 'Não vamos perder a não ser que a gente desista!']
+    ],
+    reading: {
+      title: 'A deal with Mom 📱',
+      text: `Fer wants a new phone. Her mom made a deal with her: "If you get good grades this term, I'll buy you a new phone. But if you spend more than two hours a day on your phone, the deal is off!" Fer agreed. She will study hard, and when she gets her report card, she'll show it to her mom immediately.`,
+      pt: `A Fer quer um celular novo. A mãe dela fez um acordo: "Se você tirar notas boas neste bimestre, eu te compro um celular novo. Mas se você passar mais de duas horas por dia no celular, o acordo acabou!" A Fer topou. Ela vai estudar muito e, quando receber o boletim, vai mostrar pra mãe na hora.`
+    },
+    exercises: [
+      { type: 'mc', q: 'If it ___ tomorrow, we will stay home. 🌧️', options: ['rains', 'will rain', 'rained', 'raining'], answer: 'rains' },
+      { type: 'mc', q: 'If you study, you ___ the test. 📝', options: ['will pass', 'pass will', 'passed', 'would passing'], answer: 'will pass' },
+      { type: 'mc', q: '"unless" significa...', options: ['a não ser que', 'assim que', 'porque', 'desde que'], answer: 'a não ser que' },
+      { type: 'listen', say: "If you call me, I'll answer.", options: ["If you call me, I'll answer.", 'If you call me, I answered.', "If you text me, I'll answer.", "If you call me, I'll ask."] },
+      { type: 'fill', before: 'If I see Tom, I', after: 'tell him. 💬', answers: ['will'], hint: 'Se eu vir o Tom, eu conto pra ele.' },
+      { type: 'fill', before: 'We will miss the bus', after: 'we hurry! 🏃‍♀️', answers: ['unless'], hint: 'Vamos perder o ônibus a não ser que a gente se apresse!' },
+      { type: 'build', pt: 'Se você vier, eu vou ficar feliz.', answer: 'If you come, I will be happy.', extra: ['would', 'came'] },
+      { type: 'read', q: 'What will Fer get if she gets good grades?', options: ['a new phone', 'a new bike', 'two hours of TV', 'a trip'], answer: 'a new phone' },
+      { type: 'read', q: 'When is the deal off?', options: ['if she uses her phone more than two hours a day', 'if she gets a bad grade in Math', 'if she loses her report card', 'if she talks to her mom'], answer: 'if she uses her phone more than two hours a day' },
+      { type: 'speak', text: "If it rains, I'll stay home.", pt: 'Se chover, vou ficar em casa.' }
+    ]
+  },
+
+  secondcond: {
+    title: 'Second conditional: imaginação', en: 'Second conditional', emoji: '🦄',
+    goal: ['imaginar situações irreais ou pouco prováveis', 'usar If + passado, would + verbo', 'responder What would you do if...?'],
+    intro: [
+      `O <b>second conditional</b> é o condicional da imaginação: <en>If I had a million dollars, I would travel around the world.</en> 🌎 (mas eu não tenho...)`,
+      `Estrutura: <en>If</en> + passado, <en>would</en> + verbo. Com o to be, use <en>were</en> pra todo mundo: <en>If I were a superhero, I would fly.</en> 🦸‍♀️`
+    ],
+    tips: [
+      `<en>would</en> vira <en>'d</en>: <en>I'd buy a house.</en> Negativo: <en>wouldn't</en>.`,
+      `Pergunta clássica: <en>What would you do if...?</en> = O que você faria se...?`,
+      `First × second: <en>If I win the game</en> (possível) × <en>If I won the lottery</en> (bem improvável). 🎰`
+    ],
+    vocab: [
+      ['would', 'faria (-ria)'], ["wouldn't", 'não faria'], ["I'd", 'eu faria'], ['If I were...', 'Se eu fosse / estivesse...'], ['If I had...', 'Se eu tivesse...'],
+      ['lottery', 'loteria'], ['superpower', 'superpoder'], ['fly', 'voar'], ['invisible', 'invisível'], ['principal', 'diretor(a) da escola'],
+      ['island', 'ilha'], ['anywhere', 'qualquer lugar']
+    ],
+    dialog: [
+      ['Tom', 'What would you do if you had a superpower?', 'O que você faria se tivesse um superpoder?'],
+      ['Fer', "If I could fly, I'd go to school in five minutes!", 'Se eu pudesse voar, iria pra escola em cinco minutos!'],
+      ['Tom', "If I were invisible, I'd listen to the teachers' meetings!", 'Se eu fosse invisível, ouviria as reuniões dos professores!'],
+      ['Fer', 'Haha! And if you won the lottery?', 'Haha! E se você ganhasse na loteria?'],
+      ['Tom', "I'd buy a house on an island. Would you visit me?", 'Eu compraria uma casa numa ilha. Você me visitaria?'],
+      ['Fer', 'Of course I would!', 'Claro que sim!']
+    ],
+    reading: {
+      title: 'If I were the principal... 🏫',
+      text: `Our English teacher asked us to write about this question: What would you do if you were the principal? Here is Bia's answer: "If I were the principal, I would start school at 9, not at 7. Students would have more P.E. classes, and there would be pizza at lunch every Friday. I wouldn't give homework on weekends!"`,
+      pt: `Nossa professora de inglês pediu pra escrevermos sobre esta pergunta: O que você faria se fosse a diretora? Aqui está a resposta da Bia: "Se eu fosse a diretora, começaria a aula às 9, não às 7. Os alunos teriam mais aulas de Educação Física, e teria pizza no almoço toda sexta. Eu não daria lição de casa nos fins de semana!"`
+    },
+    exercises: [
+      { type: 'mc', q: 'If I ___ a million dollars, I would buy a house. 🏠', options: ['had', 'have', 'will have', 'would have'], answer: 'had' },
+      { type: 'mc', q: 'If I were you, I ___ talk to her.', options: ['would', 'will', 'am', 'did'], answer: 'would' },
+      { type: 'mc', q: 'Qual frase fala de algo IMAGINÁRIO?', options: ['If I were a cat, I would sleep all day.', 'If it rains, I will stay home.', 'If you heat ice, it melts.', 'If I see her, I will tell her.'], answer: 'If I were a cat, I would sleep all day.' },
+      { type: 'listen', say: 'What would you do if you were famous?', options: ['What would you do if you were famous?', 'What will you do if you are famous?', 'What would you do if you were free?', 'Where would you go if you were famous?'] },
+      { type: 'fill', before: 'If I could fly, I', after: 'go to Japan. ✈️', answers: ['would'], hint: 'Se eu pudesse voar, iria pro Japão.' },
+      { type: 'fill', before: 'If I', after: 'the principal, there would be no homework! 😎', answers: ['were', 'was'], hint: 'Se eu fosse a diretora, não teria lição de casa!' },
+      { type: 'build', pt: 'Se eu fosse invisível, eu viajaria de graça.', answer: 'If I were invisible, I would travel for free.', extra: ['will', 'am'] },
+      { type: 'read', q: 'What time would Bia start school?', options: ['at 9', 'at 7', 'at 8', 'at noon'], answer: 'at 9' },
+      { type: 'read', q: 'What would there be every Friday?', options: ['pizza at lunch', 'more homework', 'a P.E. test', 'no classes'], answer: 'pizza at lunch' },
+      { type: 'speak', text: 'If I won the lottery, I would travel.', pt: 'Se eu ganhasse na loteria, eu viajaria.' }
+    ]
+  },
+
+  wishes: {
+    title: 'I wish e I hope: desejos', en: 'Wishes', emoji: '🌠',
+    goal: ['expressar desejos irreais com I wish + passado', 'usar I wish I could...', 'diferenciar wish (desejo irreal) e hope (esperança real)'],
+    intro: [
+      `<en>I wish</en> = quem me dera / eu queria que. Pra desejos sobre o presente que não são reais, use o passado: <en>I wish I had a dog.</en> 🐶 (mas não tenho) · <en>I wish it were Friday!</en>`,
+      `Pra habilidades: <en>I wish I could sing.</en> 🎤 (quem me dera saber cantar). E pra um futuro possível, use <en>hope</en>: <en>I hope we win!</en> 🤞`
+    ],
+    tips: [
+      `<en>wish</en> = desejo improvável ou irreal · <en>hope</en> = esperança real: <en>I hope you feel better!</en>`,
+      `Com to be, de novo <en>were</en>: <en>I wish I were taller.</en>`,
+      `<en>Make a wish!</en> = Faça um pedido! (no aniversário 🎂)`
+    ],
+    vocab: [
+      ['I wish', 'quem me dera / eu queria'], ['I hope', 'eu espero'], ['I wish I could', 'quem me dera poder'], ['Make a wish!', 'Faça um pedido!'],
+      ['dream', 'sonho'], ['come true', 'se realizar'], ['taller', 'mais alta'], ['free time', 'tempo livre'], ['feel better', 'melhorar'],
+      ['Good luck!', 'Boa sorte!'], ['national team', 'seleção'], ['genie', 'gênio (da lâmpada)']
+    ],
+    dialog: [
+      ['Bia', 'Make a wish, Fer! Happy birthday!', 'Faça um pedido, Fer! Feliz aniversário!'],
+      ['Fer', "Done! But I can't tell you, or it won't come true.", 'Feito! Mas não posso contar, senão não se realiza.'],
+      ['Bia', 'I wish I knew! Is it about volleyball?', 'Queria saber! É sobre vôlei?'],
+      ['Fer', 'Maybe... I wish I could play on the national team one day.', 'Talvez... Queria poder jogar na seleção um dia.'],
+      ['Bia', 'I hope your wish comes true!', 'Espero que seu desejo se realize!']
+    ],
+    reading: {
+      title: 'Three wishes 🧞',
+      text: `In the story, a girl named Maya finds an old lamp on the beach. A genie comes out and says: "You have three wishes." Maya thinks for a long time. "I wish my grandma were healthy. I wish I could speak every language in the world. And I wish everybody had enough food." The genie smiles: "You are the first person who didn't ask for money!"`,
+      pt: `Na história, uma menina chamada Maya acha uma lâmpada velha na praia. Um gênio sai e diz: "Você tem três desejos." Maya pensa por muito tempo. "Queria que minha avó tivesse saúde. Queria poder falar todas as línguas do mundo. E queria que todo mundo tivesse comida suficiente." O gênio sorri: "Você é a primeira pessoa que não pediu dinheiro!"`
+    },
+    exercises: [
+      { type: 'mc', q: 'I wish I ___ a dog. 🐶 (mas não tenho)', options: ['had', 'have', 'will have', 'having'], answer: 'had' },
+      { type: 'mc', q: 'Sua amiga vai fazer prova amanhã. Você diz:', options: ['I hope you do well!', 'I wish you do well yesterday!', 'I hope you did well tomorrow!', 'I wish you doing well!'], answer: 'I hope you do well!' },
+      { type: 'mc', q: '"I wish I could sing." significa...', options: ['Quem me dera saber cantar.', 'Eu canto muito bem.', 'Eu vou cantar amanhã.', 'Eu cantei ontem.'], answer: 'Quem me dera saber cantar.' },
+      { type: 'listen', say: 'I wish it were the weekend.', options: ['I wish it were the weekend.', 'I wish it were the winter.', "I hope it's the weekend.", 'I wish I were at the beach.'] },
+      { type: 'fill', before: 'I wish I', after: 'taller. Then I could block better! 🏐', answers: ['were', 'was'], hint: 'Queria ser mais alta. Aí eu bloquearia melhor!' },
+      { type: 'fill', before: 'Good luck tomorrow! I', after: 'you win! 🤞', answers: ['hope'], hint: 'Boa sorte amanhã! Espero que você ganhe!' },
+      { type: 'build', pt: 'Quem me dera ter mais tempo livre.', answer: 'I wish I had more free time.', extra: ['have', 'hope'] },
+      { type: 'read', q: 'Where does Maya find the lamp?', options: ['on the beach', 'in her house', 'at school', 'in the sea'], answer: 'on the beach' },
+      { type: 'read', q: 'Why is the genie surprised?', options: ["She didn't ask for money.", 'She asked for four wishes.', 'She wanted to be rich.', "She didn't make any wishes."], answer: "She didn't ask for money." },
+      { type: 'speak', text: 'I wish I could fly.', pt: 'Quem me dera poder voar.' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 4 · Voz passiva e discurso indireto ---------------- */
+  passivepres: {
+    title: 'Voz passiva no presente', en: 'Passive voice: present', emoji: '🏭',
+    goal: ['formar a voz passiva no presente (is / are + particípio)', 'explicar como as coisas são feitas', 'saber quando a passiva é útil'],
+    intro: [
+      `Na voz passiva, o foco é na <b>coisa</b>, não em quem faz: <en>Pão de queijo is made with cheese and cassava flour.</en> 🧀 · <en>English is spoken all over the world.</en> 🌍`,
+      `Estrutura: <en>is / are</en> + particípio. Use quando quem faz não importa ou ninguém sabe: <en>The school is cleaned every night.</en>`
+    ],
+    tips: [
+      `Ativa: <en>People speak English in Canada.</en> → Passiva: <en>English is spoken in Canada.</en>`,
+      `Plural usa <en>are</en>: <en>Phones are made in factories.</en>`,
+      `<en>made of</en> = feito de (material): <en>This ball is made of leather.</en>`
+    ],
+    vocab: [
+      ['is made', 'é feito'], ['are sold', 'são vendidos'], ['is spoken', 'é falado'], ['is used', 'é usado'], ['are grown', 'são cultivados'],
+      ['is cleaned', 'é limpo'], ['made of', 'feito de'], ['factory', 'fábrica'], ['produced', 'produzido'], ['delivered', 'entregue'],
+      ['recycled', 'reciclado'], ['cassava flour', 'polvilho']
+    ],
+    dialog: [
+      ['Tom', 'What is pão de queijo made with?', 'Pão de queijo é feito com o quê?'],
+      ['Fer', "It's made with cheese, eggs and cassava flour.", 'É feito com queijo, ovos e polvilho.'],
+      ['Tom', 'Is it sold everywhere in Brazil?', 'É vendido em todo lugar no Brasil?'],
+      ['Fer', "Yes! It's eaten for breakfast and as a snack.", 'Sim! É comido no café da manhã e no lanche.'],
+      ['Tom', 'I think it should be sold in the US too!', 'Acho que deveria ser vendido nos EUA também!']
+    ],
+    reading: {
+      title: 'Where does chocolate come from? 🍫',
+      text: `Chocolate is made from cocoa beans. Cocoa trees are grown in hot countries, like Brazil, Ghana and Ivory Coast. First, the beans are collected and dried in the sun. Then they are sent to factories, where they are cleaned and roasted. Finally, sugar and milk are added, and the chocolate is sold in shops all over the world.`,
+      pt: `O chocolate é feito de sementes de cacau. Os pés de cacau são cultivados em países quentes, como Brasil, Gana e Costa do Marfim. Primeiro, as sementes são colhidas e secas ao sol. Depois são enviadas a fábricas, onde são limpas e torradas. Por fim, açúcar e leite são adicionados, e o chocolate é vendido em lojas no mundo todo.`
+    },
+    exercises: [
+      { type: 'mc', q: 'English ___ spoken in many countries. 🌍', options: ['is', 'are', 'be', 'has'], answer: 'is' },
+      { type: 'mc', q: 'These phones ___ made in China. 📱', options: ['are', 'is', 'be', 'has'], answer: 'are' },
+      { type: 'mc', q: 'Qual frase está na voz passiva?', options: ['Rice is grown in the south.', 'Farmers grow rice in the south.', 'The south grows rice.', 'We eat rice every day.'], answer: 'Rice is grown in the south.' },
+      { type: 'listen', say: 'Plastic bottles are recycled here.', options: ['Plastic bottles are recycled here.', 'Plastic bottles are collected here.', 'Plastic bottles were recycled here.', 'Glass bottles are recycled here.'] },
+      { type: 'fill', before: 'This volleyball is made', after: 'leather. 🏐', answers: ['of'], hint: 'Esta bola de vôlei é feita de couro.' },
+      { type: 'fill', before: 'The classrooms are', after: 'every night. 🧹', answers: ['cleaned'], hint: 'As salas são limpas toda noite. (clean)' },
+      { type: 'build', pt: 'O pão de queijo é feito com queijo.', answer: 'Pão de queijo is made with cheese.', extra: ['are', 'makes'] },
+      { type: 'read', q: 'What is chocolate made from?', options: ['cocoa beans', 'sugar and milk', 'coffee beans', 'cocoa leaves'], answer: 'cocoa beans' },
+      { type: 'read', q: 'Where are the beans roasted?', options: ['in factories', 'in the sun', 'in shops', 'on the trees'], answer: 'in factories' },
+      { type: 'speak', text: 'Pão de queijo is made with cheese.', pt: 'Pão de queijo é feito com queijo.' }
+    ]
+  },
+
+  passivepast: {
+    title: 'Voz passiva no passado', en: 'Passive voice: past', emoji: '🏛️',
+    goal: ['formar a passiva no passado (was / were + particípio)', 'dizer quem fez usando by', 'falar de invenções, história e notícias'],
+    intro: [
+      `Passiva no passado: <en>was / were</en> + particípio: <en>The telephone was invented in 1876.</en> ☎️ · <en>The pyramids were built thousands of years ago.</en>`,
+      `Pra dizer quem fez, use <en>by</en>: <en>The Mona Lisa was painted by Leonardo da Vinci.</en> 🖼️ · <en>Harry Potter was written by J.K. Rowling.</en>`
+    ],
+    tips: [
+      `<en>was</en> pra singular, <en>were</en> pra plural: <en>The cake was eaten. The cookies were eaten.</en> 🍪`,
+      `Perguntas: <en>When was it built?</en> · <en>Who was it invented by?</en>`,
+      `Muito usado em notícias: <en>Two people were rescued.</en> 🚒`
+    ],
+    vocab: [
+      ['was invented', 'foi inventado'], ['was built', 'foi construído'], ['was written', 'foi escrito'], ['was painted', 'foi pintado'],
+      ['was discovered', 'foi descoberto'], ['were found', 'foram encontrados'], ['was born', 'nasceu'], ['by', 'por'], ['invention', 'invenção'],
+      ['ancient', 'antigo'], ['rescued', 'resgatado'], ['stolen', 'roubado']
+    ],
+    dialog: [
+      ['Teacher', 'Who was the airplane invented by?', 'Por quem o avião foi inventado?'],
+      ['Fer', 'Many Brazilians say it was invented by Santos Dumont!', 'Muitos brasileiros dizem que foi inventado pelo Santos Dumont!'],
+      ['Tom', 'In the US, we learn it was invented by the Wright brothers.', 'Nos EUA, a gente aprende que foi inventado pelos irmãos Wright.'],
+      ['Teacher', "Good! It's a famous discussion. When were the first flights made?", 'Muito bem! É uma discussão famosa. Quando foram feitos os primeiros voos?'],
+      ['Fer', 'In the early 1900s!', 'No começo dos anos 1900!']
+    ],
+    reading: {
+      title: 'News: Lost dog found! 🐕',
+      text: `A small dog was found at Sunny Hill School yesterday morning. The dog was seen by two students near the volleyball court. It was taken to a vet, where it was given food and water. The owner was contacted later in the afternoon. "I was so happy when they called me," she said. The two students were thanked by the whole town.`,
+      pt: `Um cachorrinho foi encontrado na Escola Sunny Hill ontem de manhã. O cachorro foi visto por dois alunos perto da quadra de vôlei. Ele foi levado a um veterinário, onde recebeu comida e água. A dona foi contatada mais tarde, à tarde. "Fiquei tão feliz quando me ligaram", ela disse. Os dois alunos receberam o agradecimento da cidade inteira.`
+    },
+    exercises: [
+      { type: 'mc', q: 'The Mona Lisa ___ painted by Leonardo da Vinci. 🖼️', options: ['was', 'were', 'is being', 'has'], answer: 'was' },
+      { type: 'mc', q: 'The cookies ___ eaten by my brother! 🍪', options: ['were', 'was', 'be', 'has'], answer: 'were' },
+      { type: 'mc', q: 'Como se diz "Foi escrito por ela"?', options: ['It was written by her.', 'It was wrote by her.', 'It written by she.', 'It was write for her.'], answer: 'It was written by her.' },
+      { type: 'listen', say: 'The bridge was built in 1990.', options: ['The bridge was built in 1990.', 'The bridge was built in 1919.', 'The bridge is built in 1990.', 'The building was built in 1990.'] },
+      { type: 'fill', before: 'Harry Potter was written', after: 'J.K. Rowling. 📚', answers: ['by'], hint: 'Harry Potter foi escrito por J.K. Rowling.' },
+      { type: 'fill', before: 'My bike was', after: 'yesterday! 😱 Someone took it.', answers: ['stolen'], hint: 'Minha bicicleta foi roubada ontem! (steal)' },
+      { type: 'build', pt: 'O telefone foi inventado há muitos anos.', answer: 'The telephone was invented many years ago.', extra: ['were', 'invent'] },
+      { type: 'read', q: 'Where was the dog found?', options: ['at Sunny Hill School', 'at a vet', 'in the park', "at the owner's house"], answer: 'at Sunny Hill School' },
+      { type: 'read', q: 'Who found the dog?', options: ['two students', 'the owner', 'a vet', 'the coach'], answer: 'two students' },
+      { type: 'speak', text: 'The telephone was invented a long time ago.', pt: 'O telefone foi inventado há muito tempo.' }
+    ]
+  },
+
+  reported: {
+    title: 'Discurso indireto: say e tell', en: 'Reported speech', emoji: '🗣️',
+    goal: ['contar o que alguém disse (reported speech)', 'usar said e told corretamente', 'mudar o tempo verbal um passo pro passado'],
+    intro: [
+      `Pra contar o que alguém disse, o verbo "anda um passo pro passado": <en>"I'm tired."</en> → <en>She said (that) she was tired.</en> 😴 · <en>"I like pizza."</en> → <en>He said he liked pizza.</en>`,
+      `<en>said</en> não precisa de pessoa; <en>told</en> PRECISA: <en>She told me she was tired.</en> ✅ <en>She said me...</en> ❌`
+    ],
+    tips: [
+      `Mudanças: <en>am / is → was</en> · <en>are → were</en> · <en>will → would</en> · <en>can → could</en> · presente → passado.`,
+      `Pronomes também mudam: <en>"I love my dog"</en> → <en>She said she loved her dog.</en>`,
+      `<en>that</en> é opcional: <en>He said (that) he was hungry.</en>`
+    ],
+    vocab: [
+      ['said', 'disse'], ['told me', 'me disse'], ['that', 'que'], ['was tired', 'estava cansada'], ['would come', 'viria'], ['could help', 'poderia ajudar'],
+      ['promised', 'prometeu'], ['explained', 'explicou'], ['whispered', 'sussurrou'], ['shouted', 'gritou'], ['announced', 'anunciou'], ['joking', 'brincando']
+    ],
+    dialog: [
+      ['Bia', 'What did the coach say?', 'O que a técnica disse?'],
+      ['Fer', 'She said we were playing really well.', 'Ela disse que a gente estava jogando muito bem.'],
+      ['Bia', 'Really? What else?', 'Sério? O que mais?'],
+      ['Fer', 'She told me I could be the captain next year!', 'Ela me disse que eu poderia ser a capitã ano que vem!'],
+      ['Bia', 'Wow! And did she say anything about me?', 'Uau! E ela falou alguma coisa de mim?'],
+      ['Fer', 'Yes! She said your serve was the best on the team!', 'Sim! Ela disse que seu saque era o melhor do time!']
+    ],
+    reading: {
+      title: 'What did they say? 💬',
+      text: `Yesterday was a strange day at school. In the morning, our teacher said that the Science test was cancelled. Then the principal announced that there would be a party on Friday. At lunch, Tom told me he was moving to another city. I was so sad! But later he said he was joking. Tom always tells jokes!`,
+      pt: `Ontem foi um dia estranho na escola. De manhã, nossa professora disse que a prova de Ciências estava cancelada. Depois a diretora anunciou que haveria uma festa na sexta. No almoço, o Tom me disse que ia se mudar pra outra cidade. Fiquei tão triste! Mas depois ele disse que estava brincando. O Tom vive contando piadas!`
+    },
+    exercises: [
+      { type: 'mc', q: '"I am hungry." → She said she ___ hungry.', options: ['was', 'is', 'were', 'be'], answer: 'was' },
+      { type: 'mc', q: 'Qual frase está certa?', options: ['He told me he was busy.', 'He said me he was busy.', 'He told he was busy.', 'He said to me he is busy yesterday.'], answer: 'He told me he was busy.' },
+      { type: 'mc', q: '"I will help you." → She said she ___ help me.', options: ['would', 'will', 'wills', 'is'], answer: 'would' },
+      { type: 'listen', say: 'She told me she was tired.', options: ['She told me she was tired.', 'She said she was tired.', 'She told me she is tired.', 'She told me she was hungry.'] },
+      { type: 'fill', before: 'Tom', after: 'me he was moving. 😢', answers: ['told'], hint: 'O Tom me disse que ia se mudar. (said ou told?)' },
+      { type: 'fill', before: '"I can swim." → He said he', after: 'swim.', answers: ['could'], hint: 'Ele disse que sabia nadar. (can → ?)' },
+      { type: 'build', pt: 'Ela disse que estava feliz.', answer: 'She said she was happy.', extra: ['told', 'is'] },
+      { type: 'read', q: 'What did the principal announce?', options: ['a party on Friday', 'a Science test', 'that Tom was moving', 'a new teacher'], answer: 'a party on Friday' },
+      { type: 'read', q: 'Was Tom really moving?', options: ['No, he was joking.', 'Yes, to another city.', 'Yes, on Friday.', 'No, the principal said no.'], answer: 'No, he was joking.' },
+      { type: 'speak', text: 'She said she was tired.', pt: 'Ela disse que estava cansada.' }
+    ]
+  },
+
+  reportedq: {
+    title: 'Perguntas e pedidos indiretos', en: 'Reported questions & requests', emoji: '📨',
+    goal: ['contar perguntas que alguém fez (asked if / asked where...)', 'contar pedidos e ordens (asked me to / told me to)', 'fazer perguntas indiretas educadas (Do you know where...?)'],
+    intro: [
+      `Pra contar uma pergunta: <en>"Are you ready?"</en> → <en>She asked if I was ready.</en> · <en>"Where do you live?"</en> → <en>He asked where I lived.</en> Repare: sem do / did e na ordem normal!`,
+      `Pedidos e ordens: <en>"Please help me."</en> → <en>She asked me to help her.</en> · <en>"Don't be late!"</en> → <en>Mom told me not to be late.</en> ⏰`
+    ],
+    tips: [
+      `Pergunta de sim / não vira <en>if</en>: <en>He asked if I liked K-pop.</en>`,
+      `Pergunta indireta educada: <en>Do you know where the bathroom is?</en> (e não "where is the bathroom") 🚻`,
+      `<en>not to</en> = pra não: <en>She told me not to tell anyone.</en> 🤫`
+    ],
+    vocab: [
+      ['asked', 'perguntou / pediu'], ['asked if', 'perguntou se'], ['asked me to', 'me pediu pra'], ['told me to', 'me mandou'],
+      ['told me not to', 'me disse pra não'], ['wanted to know', 'queria saber'], ['Do you know...?', 'Você sabe...?'],
+      ['Could you tell me...?', 'Você poderia me dizer...?'], ['sleep over', 'dormir na casa de alguém'], ['pick me up', 'me buscar'],
+      ['new student', 'aluna nova'], ['reply', 'responder']
+    ],
+    dialog: [
+      ['Mom', 'Who was on the phone?', 'Quem estava no telefone?'],
+      ['Fer', "It was Bia's mom. She asked if I could sleep over on Saturday.", 'Era a mãe da Bia. Ela perguntou se eu podia dormir lá no sábado.'],
+      ['Mom', 'And what did you say?', 'E o que você disse?'],
+      ['Fer', 'I said I had to ask you! She also asked what time you could pick me up.', 'Eu disse que tinha que perguntar pra você! Ela também perguntou que horas você poderia me buscar.'],
+      ['Mom', "Tell her I can pick you up at ten. And don't forget your homework!", 'Diz pra ela que posso te buscar às dez. E não esqueça a lição!']
+    ],
+    reading: {
+      title: 'A new student 🧑‍🎓',
+      text: `Last week a new student arrived in our class. Her name is Yuki and she is from Japan. Everybody wanted to know about her. Tom asked her if she liked Brazilian food. Bia asked where she lived in Japan. I asked her if she played volleyball, and she said yes! The coach told her to come to practice on Tuesday. Now Yuki is on our team!`,
+      pt: `Na semana passada uma aluna nova chegou na nossa turma. Ela se chama Yuki e é do Japão. Todo mundo queria saber sobre ela. O Tom perguntou se ela gostava de comida brasileira. A Bia perguntou onde ela morava no Japão. Eu perguntei se ela jogava vôlei, e ela disse que sim! A técnica falou pra ela vir no treino de terça. Agora a Yuki está no nosso time!`
+    },
+    exercises: [
+      { type: 'mc', q: '"Are you OK?" → She asked ___ I was OK.', options: ['if', 'that', 'what', 'do'], answer: 'if' },
+      { type: 'mc', q: '"Where do you live?" → He asked where I ___.', options: ['lived', 'do live', 'did live', 'live do'], answer: 'lived' },
+      { type: 'mc', q: '"Don\'t be late!" → Mom told me ___ late.', options: ['not to be', 'to not being', "don't be", 'no be'], answer: 'not to be' },
+      { type: 'listen', say: 'She asked me to help her.', options: ['She asked me to help her.', 'She asked me to tell her.', 'She told me to help her.', 'She asked if I could help.'] },
+      { type: 'fill', before: 'Do you know where the bathroom', after: '? 🚻', answers: ['is'], hint: 'Você sabe onde fica o banheiro? (ordem normal!)' },
+      { type: 'fill', before: 'The coach told me', after: 'practice my serve. 🏐', answers: ['to'], hint: 'A técnica me mandou treinar meu saque.' },
+      { type: 'build', pt: 'Ele perguntou se eu gostava de pizza.', answer: 'He asked if I liked pizza.', extra: ['do', 'that'] },
+      { type: 'read', q: 'Where is Yuki from?', options: ['Japan', 'China', 'Brazil', 'the US'], answer: 'Japan' },
+      { type: 'read', q: 'What did the coach tell Yuki to do?', options: ['to come to practice on Tuesday', 'to eat Brazilian food', 'to move to Japan', 'to play the drums'], answer: 'to come to practice on Tuesday' },
+      { type: 'speak', text: 'She asked me if I was ready.', pt: 'Ela me perguntou se eu estava pronta.' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 5 · Opiniões ---------------- */
+  opinions: {
+    title: 'Dando opinião', en: 'Giving opinions', emoji: '💭',
+    goal: ['dar opinião com I think, In my opinion e I believe', 'pedir a opinião dos outros', "mostrar dúvida com I'm not sure e It depends"],
+    intro: [
+      `Pra dar opinião: <en>I think...</en> · <en>In my opinion,...</en> · <en>I believe...</en> · <en>Personally,...</en> <en>In my opinion, volleyball is the best sport in the world!</en> 🏐`,
+      `Pra perguntar: <en>What do you think about...?</en> · <en>How do you feel about...?</en> E quando não tem certeza: <en>I'm not sure, but...</en> · <en>It depends.</en>`
+    ],
+    tips: [
+      `Opinião negativa soa melhor assim: <en>I don't think it's a good idea.</en> (e não "I think it isn't...")`,
+      `<en>What do you think of this song?</en> = O que você acha desta música?`,
+      `<en>As far as I know</en> = Até onde eu sei.`
+    ],
+    vocab: [
+      ['I think', 'eu acho'], ['In my opinion', 'na minha opinião'], ['I believe', 'eu acredito'], ['Personally', 'pessoalmente'],
+      ['What do you think about...?', 'O que você acha de...?'], ["I'm not sure", 'não tenho certeza'], ['It depends', 'depende'],
+      ["I don't think", 'acho que não'], ['worth it', 'vale a pena'], ['fair', 'justo'], ['unfair', 'injusto'], ['survey', 'pesquisa']
+    ],
+    dialog: [
+      ['Tom', 'What do you think about the new school rule? No phones at break!', 'O que você acha da nova regra da escola? Sem celular no recreio!'],
+      ['Fer', "Personally, I think it's a good idea. We talk more now.", 'Pessoalmente, acho uma boa ideia. A gente conversa mais agora.'],
+      ['Tom', "Really? In my opinion, it's unfair.", 'Sério? Na minha opinião, é injusto.'],
+      ['Fer', 'Why?', 'Por quê?'],
+      ['Tom', "Because I can't text my mom. I don't think it's necessary.", 'Porque não posso mandar mensagem pra minha mãe. Acho que não é necessário.'],
+      ['Fer', "Hmm, I'm not sure. It depends on the situation.", 'Hmm, não tenho certeza. Depende da situação.']
+    ],
+    reading: {
+      title: 'School survey: Phones at break? 📊',
+      text: `Last month, our school asked 200 students: "Should phones be allowed at break?" 60% said no. Many students wrote that they played more games and talked more with friends. However, 40% said yes. In their opinion, phones are important for emergencies. The principal believes the rule is working, but she says she will listen to everybody's ideas.`,
+      pt: `No mês passado, nossa escola perguntou a 200 alunos: "O celular deveria ser permitido no recreio?" 60% disseram que não. Muitos alunos escreveram que brincavam mais e conversavam mais com os amigos. Porém, 40% disseram que sim. Na opinião deles, o celular é importante pra emergências. A diretora acredita que a regra está funcionando, mas diz que vai ouvir as ideias de todos.`
+    },
+    exercises: [
+      { type: 'mc', q: 'Como pedir a opinião de alguém?', options: ['What do you think about it?', 'What do you think it?', 'How do you think about it?', 'What are you thinking it?'], answer: 'What do you think about it?' },
+      { type: 'mc', q: 'Qual é a opinião negativa mais natural?', options: ["I don't think it's a good idea.", "I think it's not a good idea no.", "I not think it's good.", "I think don't it's good."], answer: "I don't think it's a good idea." },
+      { type: 'mc', q: '"It depends." significa...', options: ['Depende.', 'Não sei.', 'Concordo.', 'É verdade.'], answer: 'Depende.' },
+      { type: 'listen', say: "In my opinion, it's unfair.", options: ["In my opinion, it's unfair.", "In my opinion, it's fair.", "In my opinion, it's funny.", "In your opinion, it's unfair."] },
+      { type: 'fill', before: 'In my', after: ', pizza is better than burgers. 🍕', answers: ['opinion'], hint: 'Na minha opinião, pizza é melhor que hambúrguer.' },
+      { type: 'fill', before: "I'm not", after: ". Maybe you're right. 🤔", answers: ['sure'], hint: 'Não tenho certeza. Talvez você esteja certo.' },
+      { type: 'build', pt: 'O que você acha desta música?', answer: 'What do you think of this song?', extra: ['How', 'does'] },
+      { type: 'read', q: 'What percentage of students said no to phones at break?', options: ['60%', '40%', '100%', '20%'], answer: '60%' },
+      { type: 'read', q: 'Why did some students want phones at break?', options: ['for emergencies', 'to play games', 'to talk to friends', 'to listen to music'], answer: 'for emergencies' },
+      { type: 'speak', text: 'In my opinion, it is a good idea.', pt: 'Na minha opinião, é uma boa ideia.' }
+    ]
+  },
+
+  agree: {
+    title: 'Concordar e discordar', en: 'Agreeing & disagreeing', emoji: '🤝',
+    goal: ['concordar (I agree, Exactly!, Me too)', 'discordar com educação (I see your point, but...)', 'usar Me too e Me neither do jeito certo'],
+    intro: [
+      `Pra concordar: <en>I agree!</en> · <en>Exactly!</en> · <en>You're right.</en> · <en>Me too!</en> / <en>Me neither!</en> (eu também não) 🙌`,
+      `Pra discordar sem brigar: <en>I see your point, but...</en> · <en>I'm not sure about that.</en> · <en>I don't agree, because...</en> Educação é tudo! 😉`
+    ],
+    tips: [
+      `<en>I agree</en> não leva "am": <en>I am agree</en> ❌`,
+      `<en>Me too</en> responde frase positiva (<en>I love pizza! — Me too!</en>). <en>Me neither</en> responde negativa (<en>I don't like spiders. — Me neither!</en>) 🕷️`,
+      `Mais formal: <en>So do I</en> = Me too · <en>Neither do I</en> = Me neither.`
+    ],
+    vocab: [
+      ['I agree', 'eu concordo'], ["I don't agree", 'eu discordo'], ['Exactly!', 'Exatamente!'], ["You're right", 'você está certo'], ['Me too', 'eu também'],
+      ['Me neither', 'eu também não'], ['I see your point', 'entendo seu ponto'], ["That's true", 'é verdade'], ['Not really', 'não muito'],
+      ['Absolutely!', 'Com certeza!'], ['disagree', 'discordar'], ['debate', 'debate']
+    ],
+    dialog: [
+      ['Bia', 'I think summer is the best season!', 'Acho que o verão é a melhor estação!'],
+      ['Fer', 'I agree! Beach, ice cream, no school!', 'Concordo! Praia, sorvete, sem aula!'],
+      ['Tom', 'I see your point, but I prefer winter. I love snow.', 'Entendo, mas eu prefiro o inverno. Amo neve.'],
+      ['Bia', "But there's no snow here!", 'Mas aqui não tem neve!'],
+      ['Tom', "That's true... And I don't like the heat here.", 'É verdade... E eu não gosto do calor daqui.'],
+      ['Fer', 'Me neither, sometimes! But I still love summer.', 'Eu também não, às vezes! Mas continuo amando o verão.']
+    ],
+    reading: {
+      title: 'Debate club: Homework 📝',
+      text: `This week, the debate club talked about homework. Lucas said homework was important because it helps us practice. Many students agreed with him. Bia disagreed. "I see your point, but we already study for six hours at school," she said. In the end, everybody agreed on one thing: homework should be short and useful.`,
+      pt: `Esta semana, o clube de debate falou sobre lição de casa. O Lucas disse que a lição era importante porque ajuda a praticar. Muitos alunos concordaram com ele. A Bia discordou. "Entendo seu ponto, mas a gente já estuda seis horas na escola", ela disse. No fim, todos concordaram numa coisa: a lição deveria ser curta e útil.`
+    },
+    exercises: [
+      { type: 'mc', q: '"I don\'t like Mondays." Você também não gosta. Responda: 😩', options: ['Me neither!', 'Me too!', 'So do I!', 'I agree not!'], answer: 'Me neither!' },
+      { type: 'mc', q: 'Qual frase está certa?', options: ['I agree with you.', 'I am agree with you.', 'I agreeing with you.', 'I do agree to you are.'], answer: 'I agree with you.' },
+      { type: 'mc', q: 'Qual é o jeito educado de discordar?', options: ['I see your point, but I disagree.', 'You are wrong. Stop.', 'No! Never!', "That's stupid."], answer: 'I see your point, but I disagree.' },
+      { type: 'listen', say: 'I see your point, but...', options: ['I see your point, but...', 'I see your phone, but...', 'I see your point, so...', 'You see my point, but...'] },
+      { type: 'fill', before: "You're", after: "! That's exactly what I think. 💯", answers: ['right'], hint: 'Você está certa! É exatamente o que eu acho.' },
+      { type: 'fill', before: '— I love this song! — Me', after: '! 🎶', answers: ['too'], hint: '— Amo essa música! — Eu também!' },
+      { type: 'build', pt: 'Eu não concordo com você.', answer: "I don't agree with you.", extra: ['am', 'to'] },
+      { type: 'read', q: 'Who disagreed with Lucas?', options: ['Bia', 'Fer', 'Tom', 'the teacher'], answer: 'Bia' },
+      { type: 'read', q: 'What did everybody agree on at the end?', options: ['Homework should be short and useful.', 'There should be no homework.', 'School should be six hours.', 'Lucas was wrong.'], answer: 'Homework should be short and useful.' },
+      { type: 'speak', text: 'I agree with you!', pt: 'Eu concordo com você!' }
+    ]
+  },
+
+  debate: {
+    title: 'Argumentando', en: 'Building arguments', emoji: '🧠',
+    goal: ['dar razões e exemplos (because, for example, such as)', 'organizar ideias (firstly, also, finally)', 'mostrar o outro lado (however, on the other hand)'],
+    intro: [
+      `Pra defender uma ideia, organize: <en>Firstly,...</en> (em primeiro lugar) · <en>Also,...</en> (além disso) · <en>Finally,...</en> (por fim). E dê exemplos: <en>for example</en>, <en>such as</en> (como). 🧠`,
+      `Pra mostrar o outro lado: <en>However,...</en> (porém) · <en>On the other hand,...</en> (por outro lado) · <en>although</en> (embora). <en>Video games are fun. However, we shouldn't play all day.</en> 🎮`
+    ],
+    tips: [
+      `<en>because</en> + frase: <en>because it's fun</en> · <en>because of</en> + nome: <en>because of the rain</en>.`,
+      `<en>so</en> = por isso: <en>It's healthy, so we should eat more fruit.</en>`,
+      `Pra concluir: <en>In conclusion,...</en> / <en>To sum up,...</en>`
+    ],
+    vocab: [
+      ['firstly', 'em primeiro lugar'], ['also', 'além disso'], ['finally', 'por fim'], ['for example', 'por exemplo'], ['such as', 'como'],
+      ['however', 'porém'], ['on the other hand', 'por outro lado'], ['although', 'embora'], ['because of', 'por causa de'],
+      ['therefore', 'portanto'], ['In conclusion', 'em conclusão'], ['reason', 'razão / motivo']
+    ],
+    dialog: [
+      ['Teacher', 'Fer, why should students play sports?', 'Fer, por que os alunos deveriam praticar esportes?'],
+      ['Fer', 'Firstly, sports are good for our health.', 'Em primeiro lugar, esportes fazem bem pra saúde.'],
+      ['Fer', 'Also, we make friends. For example, my best friend is on my team!', 'Além disso, fazemos amigos. Por exemplo, minha melhor amiga está no meu time!'],
+      ['Tom', "However, some students don't like sports.", 'Porém, alguns alunos não gostam de esportes.'],
+      ['Fer', "That's true. On the other hand, there are many activities, such as dance or chess!", 'É verdade. Por outro lado, existem muitas atividades, como dança ou xadrez!'],
+      ['Teacher', 'Great arguments, both of you!', 'Ótimos argumentos, vocês dois!']
+    ],
+    reading: {
+      title: 'Essay: Should kids have pets? 🐾',
+      text: `In my opinion, kids should have pets. Firstly, pets teach us responsibility. For example, I feed my cat every morning. Also, pets make us happy when we are sad. However, pets need a lot of time and money. On the other hand, the love they give is worth it. In conclusion, I believe every family should consider having a pet.`,
+      pt: `Na minha opinião, crianças deveriam ter animais de estimação. Em primeiro lugar, os animais nos ensinam responsabilidade. Por exemplo, eu dou comida pro meu gato toda manhã. Além disso, eles nos deixam felizes quando estamos tristes. Porém, animais precisam de muito tempo e dinheiro. Por outro lado, o amor que eles dão vale a pena. Em conclusão, acredito que toda família deveria pensar em ter um animal.`
+    },
+    exercises: [
+      { type: 'mc', q: 'Qual palavra mostra o OUTRO lado de uma ideia?', options: ['however', 'also', 'firstly', 'for example'], answer: 'however' },
+      { type: 'mc', q: 'There are many fruits, ___ mangoes and bananas. 🥭', options: ['such as', 'however', 'because', 'firstly'], answer: 'such as' },
+      { type: 'mc', q: 'We stayed home ___ the rain. 🌧️', options: ['because of', 'because', 'so', 'although'], answer: 'because of' },
+      { type: 'listen', say: "On the other hand, it's expensive.", options: ["On the other hand, it's expensive.", "On the other hand, it's exciting.", "On the one hand, it's expensive.", "On the other hand, it's inexpensive."] },
+      { type: 'fill', before: 'For', after: ', I feed my cat every morning. 🐱', answers: ['example'], hint: 'Por exemplo, eu dou comida pro meu gato toda manhã.' },
+      { type: 'fill', before: 'In', after: ', I believe sports are important.', answers: ['conclusion'], hint: 'Em conclusão, acredito que esportes são importantes.' },
+      { type: 'build', pt: 'Porém, nem todo mundo gosta de esportes.', answer: 'However, not everybody likes sports.', extra: ['like', 'Also'] },
+      { type: 'read', q: 'What does the writer do every morning?', options: ['feeds her cat', 'walks her dog', 'plays volleyball', 'writes essays'], answer: 'feeds her cat' },
+      { type: 'read', q: 'According to the essay, what is a problem with pets?', options: ['They need time and money.', 'They make us sad.', 'They teach responsibility.', "They don't give love."], answer: 'They need time and money.' },
+      { type: 'speak', text: 'Firstly, sports are good for our health.', pt: 'Em primeiro lugar, esportes fazem bem pra saúde.' }
+    ]
+  },
+
+  feelings: {
+    title: 'Sentimentos e reações', en: 'Feelings & reactions', emoji: '😮',
+    goal: ['diferenciar adjetivos com -ed e -ing (bored × boring)', "reagir a notícias (That's amazing! What a pity!)", 'contar como você se sente e por quê'],
+    intro: [
+      `<b>-ed</b> = como você se <b>sente</b>: <en>I'm bored.</en> (estou entediada) 😑 · <b>-ing</b> = como a coisa <b>é</b>: <en>The movie is boring.</en> (o filme é chato)`,
+      `O mesmo vale pra <en>excited / exciting</en>, <en>tired / tiring</en>, <en>interested / interesting</en>, <en>surprised / surprising</en>. Cuidado: <en>I'm boring</en> = eu SOU chata! 😂`
+    ],
+    tips: [
+      `Reações positivas: <en>That's amazing! / Awesome! / Congratulations!</en> 🎉`,
+      `Reações negativas: <en>What a pity! / That's too bad. / Oh no, I'm so sorry!</en> 😢`,
+      `<en>scared</en> (com medo) × <en>scary</en> (assustador): <en>I'm scared because the movie is scary!</en> 👻`
+    ],
+    vocab: [
+      ['bored', 'entediada'], ['boring', 'chato'], ['excited', 'animada'], ['exciting', 'emocionante'], ['tired', 'cansada'], ['tiring', 'cansativo'],
+      ['interested', 'interessada'], ['interesting', 'interessante'], ['scared', 'com medo'], ['scary', 'assustador'],
+      ["That's amazing!", 'Que incrível!'], ['What a pity!', 'Que pena!']
+    ],
+    dialog: [
+      ['Fer', "Guess what? I'm the new team captain!", 'Adivinha? Sou a nova capitã do time!'],
+      ['Bia', "That's amazing! Congratulations! You must be so excited!", 'Que incrível! Parabéns! Você deve estar super animada!'],
+      ['Fer', "I am! But I'm also a bit scared. It's a big responsibility.", 'Estou! Mas também com um pouco de medo. É uma grande responsabilidade.'],
+      ['Bia', "You'll be great. And guess what happened to me? I failed the Math test.", 'Você vai arrasar. E adivinha o que aconteceu comigo? Reprovei na prova de Matemática.'],
+      ['Fer', "Oh no, that's too bad! I can help you study. Math isn't so boring with a friend!", 'Ah não, que pena! Posso te ajudar a estudar. Matemática não é tão chata com uma amiga!']
+    ],
+    reading: {
+      title: "Fer's diary 📔",
+      text: `Dear diary, today was a very exciting day! The coach announced that I'm the new captain. I was so surprised! At first I felt a bit scared, but my friends were amazing. Then the training was really tiring, so now I'm exhausted. Tomorrow I have a boring History test, but I'm not worried. I'm too happy today!`,
+      pt: `Querido diário, hoje foi um dia muito emocionante! A técnica anunciou que eu sou a nova capitã. Fiquei tão surpresa! No começo senti um pouco de medo, mas minhas amigas foram incríveis. Depois o treino foi muito cansativo, então agora estou exausta. Amanhã tenho uma prova chata de História, mas não estou preocupada. Estou feliz demais hoje!`
+    },
+    exercises: [
+      { type: 'mc', q: 'The movie was so long. I was ___. 😑', options: ['bored', 'boring', 'bore', 'boredly'], answer: 'bored' },
+      { type: 'mc', q: 'This book is really ___! 📖', options: ['interesting', 'interested', 'interest', 'interestly'], answer: 'interesting' },
+      { type: 'mc', q: 'Sua amiga perdeu o jogo. Você diz:', options: ["Oh no, that's too bad!", "That's amazing!", 'Congratulations!', 'Awesome!'], answer: "Oh no, that's too bad!" },
+      { type: 'listen', say: "I'm so excited about the trip!", options: ["I'm so excited about the trip!", "I'm so exciting about the trip!", 'I was so excited about the trip!', "I'm so tired after the trip!"] },
+      { type: 'fill', before: 'Horror movies are so', after: "! I can't sleep. 😱", answers: ['scary'], hint: 'Filmes de terror são tão assustadores! Não consigo dormir.' },
+      { type: 'fill', before: "You won? That's", after: '! 🎉', answers: ['amazing', 'awesome', 'great'], hint: 'Você ganhou? Que incrível!' },
+      { type: 'build', pt: 'Eu estou cansada porque o treino foi cansativo.', answer: 'I am tired because practice was tiring.', extra: ['bored', 'is'] },
+      { type: 'read', q: 'How did Fer feel when the coach made the announcement?', options: ['surprised', 'bored', 'angry', 'worried'], answer: 'surprised' },
+      { type: 'read', q: 'Why is Fer exhausted?', options: ['The training was tiring.', 'The History test was long.', 'She was scared.', "She didn't sleep."], answer: 'The training was tiring.' },
+      { type: 'speak', text: "That's amazing! Congratulations!", pt: 'Que incrível! Parabéns!' }
+    ]
+  },
+
+  /* ---------------- MÓDULO 6 · Inglês da vida real ---------------- */
+  messages: {
+    title: 'Mensagens e redes sociais', en: 'Messages & social media', emoji: '📱',
+    goal: ['entender abreviações comuns (BTW, LOL, IDK...)', 'escrever mensagens informais pra amigos', 'ler um chat em grupo e entender o combinado'],
+    intro: [
+      `Nas mensagens, o inglês fica bem informal: <en>BTW</en> (by the way = aliás), <en>LOL</en> (laughing out loud = kkkk), <en>IDK</en> (I don't know), <en>OMG</en>, <en>BRB</en> (be right back = já volto), <en>TBH</en> (to be honest = sinceramente). 📱`,
+      `Também aparecem: <en>u</en> (you), <en>gonna</en> (going to), <en>wanna</en> (want to), <en>thx</en> (thanks). Use com amigos, nunca num e-mail pra professora! 😅`
+    ],
+    tips: [
+      `<en>DM</en> = mensagem direta · <en>post</en> = publicação · <en>follow</en> = seguir.`,
+      `<en>Can't wait!</en> = Mal posso esperar! 🤩`,
+      `Segurança na internet: <en>Don't share your password!</en> 🔒`
+    ],
+    vocab: [
+      ['BTW', 'aliás', 'by the way'], ['LOL', 'kkkk / rindo alto', 'laughing out loud'], ['IDK', 'não sei', "I don't know"], ['BRB', 'já volto', 'be right back'],
+      ['TBH', 'sinceramente', 'to be honest'], ['OMG', 'meu Deus', 'oh my god'], ['gonna', 'vai (going to)'], ['wanna', 'quer (want to)'],
+      ['DM', 'mensagem direta', 'direct message'], ["Can't wait!", 'Mal posso esperar!'], ['follow', 'seguir'], ['share', 'compartilhar']
+    ],
+    dialog: [
+      ['Bia', "OMG did you see Tom's new post? LOL", 'Meu Deus, você viu o post novo do Tom? kkkk'],
+      ['Fer', 'Not yet! Be right back, gonna check it.', 'Ainda não! Já volto, vou olhar.'],
+      ['Fer', 'Hahaha his dog is wearing sunglasses!', 'Hahaha o cachorro dele está de óculos escuros!'],
+      ['Bia', 'To be honest, it\'s the best post ever. By the way, wanna go to the mall tomorrow?', 'Sinceramente, é o melhor post de todos. Aliás, quer ir ao shopping amanhã?'],
+      ['Fer', "Yes! Can't wait!", 'Sim! Mal posso esperar!']
+    ],
+    reading: {
+      title: 'Group chat: Birthday surprise 🎂',
+      text: `Bia: Hey guys! Tom's birthday is on Saturday. Wanna plan a surprise party?\nFer: OMG yes!! Where?\nBia: My house at 4 p.m. Don't tell him!!\nYuki: I can bake a cake.\nFer: Awesome! I'll bring the balloons.\nBia: Perfect! BTW his mom will bring him at 4:30, so be there early!`,
+      pt: `Bia: Oi, gente! O aniversário do Tom é no sábado. Querem planejar uma festa surpresa?\nFer: Meu Deus, sim!! Onde?\nBia: Na minha casa às 16h. Não contem pra ele!!\nYuki: Eu posso fazer um bolo.\nFer: Demais! Eu levo os balões.\nBia: Perfeito! Aliás, a mãe dele vai trazer ele às 16h30, então cheguem cedo!`
+    },
+    exercises: [
+      { type: 'mc', q: 'O que significa "IDK"?', options: ["I don't know", 'I do know', "I don't kiss", "It's done, OK"], answer: "I don't know" },
+      { type: 'mc', q: '"BRB" numa mensagem quer dizer...', options: ['já volto', 'boa noite', 'sinceramente', 'kkkk'], answer: 'já volto' },
+      { type: 'mc', q: 'Qual mensagem é adequada pra mandar pra professora?', options: ['Dear Ms. Silva, could you send me the homework, please?', 'hey wanna send me the homework? thx', 'OMG homework?? LOL', 'u gonna send the hw?'], answer: 'Dear Ms. Silva, could you send me the homework, please?' },
+      { type: 'listen', say: "I can't wait to see you!", options: ["I can't wait to see you!", "I can't wait to see it!", 'I can wait to see you!', "I can't wait for you!"] },
+      { type: 'fill', before: 'TBH means "to be', after: '".', answers: ['honest'], hint: 'TBH = sinceramente.' },
+      { type: 'fill', before: "Don't", after: 'your password with anyone! 🔒', answers: ['share'], hint: 'Não compartilhe sua senha com ninguém!' },
+      { type: 'build', pt: 'Aliás, você quer ir ao cinema?', answer: 'BTW, do you want to go to the movies?', extra: ['LOL', 'does'] },
+      { type: 'read', q: 'Who is going to bake the cake?', options: ['Yuki', 'Fer', 'Bia', "Tom's mom"], answer: 'Yuki' },
+      { type: 'read', q: 'Why should everybody arrive before 4:30?', options: ['Because Tom arrives at 4:30.', 'Because the cake will be ready.', 'Because the party ends at 4:30.', 'Because Bia has to leave.'], answer: 'Because Tom arrives at 4:30.' },
+      { type: 'speak', text: "I can't wait to see you!", pt: 'Mal posso esperar pra te ver!' }
+    ]
+  },
+
+  news: {
+    title: 'Notícias para jovens', en: 'News for teens', emoji: '📰',
+    goal: ['entender manchetes em inglês', 'achar as informações principais de uma notícia', 'contar uma notícia com suas palavras'],
+    intro: [
+      `Manchetes (<en>headlines</en>) têm um estilo próprio: sem artigos e com verbos no presente: <en>Girl Saves Dog From River</en> = Menina salva cachorro do rio. 📰`,
+      `Pra entender uma notícia, procure as respostas de <en>Who? What? Where? When? Why?</en> Elas geralmente estão no primeiro parágrafo!`
+    ],
+    tips: [
+      `Em manchete, <en>to</en> + verbo = futuro: <en>School To Open New Library</en> = Escola vai abrir nova biblioteca.`,
+      `Particípio sozinho = passiva: <en>Dog Found In Park</en> = Cachorro (foi) encontrado no parque.`,
+      `Pra contar uma notícia: <en>Did you hear that...?</en> · <en>I read that...</en>`
+    ],
+    vocab: [
+      ['headline', 'manchete'], ['news', 'notícias'], ['article', 'matéria / artigo'], ['reporter', 'repórter'], ['record', 'recorde'],
+      ['scientists', 'cientistas'], ['discover', 'descobrir'], ['environment', 'meio ambiente'], ['rescue', 'resgatar'],
+      ['clean-up', 'mutirão de limpeza'], ['Did you hear...?', 'Você ficou sabendo...?'], ['according to', 'de acordo com']
+    ],
+    dialog: [
+      ['Tom', 'Did you hear the news? A Brazilian girl broke a world record!', 'Você ficou sabendo? Uma menina brasileira quebrou um recorde mundial!'],
+      ['Fer', 'Really? What record?', 'Sério? Que recorde?'],
+      ['Tom', 'She did 300 volleyball serves in ten minutes!', 'Ela fez 300 saques de vôlei em dez minutos!'],
+      ['Fer', 'Wow! Where did you read that?', 'Uau! Onde você leu isso?'],
+      ['Tom', "On a news site for kids. According to the article, she's only fourteen!", 'Num site de notícias pra crianças. De acordo com a matéria, ela só tem catorze anos!'],
+      ['Fer', "Amazing! She's my new hero!", 'Incrível! Ela é minha nova heroína!']
+    ],
+    reading: {
+      title: 'Students Clean Up Beach 🌊',
+      text: `More than 100 students from Sunny Hill School cleaned up Paradise Beach last Saturday. The students collected 300 kilos of plastic and garbage in just four hours. "We wanted to protect the sea turtles," said Fer, 12, one of the organizers. According to the city, the beach is now cleaner than ever. The school is planning another clean-up in December.`,
+      pt: `Mais de 100 alunos da Escola Sunny Hill limparam a Praia Paraíso no último sábado. Os alunos recolheram 300 quilos de plástico e lixo em apenas quatro horas. "Queríamos proteger as tartarugas marinhas", disse Fer, 12 anos, uma das organizadoras. De acordo com a prefeitura, a praia está mais limpa do que nunca. A escola está planejando outro mutirão em dezembro.`
+    },
+    exercises: [
+      { type: 'mc', q: 'A manchete "Dog Found In Park" significa...', options: ['Cachorro foi encontrado no parque.', 'Cachorro encontra parque.', 'Cachorro vai ao parque.', 'Cachorro perdeu o parque.'], answer: 'Cachorro foi encontrado no parque.' },
+      { type: 'mc', q: '"School To Open New Library" fala de algo...', options: ['no futuro', 'no passado', 'que nunca vai acontecer', 'que acontece todo dia'], answer: 'no futuro' },
+      { type: 'mc', q: 'Quais perguntas uma notícia responde?', options: ['Who, What, Where, When, Why', 'Yes, No, Maybe', 'How much, How many', 'Do, Does, Did'], answer: 'Who, What, Where, When, Why' },
+      { type: 'listen', say: 'Did you hear the news?', options: ['Did you hear the news?', 'Did you read the news?', 'Did you hear the noise?', 'Do you hear the news?'] },
+      { type: 'fill', before: '', after: 'to the article, she is only fourteen.', answers: ['According'], hint: 'De acordo com a matéria, ela só tem catorze anos.' },
+      { type: 'fill', before: 'Scientists have', after: 'a new species of frog. 🐸', answers: ['discovered', 'found'], hint: 'Cientistas descobriram uma nova espécie de sapo.' },
+      { type: 'build', pt: 'Eu li que a escola vai abrir uma biblioteca.', answer: 'I read that the school will open a library.', extra: ['would', 'opened'] },
+      { type: 'read', q: 'How much garbage did the students collect?', options: ['300 kilos', '100 kilos', 'four kilos', '12 kilos'], answer: '300 kilos' },
+      { type: 'read', q: 'Why did they clean the beach?', options: ['to protect the sea turtles', 'to break a record', 'to win a prize', 'because the city asked them'], answer: 'to protect the sea turtles' },
+      { type: 'speak', text: 'Did you hear the news?', pt: 'Você ficou sabendo da notícia?' }
+    ]
+  },
+
+  stories2: {
+    title: 'Lendo histórias', en: 'Reading stories (past continuous)', emoji: '🕯️',
+    goal: ['usar o past continuous (was / were + -ing) pra montar o cenário', 'contar uma interrupção com when e while', 'ler e entender uma história curta'],
+    intro: [
+      `Toda boa história começa com um cenário: o <b>past continuous</b> (<en>was / were</en> + -ing) mostra o que <b>estava acontecendo</b>: <en>It was raining and the wind was blowing...</en> 🌧️`,
+      `Aí vem a ação que interrompe, no passado simples: <en>I was walking home when I saw a strange light.</en> 👀 Pra duas ações ao mesmo tempo, use <en>while</en>: <en>While I was reading, my brother was playing.</en>`
+    ],
+    tips: [
+      `<en>when</en> + passado simples (ação curta) · <en>while</en> + past continuous (ação longa).`,
+      `Pra criar suspense: <en>Suddenly...</en> · <en>At that moment...</en> · <en>Nobody knew that...</en> 😱`,
+      `Fim de história: <en>In the end...</en> · <en>...and they lived happily ever after.</en> ✨`
+    ],
+    vocab: [
+      ['was walking', 'estava andando'], ['were playing', 'estavam jogando'], ['while', 'enquanto'], ['when', 'quando'], ['suddenly', 'de repente'],
+      ['at that moment', 'naquele momento'], ['noise', 'barulho'], ['strange', 'estranho'], ['dark', 'escuro'], ['flashlight', 'lanterna'],
+      ['in the end', 'no fim'], ['mystery', 'mistério']
+    ],
+    dialog: [
+      ['Bia', 'Tell me the story again! What happened at camp?', 'Me conta a história de novo! O que aconteceu no acampamento?'],
+      ['Fer', 'OK. It was midnight. Everybody was sleeping and it was raining.', 'Tá. Era meia-noite. Todo mundo estava dormindo e estava chovendo.'],
+      ['Fer', 'I was reading with my flashlight when I heard a strange noise.', 'Eu estava lendo com a lanterna quando ouvi um barulho estranho.'],
+      ['Bia', 'Oh no! What was it?', 'Ah não! O que era?'],
+      ['Fer', 'I opened the tent and... a little raccoon was eating our cookies!', 'Abri a barraca e... um guaxinim pequeno estava comendo nossos biscoitos!'],
+      ['Bia', 'Hahaha! The scariest story ever!', 'Hahaha! A história mais assustadora de todas!']
+    ],
+    reading: {
+      title: 'The Missing Trophy 🏆',
+      text: `It was the night before the final game. The team was having dinner at the hotel while the coach was talking on the phone. Suddenly, the lights went out. When they came back, the trophy wasn't on the table anymore! Everybody was looking for it when Fer noticed something under the curtain. It was Thor, the team dog, sleeping next to the trophy. In the end, everybody laughed, and the next day the team won the final!`,
+      pt: `Era a noite antes do jogo final. O time estava jantando no hotel enquanto a técnica falava ao telefone. De repente, as luzes se apagaram. Quando voltaram, o troféu não estava mais na mesa! Todo mundo estava procurando quando a Fer notou algo embaixo da cortina. Era o Thor, o cachorro do time, dormindo ao lado do troféu. No fim, todos riram, e no dia seguinte o time ganhou a final!`
+    },
+    exercises: [
+      { type: 'mc', q: 'I ___ TV when the phone rang. 📺', options: ['was watching', 'watched was', 'am watching', 'were watching'], answer: 'was watching' },
+      { type: 'mc', q: 'While we ___ volleyball, it started to rain. 🌧️', options: ['were playing', 'was playing', 'are playing', 'played were'], answer: 'were playing' },
+      { type: 'mc', q: 'Qual palavra combina com uma ação longa (de fundo)?', options: ['while', 'suddenly', 'yesterday', 'ago'], answer: 'while' },
+      { type: 'listen', say: 'I was walking home when I saw her.', options: ['I was walking home when I saw her.', 'I was walking home when I saw it.', 'I walked home when I saw her.', 'I was working at home when I saw her.'] },
+      { type: 'fill', before: 'It was dark and the wind was', after: '... 🌬️', answers: ['blowing'], hint: 'Estava escuro e o vento estava soprando... (blow)' },
+      { type: 'fill', before: 'They were sleeping', after: 'the alarm rang. ⏰', answers: ['when'], hint: 'Eles estavam dormindo quando o alarme tocou.' },
+      { type: 'build', pt: 'Eu estava lendo quando ouvi um barulho.', answer: 'I was reading when I heard a noise.', extra: ['while', 'hear'] },
+      { type: 'read', q: 'What was the coach doing when the lights went out?', options: ['talking on the phone', 'having dinner', 'sleeping', 'playing volleyball'], answer: 'talking on the phone' },
+      { type: 'read', q: 'Who "took" the trophy?', options: ['Thor, the team dog', 'Fer', 'the coach', 'another team'], answer: 'Thor, the team dog' },
+      { type: 'speak', text: 'I was reading when I heard a noise.', pt: 'Eu estava lendo quando ouvi um barulho.' }
+    ]
+  },
+
+  reallife: {
+    title: 'Conversas da vida real', en: 'Real-life conversations', emoji: '🩺',
+    goal: ['explicar ao médico o que você está sentindo', 'fazer e atender uma ligação telefônica', 'reclamar e resolver um problema com educação'],
+    intro: [
+      `No médico: <en>What's the matter?</en> (o que você tem?) → <en>I have a headache.</en> 🤕 · <en>I've had a sore throat since Monday.</en> · <en>I feel sick.</en>`,
+      `Ao telefone: <en>Hello, this is Fer. Can I speak to Bia, please?</en> 📞 · <en>Hold on, please.</en> (aguarde) · <en>Can I take a message?</en> E pra resolver um problema: <en>Excuse me, there's a problem with my order.</en>`
+    ],
+    tips: [
+      `Dores com <en>-ache</en>: <en>headache</en> (cabeça), <en>stomachache</en> (barriga), <en>toothache</en> (dente), <en>earache</en> (ouvido).`,
+      `<en>sore throat</en> = dor de garganta · <en>fever</en> = febre · <en>cold</en> = resfriado.`,
+      `Reclamação educada começa com <en>I'm afraid...</en> (receio que...): <en>I'm afraid this is the wrong size.</en>`
+    ],
+    vocab: [
+      ["What's the matter?", 'O que você tem?'], ['headache', 'dor de cabeça'], ['stomachache', 'dor de barriga'], ['sore throat', 'dor de garganta'],
+      ['fever', 'febre'], ['cold', 'resfriado'], ['I feel sick', 'estou passando mal'], ['Get well soon!', 'Melhoras!'], ['This is...', 'Aqui é... (telefone)'],
+      ['Hold on, please.', 'Aguarde, por favor.'], ['Can I take a message?', 'Quer deixar recado?'], ["I'm afraid...", 'Receio que...']
+    ],
+    dialog: [
+      ['Doctor', "Hi, Fernanda. What's the matter?", 'Oi, Fernanda. O que você tem?'],
+      ['Fer', 'I have a sore throat and a headache.', 'Estou com dor de garganta e dor de cabeça.'],
+      ['Doctor', 'How long have you felt like this?', 'Há quanto tempo você está assim?'],
+      ['Fer', 'Since Monday. And I had a fever last night.', 'Desde segunda. E tive febre ontem à noite.'],
+      ['Doctor', "It's just a cold. You should rest and drink lots of water.", 'É só um resfriado. Você deveria descansar e beber bastante água.'],
+      ['Fer', 'Can I play volleyball on Saturday?', 'Posso jogar vôlei no sábado?'],
+      ['Doctor', 'If you feel better, yes! Get well soon!', 'Se você melhorar, sim! Melhoras!']
+    ],
+    reading: {
+      title: 'A phone message 📝',
+      text: `Message for: Fer\nFrom: Coach Carla\nTime: 3:15 p.m.\nCoach Carla called while you were at the doctor. She hopes you feel better soon! She said practice on Thursday is cancelled because the gym is being painted. The game on Saturday is still on, but it will start at 10, not at 9. Please call her back before Friday.`,
+      pt: `Recado para: Fer\nDe: Técnica Carla\nHorário: 15h15\nA técnica Carla ligou enquanto você estava no médico. Ela espera que você melhore logo! Ela disse que o treino de quinta está cancelado porque o ginásio está sendo pintado. O jogo de sábado continua, mas vai começar às 10, não às 9. Por favor, ligue de volta antes de sexta.`
+    },
+    exercises: [
+      { type: 'mc', q: 'O médico pergunta "What\'s the matter?". Ele quer saber...', options: ['o que você está sentindo', 'que horas são', 'qual é o seu nome', 'onde você mora'], answer: 'o que você está sentindo' },
+      { type: 'mc', q: 'Como se diz "dor de dente"? 🦷', options: ['toothache', 'teethache', 'tooth pain ache', 'dentache'], answer: 'toothache' },
+      { type: 'mc', q: 'Ao telefone, você quer falar com a Bia: 📞', options: ['Can I speak to Bia, please?', 'Are you Bia, please?', 'Give me Bia!', 'I am Bia speaking to?'], answer: 'Can I speak to Bia, please?' },
+      { type: 'listen', say: "I've had a headache since Monday.", options: ["I've had a headache since Monday.", 'I had a headache on Monday.', "I've had a stomachache since Monday.", "I've had a headache since Sunday."] },
+      { type: 'fill', before: 'Hold', after: ", please. I'll get her. 📞", answers: ['on'], hint: 'Aguarde, por favor. Vou chamar ela.' },
+      { type: 'fill', before: "I'm", after: 'this shirt is the wrong size. 👕', answers: ['afraid'], hint: 'Receio que esta camisa esteja no tamanho errado.' },
+      { type: 'build', pt: 'Estou com dor de garganta.', answer: 'I have a sore throat.', extra: ['am', 'throats'] },
+      { type: 'read', q: 'Why is practice on Thursday cancelled?', options: ['The gym is being painted.', 'The coach is sick.', 'Fer is at the doctor.', 'There is a game.'], answer: 'The gym is being painted.' },
+      { type: 'read', q: 'What time will the game start on Saturday?', options: ['at 10', 'at 9', 'at 3:15', 'at noon'], answer: 'at 10' },
+      { type: 'speak', text: 'I have a headache and a fever.', pt: 'Estou com dor de cabeça e febre.' }
+    ]
+  }
+});
+
 const soon = (id, title, emoji, sub) => ({ id, title, emoji, sub, soon: true });
 
 const LEVELS = [
@@ -2186,15 +3275,51 @@ const LEVELS = [
     ]
   },
   {
-    id: 'avancado', name: 'Avançado', emoji: '🏆', sub: 'Conversar como gente grande', soon: true,
+    id: 'avancado', name: 'Avançado', emoji: '🏆', sub: 'Nível B1 · conversar, opinar e entender textos', gated: true,
     c1: '#14b8a6', c2: '#22c55e', cd: '#0e9384', soft: '#dbf8f2',
     modules: [
-      { title: 'Módulo 1 · Experiências', desc: 'O que você já fez na vida', lessons: [
-        soon('a-perfect', 'Present perfect', '✈️', 'Have you ever...?'), soon('a-since', 'For / Since', '⏳', 'Há quanto tempo?') ] },
-      { title: 'Módulo 2 · E se...?', desc: 'Imaginar, aconselhar e dar opinião', lessons: [
-        soon('a-cond', 'Condicionais', '🔮', 'If I were...'), soon('a-modals', 'Should / Must / Might', '💡', 'Conselhos e regras'), soon('a-opinion', 'Dando opinião', '🗣️', 'I think that...') ] },
-      { title: 'Módulo 3 · Inglês da vida real', desc: 'Músicas, séries e internet', lessons: [
-        soon('a-phrasal', 'Phrasal verbs', '🧩', 'give up, find out...'), soon('a-slang', 'Gírias e expressões', '😎', 'No way! / Same!'), soon('a-songs', 'Inglês nas músicas', '🎧', 'Entendendo letras') ] }
+      { title: 'Módulo 1 · Experiências de vida', desc: 'Present perfect', lessons: ['pperfect', 'ppexperience', 'ppjust', 'ppfor'],
+        review: [
+          `Present perfect: <en>have / has</en> + particípio: <en>I've finished. She has gone.</en>`,
+          `Experiências: <en>Have you ever...? I've never... I've been there twice.</en>`,
+          `<en>just</en> (acabou de), <en>already</en> (já) e <en>yet</en> (no fim, em perguntas e negativas).`,
+          `<en>for</en> + período, <en>since</en> + início: <en>I've lived here since 2020.</en> Com tempo definido → passado simples.`
+        ] },
+      { title: 'Módulo 2 · Conselhos, regras e possibilidades', desc: 'Modais: can, could, should, must, might', lessons: ['could', 'should', 'must', 'might'],
+        review: [
+          `<en>could</en> = passado de can e pedido educado: <en>Could you help me?</en>`,
+          `<en>should / shouldn't</en> = conselho. <en>If I were you, I'd...</en>`,
+          `<en>must / have to</en> = obrigação. <en>mustn't</en> = proibido × <en>don't have to</en> = não precisa.`,
+          `<en>might / may</en> = talvez. Escala: <en>definitely → probably → might</en>.`
+        ] },
+      { title: 'Módulo 3 · E se...?', desc: 'Condicionais: zero, first e second', lessons: ['zerocond', 'firstcond', 'secondcond', 'wishes'],
+        review: [
+          `Zero: <en>If</en> + presente, presente (fatos): <en>If you heat ice, it melts.</en>`,
+          `First: <en>If</en> + presente, <en>will</en> (possível): <en>If it rains, we'll stay home.</en>`,
+          `Second: <en>If</en> + passado, <en>would</en> (imaginário): <en>If I were rich, I'd travel.</en>`,
+          `<en>I wish</en> + passado (desejo irreal) × <en>I hope</en> (esperança real).`
+        ] },
+      { title: 'Módulo 4 · Quem fez e quem disse', desc: 'Voz passiva e discurso indireto', lessons: ['passivepres', 'passivepast', 'reported', 'reportedq'],
+        review: [
+          `Passiva no presente: <en>is / are</en> + particípio: <en>It's made in Brazil.</en>`,
+          `Passiva no passado: <en>was / were</en> + particípio, com <en>by</en>: <en>It was painted by Leonardo.</en>`,
+          `Discurso indireto: <en>She said (that) she was tired.</en> <en>told</en> precisa de pessoa: <en>He told me...</en>`,
+          `Perguntas e pedidos: <en>She asked if I was ready.</en> · <en>Mom told me not to be late.</en>`
+        ] },
+      { title: 'Módulo 5 · Minha opinião', desc: 'Opinar, concordar e discordar', lessons: ['opinions', 'agree', 'debate', 'feelings'],
+        review: [
+          `Opinião: <en>I think, In my opinion, I believe, Personally</en>. Dúvida: <en>I'm not sure. It depends.</en>`,
+          `Concordar: <en>I agree, Exactly, Me too / Me neither</en>. Discordar: <en>I see your point, but...</en>`,
+          `Argumentar: <en>Firstly, Also, For example, However, On the other hand, In conclusion</en>.`,
+          `<en>-ed</en> = sentimento (<en>bored</en>) × <en>-ing</en> = característica (<en>boring</en>). Reações: <en>That's amazing! What a pity!</en>`
+        ] },
+      { title: 'Módulo 6 · Inglês da vida real', desc: 'Mensagens, notícias, histórias e conversas', lessons: ['messages', 'news', 'stories2', 'reallife'],
+        review: [
+          `Mensagens: <en>BTW, LOL, IDK, BRB, TBH, gonna, wanna</en> (só com amigos!).`,
+          `Notícias: manchetes sem artigos; procure <en>Who? What? Where? When? Why?</en>`,
+          `Histórias: <en>was / were + -ing</en> (cenário) + passado simples (ação): <en>I was reading when I heard a noise.</en>`,
+          `Vida real: <en>What's the matter? I have a headache. Can I speak to...? Hold on, please.</en>`
+        ] }
     ]
   }
 ];
@@ -2218,6 +3343,8 @@ const ACHIEVEMENTS = [
   { id: 'a2', icon: '🗺️', name: 'Nível A2', desc: 'Passar nas 6 provas do Intermediário', test: s => testsPassed(LEVELS[1], s) === LEVELS[1].modules.length },
   { id: 'allgold', icon: '👑', name: 'Chuva de ouro', desc: '3 estrelas em todo o Iniciante', test: s => levelLessons(LEVELS[0]).every(id => (s.lessons[id] || {}).stars === 3) },
   { id: 'inter', icon: '🎓', name: 'Intermediária completa', desc: 'Todas as lições do Intermediário', test: s => levelDone(s, LEVELS[1]) === levelTotal(LEVELS[1]) },
+  { id: 'b1', icon: '🦉', name: 'Nível B1', desc: 'Passar nas 6 provas do Avançado', test: s => testsPassed(LEVELS[2], s) === LEVELS[2].modules.length },
+  { id: 'graduate', icon: '📜', name: 'Formada!', desc: 'Passar na prova final do curso', test: s => !!(s.final && s.final.passed) },
   { id: 'comeback', icon: '💪', name: 'Não desisto!', desc: 'Refazer uma lição', test: s => Object.values(s.lessons).some(l => l.attempts >= 2) }
 ];
 
@@ -2238,7 +3365,7 @@ const TIPS = [
    ESTADO E ARMAZENAMENTO
    ========================================================= */
 const KEY = 'inglesFernanda.v1';
-const freshState = () => ({ lessons: {}, mods: {}, mistakes: {}, correct: 0, answered: 0, streak: 0, bestStreak: 0, listens: 0, spoken: 0, fixed: 0, achievements: {} });
+const freshState = () => ({ lessons: {}, mods: {}, mistakes: {}, correct: 0, answered: 0, streak: 0, bestStreak: 0, listens: 0, spoken: 0, fixed: 0, achievements: {}, final: null, name: 'Fernanda' });
 let S = load();
 function load() {
   try {
@@ -2431,6 +3558,8 @@ function render() {
     return h[0] === 'review' ? startReview(lv, mi) : startTest(lv, mi);
   }
   if (h[0] === 'mistakes') return renderMistakes();
+  if (h[0] === 'final') return startFinal();
+  if (h[0] === 'certificate') return renderCertificate();
   if (h[0] === 'medals') return renderMedals();
   renderHome();
 }
@@ -2475,6 +3604,7 @@ function renderHome() {
         </div>
       </button>`;
     }).join('')}</div>
+    ${S.final && S.final.passed ? '<button class="btn cert-btn" id="toCert">📜 Meu certificado de conclusão</button>' : ''}
     <div class="home-btns">
       <button class="btn" id="toMistakes">🔁 Revisar erros ${nMist ? `<span class="count">${nMist}</span>` : ''}</button>
       <button class="btn" id="toMedals">🏅 Medalhas</button>
@@ -2484,6 +3614,7 @@ function renderHome() {
   app.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => go('#/level/' + b.dataset.lv));
   $('#toMedals').onclick = () => go('#/medals');
   $('#toMistakes').onclick = () => go('#/mistakes');
+  if ($('#toCert')) $('#toCert').onclick = () => go('#/certificate');
 }
 
 /* =========================================================
@@ -2540,6 +3671,7 @@ function renderLevel(lv) {
       }
       return html + '</div>';
     }).join('')}
+    ${lv.id === 'avancado' ? finalBlock() : ''}
   </div>`;
   $('#back').onclick = () => go('#/');
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
@@ -2550,6 +3682,7 @@ function renderLevel(lv) {
    ========================================================= */
 function prep(ex, ref) {
   let it = Object.assign({}, ex, { ref });
+  if (ex.type === 'read') it = { type: 'mc', reading: LESSONS[String(ref).split(':')[0]].reading, q: ex.q, options: ex.options, answer: ex.answer, ref };
   if (ex.type === 'listen') it = { type: 'mc', listen: true, audio: ex.say, q: 'Toque no 🔊 e escolha o que você ouviu:', options: ex.options, answer: ex.say, ref };
   if (it.options) it.options = shuffle(it.options);
   return it;
@@ -2610,6 +3743,7 @@ function renderLearn() {
         <div class="bub"><small>${esc(who)}</small><div class="den">${esc(en)}</div><div class="dpt">${esc(pt)}</div></div>
         <button class="spk-mini" data-k="${k}" aria-label="Ouvir fala">🔊</button></div>`).join('')}</div>
     </div>` : ''}
+    ${lesson.reading ? readingCard(lesson.reading, false) : ''}
     <div class="row-btns"><button class="btn primary" id="practice">Bora praticar! 🚀</button></div>
   </div>`;
   $('#back').onclick = () => go(L.back);
@@ -2632,6 +3766,14 @@ function renderLearn() {
       mark(+b.dataset.k); speak(en, false, (CAST[who] || {}).p);
       setTimeout(() => mark(-1), 1500);
     });
+  }
+  if (lesson.reading) {
+    $('#rdPlay').onclick = () => speak(readText(lesson.reading));
+    $('#rdTr').onclick = () => {
+      const on = app.querySelector('.reading').classList.toggle('show-pt');
+      $('#rdTr').classList.toggle('on', on);
+      $('#rdTr').textContent = on ? '🙈 Esconder' : '👀 Tradução';
+    };
   }
   $('#practice').onclick = () => { if (TTS) speechSynthesis.cancel(); window.scrollTo(0, 0); renderExercise(); };
 }
@@ -2679,6 +3821,7 @@ function sessTag() {
   const n = L.items.length;
   if (L.kind === 'test') return `<div class="sess-tag">📝 Prova · Módulo ${L.mi + 1} · questão ${L.i + 1} de ${n}</div>`;
   if (L.kind === 'review') return `<div class="sess-tag">📚 Revisão · Módulo ${L.mi + 1}</div>`;
+  if (L.kind === 'final') return `<div class="sess-tag">🎓 Prova final · questão ${L.i + 1} de ${n}</div>`;
   if (L.kind === 'mistakes') return `<div class="sess-tag">🔁 Revisando erros · ${L.i + 1} de ${n}</div>`;
   return '';
 }
@@ -2688,7 +3831,8 @@ function renderExercise() {
   L.checked = false; L.sel = null; L.tries = 0;
   let body = '';
   if (ex.type === 'mc') {
-    body = `<div class="q-type">${ex.listen ? '🎧 O que você ouviu?' : ex.audio ? '🎧 Ouça com atenção' : 'Escolha a resposta certa'}</div>
+    body = `<div class="q-type">${ex.reading ? '📖 Leia e responda' : ex.listen ? '🎧 O que você ouviu?' : ex.audio ? '🎧 Ouça com atenção' : 'Escolha a resposta certa'}</div>
+      ${ex.reading ? readingCard(ex.reading, true) : ''}
       ${ex.audio ? `<div class="listen-big"><button id="play" aria-label="Ouvir">🔊</button><button class="slow" id="playSlow" aria-label="Ouvir devagar">🐢</button></div>` : ''}
       <div class="q">${esc(ex.q)}</div>
       <div class="opts">${ex.options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
@@ -2725,6 +3869,7 @@ function renderExercise() {
   if (ex.type === 'speak') return setupSpeak(ex);
   $('#check').onclick = check;
   if (ex.type === 'mc') {
+    if (ex.reading) $('#rdPlay').onclick = () => speak(readText(ex.reading));
     if (ex.audio) {
       $('#play').onclick = () => speak(ex.audio);
       $('#playSlow').onclick = () => speak(ex.audio, true);
@@ -2940,7 +4085,7 @@ function next() {
 function finish() {
   const answered = L.items.length - L.skipped;
   const pct = answered ? L.correct / answered : 1;
-  ({ lesson: finishLesson, review: finishReview, test: finishTest, mistakes: finishMistakes })[L.kind](pct, answered);
+  ({ lesson: finishLesson, review: finishReview, test: finishTest, mistakes: finishMistakes, final: finishFinal })[L.kind](pct, answered);
 }
 const statRow = (answered, pct) => `<div class="res-stats">
     <div class="stat"><b>${L.correct}/${answered}</b><span>acertos</span></div>
@@ -3039,6 +4184,7 @@ function finishTest(pct, answered) {
     ${achHTML(newAch)}
     <div class="row-btns">
       ${passed && !last ? `<button class="btn primary" id="nextMod">Começar o Módulo ${mi + 2} 🚀</button>` : ''}
+      ${passed && last && lv.id === 'avancado' ? `<button class="btn primary" id="toFinal">🎓 Ir para a prova final do curso</button>` : ''}
       ${!passed && nMist ? `<button class="btn primary" id="toMist">🔁 Revisar erros (${nMist})</button>` : ''}
       ${!passed ? `<button class="btn" id="retry">📝 Tentar a prova de novo</button>` : ''}
       <button class="btn ghost" id="toLevel">Voltar ao nível ${lv.name}</button>
@@ -3049,6 +4195,7 @@ function finishTest(pct, answered) {
     nextMod: () => go('#/lesson/' + lv.modules[mi + 1].lessons[0]),
     toMist: () => go('#/mistakes'),
     retry: () => { startTest(lv, mi); },
+    toFinal: () => go('#/final'),
     toLevel: () => go('#/level/' + lv.id)
   });
 }
@@ -3116,6 +4263,7 @@ function renderMedals() {
         const r = modRec(lv, mi);
         return `<div class="badge ${r.passed ? '' : 'off'}"><div class="bi">🏆</div><b>Módulo ${mi + 1}</b><span>${r.passed ? `nota ${r.best}%` : r.attempts ? `melhor: ${r.best}%` : 'a conquistar'}</span></div>`;
       }).join('')}</div>` : ''}`).join('')}
+    ${S.final && S.final.passed ? '<button class="btn cert-btn" id="toCert" style="margin-top:16px">📜 Ver meu certificado</button>' : ''}
     <h3 class="section-title">Conquistas especiais</h3>
     <div class="grid3">${ACHIEVEMENTS.map(a => `<div class="badge ${S.achievements[a.id] ? '' : 'off'}"><div class="bi">${a.icon}</div><b>${a.name}</b><span>${a.desc}</span></div>`).join('')}</div>
     <div class="card" style="margin-top:18px">
@@ -3125,6 +4273,7 @@ function renderMedals() {
     <button class="btn ghost" id="reset">🗑️ Apagar meu progresso</button>
   </div>`;
   $('#back').onclick = () => go('#/');
+  if ($('#toCert')) $('#toCert').onclick = () => go('#/certificate');
   const rb = $('#reset');
   let armed = false, timer;
   rb.onclick = () => {
@@ -3135,6 +4284,139 @@ function renderMedals() {
       clearTimeout(timer); S = freshState(); save(); toast('Progresso apagado. Bora recomeçar! 🌱'); renderMedals();
     }
   };
+}
+
+/* =========================================================
+   LEITURAS (nível Avançado)
+   ========================================================= */
+const readText = r => r.text.replace(/\n/g, '. ').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}️]/gu, '');
+function readingCard(r, inExercise) {
+  const paras = t => t.split('\n').map(l => `<p>${esc(l)}</p>`).join('');
+  return `<div class="card reading ${inExercise ? 'in-ex' : ''}">
+    <div class="dlg-head"><h3>📖 ${esc(r.title)}</h3><div class="chips"><button class="chip" id="rdPlay">▶ Ouvir</button>${inExercise ? '' : '<button class="chip" id="rdTr">👀 Tradução</button>'}</div></div>
+    <div class="rd-text">${paras(r.text)}</div>
+    ${inExercise ? '' : `<div class="rd-pt">${paras(r.pt)}</div>`}
+  </div>`;
+}
+
+/* =========================================================
+   PROVA FINAL DO CURSO E CERTIFICADO
+   ========================================================= */
+const gatedLevels = () => LEVELS.filter(lv => lv.gated);
+const totalModules = () => gatedLevels().reduce((n, lv) => n + lv.modules.length, 0);
+const totalPassed = () => gatedLevels().reduce((n, lv) => n + testsPassed(lv), 0);
+const allTestsPassed = () => totalPassed() === totalModules();
+const FINAL_MIX = [5, 6, 9]; // questões do Iniciante, Intermediário e Avançado
+
+function finalBlock() {
+  const f = S.final || {}, ok = allTestsPassed();
+  return `<div class="module final-mod">
+    <div class="mhead"><h3>🎓 Grande final</h3><span class="mcount">${totalPassed()}/${totalModules()}</span></div>
+    <div class="mdesc">A prova final do curso e o seu certificado</div>
+    ${ok ? '' : `<div class="lock-note">Passe nas ${totalModules()} provas de módulo (Iniciante, Intermediário e Avançado) pra liberar a prova final 🔓</div>`}
+    <button class="lesson-item special" data-go="#/final">
+      <div class="le">🎓</div><div class="lt"><b>Prova final do curso</b><span>${f.passed ? `Aprovada! Nota: ${f.best}%` : ok ? 'Liberada! 20 questões dos 3 níveis' : `Faltam ${totalModules() - totalPassed()} provas de módulo`}</span></div>
+      ${f.passed ? '<span class="trophy">📜</span>' : ok ? '' : '<span class="lock">🔒</span>'}</button>
+    ${f.passed ? `<button class="lesson-item special" data-go="#/certificate"><div class="le">📜</div><div class="lt"><b>Meu certificado</b><span>Certificado de conclusão com o seu nome</span></div></button>` : ''}
+  </div>`;
+}
+
+function startFinal() {
+  if (!allTestsPassed()) { L = null; return renderFinalIntro(); }
+  const pickLv = (lv, n) => shuffle(levelLessons(lv)).slice(0, n).flatMap(id => pickFrom(id, 1, e => e.type !== 'speak'));
+  const items = shuffle(gatedLevels().flatMap((lv, k) => pickLv(lv, FINAL_MIX[k] || 5)));
+  newSession({ kind: 'final', level: levelById('avancado'), back: '#/level/avancado', items });
+  renderFinalIntro();
+}
+
+function renderFinalIntro() {
+  const lv = levelById('avancado'), f = S.final || {}, ok = allTestsPassed();
+  const n = L ? L.items.length : 20, need = Math.ceil(n * PASS);
+  app.innerHTML = `<div class="fade" style="${styleVars(lv)}">
+    ${topBar('#/level/avancado', `${lv.emoji} ${lv.name}`)}
+    <div class="hero"><div class="he">🎓</div><h2>Prova final do curso</h2><small>Iniciante + Intermediário + Avançado</small></div>
+    <div class="card"><h3>📏 Como funciona</h3><ul class="tips">
+      <li>${n} questões misturadas dos 3 níveis (A1, A2 e B1).</li>
+      <li>Você precisa acertar pelo menos <b>${need} de ${n}</b> (70%).</li>
+      <li>Passou? Você ganha o <b>certificado de conclusão</b> com o seu nome! 📜</li>
+      <li>Pode tentar quantas vezes quiser. Cada tentativa sorteia questões novas.</li>
+    </ul></div>
+    <div class="card"><h3>✅ Pra liberar</h3>
+      ${gatedLevels().map(l => { const tp = testsPassed(l), tot = l.modules.length;
+        return `<div class="mini-row"><span>${l.emoji} ${l.name} (${CEFR[l.id]})</span><span>${tp}/${tot} provas ${tp === tot ? '✅' : '🔒'}</span></div>`; }).join('')}
+    </div>
+    ${f.attempts ? `<div class="card"><p>${f.passed ? '🎓 Você já foi aprovada!' : '📈 Sua melhor nota até agora:'} <b>${f.best}%</b> (${f.attempts} tentativa${f.attempts > 1 ? 's' : ''})</p></div>` : ''}
+    <div class="row-btns">
+      <button class="btn primary" id="go" ${ok ? '' : 'disabled'}>${ok ? 'Começar a prova final ✍️' : `🔒 Faltam ${totalModules() - totalPassed()} provas de módulo`}</button>
+      ${f.passed ? '<button class="btn" id="cert">📜 Ver meu certificado</button>' : ''}
+    </div>
+  </div>`;
+  $('#back').onclick = () => go('#/level/avancado');
+  bindResult({ go: () => { if (L && L.kind === 'final') { window.scrollTo(0, 0); renderExercise(); } }, cert: () => go('#/certificate') });
+}
+
+function finishFinal(pct, answered) {
+  const score = Math.round(pct * 100), passed = pct >= PASS;
+  const f = S.final || { attempts: 0, best: 0 };
+  const firstPass = passed && !f.passed;
+  f.attempts++; f.best = Math.max(f.best, score);
+  if (firstPass) { f.passed = true; f.date = Date.now(); }
+  S.final = f; save();
+  const newAch = checkAchievements();
+  const nMist = mistakeRefs().length;
+  app.innerHTML = `<div class="result fade" style="${styleVars(levelById('avancado'))}">
+    <div style="font-size:3.4rem">${passed ? '🎓' : '💪'}</div>
+    <h2>${passed ? (firstPass ? 'Você se formou, Fer! 🎉' : 'Aprovada de novo! 🎉') : 'Faltou pouquinho!'}</h2>
+    <p class="sub">${passed ? 'Você completou o curso Inglês da Fernanda. Que orgulho! 💖' : `Você fez ${score}% e precisa de 70%. Revise os erros e tente de novo!`}</p>
+    <div class="score-ring ${passed ? 'pass' : 'fail'}"><b>${score}%</b><span>${L.correct} de ${answered}</span></div>
+    ${achHTML(newAch)}
+    <div class="row-btns">
+      ${passed ? '<button class="btn cert-btn" id="cert">📜 Ver meu certificado</button>' : ''}
+      ${!passed && nMist ? `<button class="btn primary" id="toMist">🔁 Revisar erros (${nMist})</button>` : ''}
+      ${!passed ? '<button class="btn" id="retry">🎓 Tentar a prova final de novo</button>' : ''}
+      <button class="btn ghost" id="home">🏠 Voltar ao início</button>
+    </div>
+  </div>`;
+  if (passed) confetti(140);
+  bindResult({ cert: () => go('#/certificate'), toMist: () => go('#/mistakes'), retry: () => startFinal(), home: () => go('#/') });
+}
+
+function renderCertificate() {
+  L = null;
+  if (!(S.final && S.final.passed)) return startFinal();
+  const name = S.name || 'Fernanda';
+  const date = new Date(S.final.date).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const trophies = gatedLevels().reduce((n, lv) => n + testsPassed(lv), 0);
+  app.innerHTML = `<div class="fade">
+    ${topBar('#/', '📜 Meu certificado')}
+    <div class="cert"><div class="cert-in">
+      <div class="cert-top">🦜</div>
+      <div class="cert-kicker">Inglês da Fernanda</div>
+      <h2 class="cert-title">Certificado de Conclusão</h2>
+      <p class="cert-small">Certificamos que</p>
+      <div class="cert-name" id="certName">${esc(name)}</div>
+      <p class="cert-text">concluiu com sucesso o curso <b>Inglês da Fernanda</b>, nos níveis <b>Iniciante (A1)</b>, <b>Intermediário (A2)</b> e <b>Avançado (B1)</b> do Quadro Europeu Comum de Referência para Línguas, com aprovação nas ${totalModules()} provas de módulo e na prova final do curso.</p>
+      <div class="cert-levels"><span>🌱 A1</span><span>🚀 A2</span><span>🏆 B1</span></div>
+      <div class="cert-stats">
+        <div><b>${S.final.best}%</b><span>prova final</span></div>
+        <div><b>⭐ ${totalStars(S)}</b><span>estrelas</span></div>
+        <div><b>🏆 ${trophies}</b><span>troféus</span></div>
+      </div>
+      <div class="cert-foot">
+        <div><div class="sig">Lola 🦜</div><span>Professora-mascote</span></div>
+        <div class="seal">🏅</div>
+        <div><div class="sig">${date}</div><span>Data de conclusão</span></div>
+      </div>
+    </div></div>
+    <div class="card"><h3>✏️ Nome no certificado</h3>
+      <input class="name-input" id="nameIn" value="${esc(name)}" maxlength="40" autocomplete="off" aria-label="Nome no certificado">
+      <p class="sub small" style="margin:8px 0 0">Pode colocar o nome completo, Fer! 😉</p></div>
+    <div class="row-btns"><button class="btn ghost" id="home">🏠 Voltar ao início</button></div>
+  </div>`;
+  confetti(70);
+  $('#back').onclick = () => go('#/');
+  $('#nameIn').oninput = e => { S.name = e.target.value.trim() || 'Fernanda'; save(); $('#certName').textContent = S.name; };
+  bindResult({ home: () => go('#/') });
 }
 
 render();
